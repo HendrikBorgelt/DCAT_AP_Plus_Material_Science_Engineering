@@ -1,0 +1,1823 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/elements/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../about/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Schema - DCAT_AP_Plus_Material_Science_Engineering</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+
+      
+    
+<script src="../assets/pymdownx-extras/material-extra-theme-2ek1P7jT.js" type="text/javascript"></script>
+<script src="../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js" type="text/javascript"></script>
+
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../css/pandas-dataframe.css">
+    
+      <link rel="stylesheet" href="../assets/pymdownx-extras/extra-c6ab11540a.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dc_mse" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="header.title"
+  >
+    <a
+      href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/"
+      title="DCAT_AP_Plus_Material_Science_Engineering"
+      class="md-header__button md-logo"
+      aria-label="DCAT_AP_Plus_Material_Science_Engineering"
+    >
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DCAT_AP_Plus_Material_Science_Engineering
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Schema
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+          <a
+            href="javascript:toggleScheme();"
+            title="Light mode"
+            class="light-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="Dark mode"
+            class="dark-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="System preference"
+            class="system-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+          </a>
+           <a
+            href="javascript:toggleScheme();"
+            title="Unknown scheme"
+            class="unknown-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+          </a>
+      </div>
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="DCAT_AP_Plus_Material_Science_Engineering" class="md-nav__button md-logo" aria-label="DCAT_AP_Plus_Material_Science_Engineering" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    DCAT_AP_Plus_Material_Science_Engineering
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+  
+  
+
+
+<h1 id="dc_mse">dc_MSE</h1>
+<p>A dcat-ap-plus profile for Material Science Engineering</p>
+<p>URI: <a href="https://w3id.org/HendrikBorgelt/dc_MSE">https://w3id.org/HendrikBorgelt/dc_MSE</a></p>
+<p>Name: dc_MSE</p>
+<h2 id="classes">Classes</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Activity/">Activity</a></td>
+<td>See [DCAT-AP specs:Activity](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DataGeneratingActivity/">DataGeneratingActivity</a></td>
+<td>An Activity (process) that has the objective to produce information (in form ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Characterization/">Characterization</a></td>
+<td>A test or measurement on a workpiece or specimen</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TensileTest/">TensileTest</a></td>
+<td>A Characterization whose plan is a TensileTestProcedure</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DataAnalysis/">DataAnalysis</a></td>
+<td>An Activity that evaluates the data produced by another Activity</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ProcessMonitoring/">ProcessMonitoring</a></td>
+<td>Recording of signals during a manufacturing step</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EvaluatedActivity/">EvaluatedActivity</a></td>
+<td>An activity or process that is being evaluated in a DataGeneratingActivity</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ManufacturingProcess/">ManufacturingProcess</a></td>
+<td>Any production or preparation step (deposition, machining, heat treatment, sp...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="WAAMDeposition/">WAAMDeposition</a></td>
+<td>A ManufacturingProcess whose plan is a WAAMProcedure (one build, one or more ...</td>
+</tr>
+<tr>
+<td><a href="Agent/">Agent</a></td>
+<td>See [DCAT-AP specs:Agent](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="AgenticEntity/">AgenticEntity</a></td>
+<td>An entity that is somehow responsible for an Activity to take place</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Device/">Device</a></td>
+<td>A material instrument that is designed to perform a function primarily by mea...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Machine/">Machine</a></td>
+<td>An entry in the machine pool: a machine, instrument or sensor that is describ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Tool/">Tool</a></td>
+<td>An entry in the tool list</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Software/">Software</a></td>
+<td>An instrument composed of a series of instructions that can be interpreted by...</td>
+</tr>
+<tr>
+<td><a href="Any/">Any</a></td>
+<td>This abstract class is needed to create the union of Dataset, DatasetSeries, ...</td>
+</tr>
+<tr>
+<td><a href="Catalogue/">Catalogue</a></td>
+<td>See [DCAT-AP specs:Catalogue](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="CatalogueRecord/">CatalogueRecord</a></td>
+<td>See [DCAT-AP specs:CatalogueRecord](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="Checksum/">Checksum</a></td>
+<td>See [DCAT-AP specs:Checksum](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="ClassifierMixin/">ClassifierMixin</a></td>
+<td>A mixin with which an entity of this schema can be classified via an addition...</td>
+</tr>
+<tr>
+<td><a href="DataService/">DataService</a></td>
+<td>See [DCAT-AP specs:DataService](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="Dataset/">Dataset</a></td>
+<td>A collection of data, published or curated by a single agent, and available f...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AnalysisDataset/">AnalysisDataset</a></td>
+<td>A Dataset that was generated by an analysis of some previously generated data</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CharacterizationDataset/">CharacterizationDataset</a></td>
+<td>A dcat:Dataset from a test or measurement: generated by a Characterization, a...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ProcessMonitoringDataset/">ProcessMonitoringDataset</a></td>
+<td>A dcat:Dataset recorded during a manufacturing step: generated by a ProcessMo...</td>
+</tr>
+<tr>
+<td><a href="DatasetSeries/">DatasetSeries</a></td>
+<td>See [DCAT-AP specs:DatasetSeries](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="DefinedTerm/">DefinedTerm</a></td>
+<td>A word, name, acronym or phrase that is defined in a controlled vocabulary (C...</td>
+</tr>
+<tr>
+<td><a href="Distribution/">Distribution</a></td>
+<td>See [DCAT-AP specs:Distribution](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="Entity/">Entity</a></td>
+<td>A physical, digital, conceptual, or other kind of thing with some fixed aspec...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EvaluatedEntity/">EvaluatedEntity</a></td>
+<td>An Entity that is being evaluated in a DataGeneratingActivity</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AnalysisSourceData/">AnalysisSourceData</a></td>
+<td>Information that was evaluated within a DataAnalysis</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Specimen/">Specimen</a></td>
+<td>A specimen or section taken from a workpiece, with where and how it was taken</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Workpiece/">Workpiece</a></td>
+<td>A physical part: a wall or block produced by a manufacturing step, a purchase...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Material/">Material</a></td>
+<td>A material input, described at lot level (wire lot, substrate plate, powder l...</td>
+</tr>
+<tr>
+<td><a href="EquipmentMixin/">EquipmentMixin</a></td>
+<td>The identity and normal context of a machine or tool: who made it, which mode...</td>
+</tr>
+<tr>
+<td><a href="Kind/">Kind</a></td>
+<td>See [DCAT-AP specs:Kind](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="Location/">Location</a></td>
+<td>See [DCAT-AP specs:Location](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="LocationInPart/">LocationInPart</a></td>
+<td>Where in the workpiece a specimen or measurement was taken</td>
+</tr>
+<tr>
+<td><a href="Plan/">Plan</a></td>
+<td>A piece of information that specifies how an activity has to be carried out b...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DeviceConfiguration/">DeviceConfiguration</a></td>
+<td>A set of settings for one machine or tool</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Procedure/">Procedure</a></td>
+<td>A standard operating procedure or standard parameter set (template, in the re...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TensileTestProcedure/">TensileTestProcedure</a></td>
+<td>A Procedure with the named tensile-test settings (standard, rate and its kind...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="WAAMProcedure/">WAAMProcedure</a></td>
+<td>A Procedure with the named WAAM settings</td>
+</tr>
+<tr>
+<td><a href="ProcessStepMixin/">ProcessStepMixin</a></td>
+<td>The recurring description every activity in this profile shares, after the me...</td>
+</tr>
+<tr>
+<td><a href="QualitativeAttribute/">QualitativeAttribute</a></td>
+<td>A piece of information that is attributed to an Entity, Activity or AgenticEn...</td>
+</tr>
+<tr>
+<td><a href="QuantitativeAttribute/">QuantitativeAttribute</a></td>
+<td>A quantifiable piece of information that is attributed to an Entity, Activity...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Quantity/">Quantity</a></td>
+<td>A QuantitativeAttribute with an optional role and optional bounds (tolerance ...</td>
+</tr>
+<tr>
+<td><a href="Registry/">Registry</a></td>
+<td>Container for the shared records: machine pool, tool list, material lots, sta...</td>
+</tr>
+<tr>
+<td><a href="Relationship/">Relationship</a></td>
+<td>See [DCAT-AP specs:Relationship](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="SupportiveEntity/">SupportiveEntity</a></td>
+<td>The supportive entities are supporting the main entities in the Application P...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Attribution/">Attribution</a></td>
+<td>See [DCAT-AP specs:Attribution](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ChecksumAlgorithm/">ChecksumAlgorithm</a></td>
+<td>See [DCAT-AP specs:ChecksumAlgorithm](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Concept/">Concept</a></td>
+<td>See [DCAT-AP specs:Concept](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ConceptScheme/">ConceptScheme</a></td>
+<td>See [DCAT-AP specs:ConceptScheme](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Document/">Document</a></td>
+<td>See [DCAT-AP specs:Document](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Frequency/">Frequency</a></td>
+<td>See [DCAT-AP specs:Frequency](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Geometry/">Geometry</a></td>
+<td>See [DCAT-AP specs:Geometry](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Identifier/">Identifier</a></td>
+<td>See [DCAT-AP specs:Identifier](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="LegalResource/">LegalResource</a></td>
+<td>See [DCAT-AP specs:LegalResource](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="LicenseDocument/">LicenseDocument</a></td>
+<td>See [DCAT-AP specs:LicenseDocument](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="LinguisticSystem/">LinguisticSystem</a></td>
+<td>See [DCAT-AP specs:LinguisticSystem](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MediaType/">MediaType</a></td>
+<td>See [DCAT-AP specs:MediaType](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MediaTypeOrExtent/">MediaTypeOrExtent</a></td>
+<td>See [DCAT-AP specs:MediaTypeOrExtent](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PeriodOfTime/">PeriodOfTime</a></td>
+<td>See [DCAT-AP specs:PeriodOfTime](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Policy/">Policy</a></td>
+<td>See [DCAT-AP specs:Policy](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ProvenanceStatement/">ProvenanceStatement</a></td>
+<td>See [DCAT-AP specs:ProvenanceStatement](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Resource/">Resource</a></td>
+<td>See [DCAT-AP specs:Resource](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="RightsStatement/">RightsStatement</a></td>
+<td>See [DCAT-AP specs:RightsStatement](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Role/">Role</a></td>
+<td>See [DCAT-AP specs:Role](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Standard/">Standard</a></td>
+<td>See [DCAT-AP specs:Standard](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TimeInstant/">TimeInstant</a></td>
+<td>See [DCAT-AP specs:TimeInstant](<a href="https://semiceu">https://semiceu</a></td>
+</tr>
+<tr>
+<td><a href="Surrounding/">Surrounding</a></td>
+<td>The surrounding in which the dataset creating activity took place (e</td>
+</tr>
+<tr>
+<td><a href="TemplateMixin/">TemplateMixin</a></td>
+<td>Makes a plan reusable: it gets an IRI, a version and a status, and it can be ...</td>
+</tr>
+<tr>
+<td><a href="TensileTestSettingsMixin/">TensileTestSettingsMixin</a></td>
+<td>The named tensile-test settings (catalogue TC2); used by TensileTestProcedure</td>
+</tr>
+<tr>
+<td><a href="WAAMSettingsMixin/">WAAMSettingsMixin</a></td>
+<td>The named WAAM settings; everything else goes into the generic attributes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="access_rights/">access_rights</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="access_service/">access_service</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="access_URL/">access_URL</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="algorithm/">algorithm</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="applicable_legislation/">applicable_legislation</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="application_profile/">application_profile</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="arc_process_variant/">arc_process_variant</a></td>
+<td>Process variant / transfer mode as named by the power source (catalogue D10, ...</td>
+</tr>
+<tr>
+<td><a href="availability/">availability</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="based_on/">based_on</a></td>
+<td>The template this one derives from</td>
+</tr>
+<tr>
+<td><a href="bbox/">bbox</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="beginning/">beginning</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="byte_size/">byte_size</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="capable_of/">capable_of</a></td>
+<td>Techniques the machine or tool can carry out; used to filter the machine pool...</td>
+</tr>
+<tr>
+<td><a href="carried_out_by/">carried_out_by</a></td>
+<td>The slot to specify the AgenticEntity that played a certain part in carrying ...</td>
+</tr>
+<tr>
+<td><a href="catalogue/">catalogue</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="centroid/">centroid</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="certificate/">certificate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="change_type/">change_type</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="checksum/">checksum</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="checksum_value/">checksum_value</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="compression_format/">compression_format</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="configuration_file/">configuration_file</a></td>
+<td>A machine program, parameter file or export that holds the configuration</td>
+</tr>
+<tr>
+<td><a href="configures/">configures</a></td>
+<td>The machine or tool this configuration applies to</td>
+</tr>
+<tr>
+<td><a href="conforms_to/">conforms_to</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="contact_point/">contact_point</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="contact_tip_to_work_distance/">contact_tip_to_work_distance</a></td>
+<td>Contact-tip-to-work distance (stick-out) setpoint (catalogue D29)</td>
+</tr>
+<tr>
+<td><a href="creator/">creator</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="dataset_distribution/">dataset_distribution</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="deposition_strategy/">deposition_strategy</a></td>
+<td>Deposition pattern (catalogue D23)</td>
+</tr>
+<tr>
+<td><a href="derived_from/">derived_from</a></td>
+<td>The sample or workpiece this sample was cut or prepared from</td>
+</tr>
+<tr>
+<td><a href="description/">description</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="device_configurations/">device_configurations</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="document_reference/">document_reference</a></td>
+<td>The human-readable document of the SOP or configuration (PDF, wiki page)</td>
+</tr>
+<tr>
+<td><a href="documentation/">documentation</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="download_URL/">download_URL</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="end/">end</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="end_date/">end_date</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="ended_at_time/">ended_at_time</a></td>
+<td>When the activity ended</td>
+</tr>
+<tr>
+<td><a href="endpoint_description/">endpoint_description</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="endpoint_URL/">endpoint_URL</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="evaluated_activity/">evaluated_activity</a></td>
+<td>The slot to specify the Activity about which the DataGeneratingActivity produ...</td>
+</tr>
+<tr>
+<td><a href="evaluated_entity/">evaluated_entity</a></td>
+<td>The slot to specify the Entity about which the DataGeneratingActivity produce...</td>
+</tr>
+<tr>
+<td><a href="extraction_location/">extraction_location</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="format/">format</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="frequency/">frequency</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="from_CV/">from_CV</a></td>
+<td>The URL of the controlled vocabulary</td>
+</tr>
+<tr>
+<td><a href="generated_item/">generated_item</a></td>
+<td>The workpiece or specimen produced by the step</td>
+</tr>
+<tr>
+<td><a href="geographical_coverage/">geographical_coverage</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="geometry/">geometry</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="had_input_activity/">had_input_activity</a></td>
+<td>The slot to provide a previous Activity that informed the Activity by being c...</td>
+</tr>
+<tr>
+<td><a href="had_input_entity/">had_input_entity</a></td>
+<td>The slot to specify the Entity that was used as an input of an Activity that ...</td>
+</tr>
+<tr>
+<td><a href="had_output_entity/">had_output_entity</a></td>
+<td>The slot to specify the Entity that was generated as an output of an Activity</td>
+</tr>
+<tr>
+<td><a href="had_role/">had_role</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="has_dataset/">has_dataset</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="has_part/">has_part</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="has_policy/">has_policy</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="has_qualitative_attribute/">has_qualitative_attribute</a></td>
+<td>The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedAc...</td>
+</tr>
+<tr>
+<td><a href="has_quantitative_attribute/">has_quantitative_attribute</a></td>
+<td>The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedA...</td>
+</tr>
+<tr>
+<td><a href="has_quantity_type/">has_quantity_type</a></td>
+<td>The type of quality that is quantifiable according to the QUDT ontology</td>
+</tr>
+<tr>
+<td><a href="has_version/">has_version</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="height_above_substrate/">height_above_substrate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="homepage/">homepage</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="id/">id</a></td>
+<td>A slot to provide an URI for an entity within this schema</td>
+</tr>
+<tr>
+<td><a href="identifier/">identifier</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="in_series/">in_series</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="interlayer_dwell_logic/">interlayer_dwell_logic</a></td>
+<td>How the wait between layers is decided (catalogue D41)</td>
+</tr>
+<tr>
+<td><a href="interlayer_dwell_time/">interlayer_dwell_time</a></td>
+<td>Fixed dwell time, when the dwell logic is FIXED_TIME (catalogue D41)</td>
+</tr>
+<tr>
+<td><a href="interpass_temperature/">interpass_temperature</a></td>
+<td>Target interpass temperature, with tolerance as lower/upper bound (catalogue ...</td>
+</tr>
+<tr>
+<td><a href="investigated_property/">investigated_property</a></td>
+<td>A property whose values are contained in the generated data (e</td>
+</tr>
+<tr>
+<td><a href="is_about_activity/">is_about_activity</a></td>
+<td>A slot to provide the EvaluatedActivity a Dataset is about</td>
+</tr>
+<tr>
+<td><a href="is_about_entity/">is_about_entity</a></td>
+<td>A slot to provide the EvaluatedEntity a Dataset is about</td>
+</tr>
+<tr>
+<td><a href="is_consumable/">is_consumable</a></td>
+<td>True for tools that wear and are replaced (contact tip, nozzle, cutting inser...</td>
+</tr>
+<tr>
+<td><a href="is_referenced_by/">is_referenced_by</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="keyword/">keyword</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="landing_page/">landing_page</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="language/">language</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="licence/">licence</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="linked_schemas/">linked_schemas</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="listing_date/">listing_date</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="located_in/">located_in</a></td>
+<td>Where the machine or tool normally is (lab, hall)</td>
+</tr>
+<tr>
+<td><a href="lot_number/">lot_number</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="lower_bound/">lower_bound</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="machines/">machines</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="made_of/">made_of</a></td>
+<td>The material lot(s) a workpiece consists of, when no generating step is recor...</td>
+</tr>
+<tr>
+<td><a href="manufacturer/">manufacturer</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="material_designation/">material_designation</a></td>
+<td>Standard designation of the material (e</td>
+</tr>
+<tr>
+<td><a href="materials/">materials</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="media_type/">media_type</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="model_name/">model_name</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="modification_date/">modification_date</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="name/">name</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="notation/">notation</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="number_of_layers/">number_of_layers</a></td>
+<td>Planned number of layers (catalogue D27)</td>
+</tr>
+<tr>
+<td><a href="occurred_in/">occurred_in</a></td>
+<td>The slot to specify the Surrounding in which an Activity took place</td>
+</tr>
+<tr>
+<td><a href="other_identifier/">other_identifier</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="packaging_format/">packaging_format</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="part_of/">part_of</a></td>
+<td>A slot to specify a related resource in which the described resource is physi...</td>
+</tr>
+<tr>
+<td><a href="position_along_path/">position_along_path</a></td>
+<td>Distance from the start of the deposition path (begin/middle/end effects)</td>
+</tr>
+<tr>
+<td><a href="precedes/">precedes</a></td>
+<td>An activity that started after this one ended, within the same process chain</td>
+</tr>
+<tr>
+<td><a href="preferred_label/">preferred_label</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="previous_version/">previous_version</a></td>
+<td>The previous version of the same template (version history, not a variant)</td>
+</tr>
+<tr>
+<td><a href="primary_topic/">primary_topic</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="procedures/">procedures</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="process_steps/">process_steps</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="programmed_layer_height/">programmed_layer_height</a></td>
+<td>Programmed z-increment per layer (catalogue D26)</td>
+</tr>
+<tr>
+<td><a href="provenance/">provenance</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="publisher/">publisher</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="qualified_attribution/">qualified_attribution</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="qualified_relation/">qualified_relation</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="rdf_type/">rdf_type</a></td>
+<td>The slot to specify the ontology class that is instantiated by an entity</td>
+</tr>
+<tr>
+<td><a href="realized_plan/">realized_plan</a></td>
+<td>The slot to specify the Plan (i</td>
+</tr>
+<tr>
+<td><a href="record/">record</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="record_type/">record_type</a></td>
+<td>Names the profile class of a record in a list whose range is a parent class (...</td>
+</tr>
+<tr>
+<td><a href="region_label/">region_label</a></td>
+<td>Region name as used in the lab's cut plan (e</td>
+</tr>
+<tr>
+<td><a href="related_resource/">related_resource</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="relation/">relation</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="release_date/">release_date</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="rights/">rights</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="sample/">sample</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="sampling_rate/">sampling_rate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="serial_number/">serial_number</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="serves_dataset/">serves_dataset</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="service/">service</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="shielding_gas/">shielding_gas</a></td>
+<td>Shielding gas composition or trade name (catalogue D34)</td>
+</tr>
+<tr>
+<td><a href="shielding_gas_flow_rate/">shielding_gas_flow_rate</a></td>
+<td>Shielding gas flow rate setpoint (catalogue D36)</td>
+</tr>
+<tr>
+<td><a href="source/">source</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="source_metadata/">source_metadata</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="spatial_resolution/">spatial_resolution</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="specimen_geometry/">specimen_geometry</a></td>
+<td>Specimen type and nominal geometry, e</td>
+</tr>
+<tr>
+<td><a href="specimen_orientation/">specimen_orientation</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="specimens/">specimens</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="standard_configuration/">standard_configuration</a></td>
+<td>The configuration a machine or tool is normally used with</td>
+</tr>
+<tr>
+<td><a href="start_date/">start_date</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="started_at_time/">started_at_time</a></td>
+<td>When the activity started</td>
+</tr>
+<tr>
+<td><a href="status/">status</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="supplier/">supplier</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="surface_condition/">surface_condition</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="template_status/">template_status</a></td>
+<td>Life-cycle status of a template</td>
+</tr>
+<tr>
+<td><a href="template_version/">template_version</a></td>
+<td>Version label of the template</td>
+</tr>
+<tr>
+<td><a href="temporal_coverage/">temporal_coverage</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="temporal_resolution/">temporal_resolution</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="test_rate/">test_rate</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="test_rate_control/">test_rate_control</a></td>
+<td>What the test rate refers to; papers mix crosshead speed and strain rate (cat...</td>
+</tr>
+<tr>
+<td><a href="test_standard/">test_standard</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="test_temperature/">test_temperature</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="theme/">theme</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="themes/">themes</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="title/">title</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="toolpath_program/">toolpath_program</a></td>
+<td>The machine or robot program that holds positions, speeds and per-layer chang...</td>
+</tr>
+<tr>
+<td><a href="tools/">tools</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="travel_speed/">travel_speed</a></td>
+<td>Travel speed setpoint (catalogue D21)</td>
+</tr>
+<tr>
+<td><a href="type/">type</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="unit/">unit</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="upper_bound/">upper_bound</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="used_machine/">used_machine</a></td>
+<td>A machine or instrument from the machine pool that carried out the activity</td>
+</tr>
+<tr>
+<td><a href="used_material/">used_material</a></td>
+<td>Material consumed or transformed (wire lot, substrate plate, powder lot)</td>
+</tr>
+<tr>
+<td><a href="used_tool/">used_tool</a></td>
+<td>A tool from the tool list (torch, contact tip, indenter, extensometer, grips,...</td>
+</tr>
+<tr>
+<td><a href="used_workpiece/">used_workpiece</a></td>
+<td>An existing workpiece that is processed further (machining, heat treatment, r...</td>
+</tr>
+<tr>
+<td><a href="uses_configuration/">uses_configuration</a></td>
+<td>The configuration of a machine or tool as used in this run</td>
+</tr>
+<tr>
+<td><a href="value/">value</a></td>
+<td>A slot to provide the literal value of an attribute</td>
+</tr>
+<tr>
+<td><a href="value_role/">value_role</a></td>
+<td>Whether the value was specified (setpoint), is nominal (datasheet, design), w...</td>
+</tr>
+<tr>
+<td><a href="version/">version</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="version_notes/">version_notes</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="was_generated_by/">was_generated_by</a></td>
+<td>This slot is described in more detail within the class in which it is used</td>
+</tr>
+<tr>
+<td><a href="wire_feed_speed/">wire_feed_speed</a></td>
+<td>Wire feed speed setpoint (catalogue D12)</td>
+</tr>
+<tr>
+<td><a href="workpieces/">workpieces</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="enumerations">Enumerations</h2>
+<table>
+<thead>
+<tr>
+<th>Enumeration</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="DatasetThemes/">DatasetThemes</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="DepositionStrategyEnum/">DepositionStrategyEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="DwellLogicEnum/">DwellLogicEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="QUDTQuantityKindEnum/">QUDTQuantityKindEnum</a></td>
+<td>Possible kinds of quantifiable attribute types provided as QUDT QualityKind i...</td>
+</tr>
+<tr>
+<td><a href="QUDTUnitEnum/">QUDTUnitEnum</a></td>
+<td>Possible kinds of QUDT unit instances</td>
+</tr>
+<tr>
+<td><a href="SpecimenOrientationEnum/">SpecimenOrientationEnum</a></td>
+<td>Specimen axis relative to the workpiece frame</td>
+</tr>
+<tr>
+<td><a href="SurfaceConditionEnum/">SurfaceConditionEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="TemplateStatusEnum/">TemplateStatusEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="TestRateControlEnum/">TestRateControlEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="TopLevelMediaTypes/">TopLevelMediaTypes</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ValueRoleEnum/">ValueRoleEnum</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="types">Types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Boolean/">Boolean</a></td>
+<td>A binary (true or false) value</td>
+</tr>
+<tr>
+<td><a href="Curie/">Curie</a></td>
+<td>a compact URI</td>
+</tr>
+<tr>
+<td><a href="Date/">Date</a></td>
+<td>a date (year, month and day) in an idealized calendar</td>
+</tr>
+<tr>
+<td><a href="DateOrDatetime/">DateOrDatetime</a></td>
+<td>Either a date or a datetime</td>
+</tr>
+<tr>
+<td><a href="Datetime/">Datetime</a></td>
+<td>The combination of a date and time</td>
+</tr>
+<tr>
+<td><a href="Decimal/">Decimal</a></td>
+<td>A real number with arbitrary precision that conforms to the xsd:decimal speci...</td>
+</tr>
+<tr>
+<td><a href="Double/">Double</a></td>
+<td>A real number that conforms to the xsd:double specification</td>
+</tr>
+<tr>
+<td><a href="Duration/">Duration</a></td>
+<td>The datatype that represents durations of time</td>
+</tr>
+<tr>
+<td><a href="Float/">Float</a></td>
+<td>A real number that conforms to the xsd:float specification</td>
+</tr>
+<tr>
+<td><a href="HexBinary/">HexBinary</a></td>
+<td>The datatype that represents arbitrary hex-encoded binary data</td>
+</tr>
+<tr>
+<td><a href="Integer/">Integer</a></td>
+<td>An integer</td>
+</tr>
+<tr>
+<td><a href="Jsonpath/">Jsonpath</a></td>
+<td>A string encoding a JSON Path</td>
+</tr>
+<tr>
+<td><a href="Jsonpointer/">Jsonpointer</a></td>
+<td>A string encoding a JSON Pointer</td>
+</tr>
+<tr>
+<td><a href="Ncname/">Ncname</a></td>
+<td>Prefix part of CURIE</td>
+</tr>
+<tr>
+<td><a href="Nodeidentifier/">Nodeidentifier</a></td>
+<td>A URI, CURIE or BNODE that represents a node in a model</td>
+</tr>
+<tr>
+<td><a href="NonNegativeInteger/">NonNegativeInteger</a></td>
+<td>The datatype that represents non-negative integers</td>
+</tr>
+<tr>
+<td><a href="Objectidentifier/">Objectidentifier</a></td>
+<td>A URI or CURIE that represents an object in the model</td>
+</tr>
+<tr>
+<td><a href="Sparqlpath/">Sparqlpath</a></td>
+<td>A string encoding a SPARQL Property Path</td>
+</tr>
+<tr>
+<td><a href="String/">String</a></td>
+<td>A character string</td>
+</tr>
+<tr>
+<td><a href="Time/">Time</a></td>
+<td>A time object represents a (local) time of day, independent of any particular...</td>
+</tr>
+<tr>
+<td><a href="Uri/">Uri</a></td>
+<td>a complete URI</td>
+</tr>
+<tr>
+<td><a href="Uriorcurie/">Uriorcurie</a></td>
+<td>a URI or a CURIE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="subsets">Subsets</h2>
+<table>
+<thead>
+<tr>
+<th>Subset</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="domain_agnostic_core/">domain_agnostic_core</a></td>
+<td>The elements of this subset are considered the core layer of our DCAT-AP exte...</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        
+
+<footer class="md-footer">
+  
+    <nav
+      class="md-footer__inner md-grid"
+      aria-label="footer.title"
+    >
+      
+        <a
+          href=".."
+          class="md-footer__link md-footer__link--prev"
+          rel="prev"
+        >
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              Home
+            </div>
+          </div>
+        </a>
+      
+      
+        <a
+          href="../about/"
+          class="md-footer__link md-footer__link--next"
+          rel="next"
+        >
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              About
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">
+          Twemoji
+        </a>
+      </div>
+      
+<div class="md-social">
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "header.autohide", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/pymdownx-extras/extra-loader-B5CKpNQx.js"></script>
+      
+    
+  </body>
+</html>
