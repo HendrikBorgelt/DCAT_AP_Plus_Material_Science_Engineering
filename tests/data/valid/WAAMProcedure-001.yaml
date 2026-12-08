@@ -1,0 +1,9 @@
+# validate-as: WAAMProcedure
+# A run node: based on an SOP, it states only the settings that differ.
+id: ex:run/waam-2026-001/procedure
+title: "Procedure as run for waam-2026-001"
+based_on: ex:sop/waam-er70s6-pulse-v2
+interpass_temperature:
+  - {value: 300, upper_bound: 300, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+number_of_layers: 42
+toolpath_program: {id: ex:files/wall_220x20x70_osc.mpf, title: "CNC program"}

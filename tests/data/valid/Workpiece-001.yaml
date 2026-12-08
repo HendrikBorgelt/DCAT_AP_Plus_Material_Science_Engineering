@@ -1,0 +1,7 @@
+# validate-as: Workpiece
+# The heat-treated state of a wall: a new workpiece derived from the as-built one.
+id: ex:workpiece/wall-2026-002-sr
+title: ["Wall 2026-002, stress relieved"]
+type: {id: ex:vocab/thin-wall, title: "wall"}
+derived_from: ex:workpiece/wall-2026-002
+was_generated_by: [ex:run/heat-treatment-2026-002]

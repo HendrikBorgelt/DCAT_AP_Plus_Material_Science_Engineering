@@ -1,0 +1,19 @@
+# UC2 dataset 2: surface roughness of the bore. The measuring position has no slot yet (see use-case notes).
+id: ex:dataset/bored-17-roughness
+title: ["Bore roughness of tube 17"]
+description: ["Ra and Rz in the bore, three tracks at 20 mm depth, 120° apart."]
+is_about_entity: [ex:workpiece/bored-17]
+was_generated_by:
+  - id: ex:dataset/bored-17-roughness/measurement
+    record_type: Characterization
+    title: ["Roughness measurement"]
+    type: {id: ex:vocab/roughness-measurement, title: "surface roughness measurement"}
+    evaluated_entity: [ex:workpiece/bored-17]
+    used_machine: [ex:machine/roughness-tester-01]
+    realized_plan:
+      id: ex:dataset/bored-17-roughness/measurement/plan
+      title: "Roughness procedure as run"
+      based_on: ex:sop/roughness-bore-v1
+    investigated_property:
+      - {id: ex:vocab/ra, title: "arithmetic mean roughness Ra"}
+      - {id: ex:vocab/rz, title: "maximum height of profile Rz"}

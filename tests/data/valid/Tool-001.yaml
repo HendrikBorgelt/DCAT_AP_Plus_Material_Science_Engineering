@@ -1,0 +1,8 @@
+# validate-as: Tool
+# A tool-list entry: a consumable insert mounted on a boring bar.
+id: ex:tool/insert-ccmt-09
+title: "Turning insert CCMT 09T304"
+type: {id: ex:vocab/cutting-insert, title: "cutting insert"}
+manufacturer: "PLACEHOLDER"
+is_consumable: true
+part_of: [ex:tool/boring-bar-01]

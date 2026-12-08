@@ -1,0 +1,22 @@
+# UC1 dataset 1: process signals of run waam-2026-002 (pyrometer unchanged, power-source log).
+id: ex:dataset/waam-2026-002-monitoring
+title: ["Process monitoring of WAAM wall 2026-002"]
+description: ["Pyrometer surface temperature and power-source log (current, voltage, wire feed) of run waam-2026-002."]
+is_about_activity: [ex:run/waam-2026-002]
+was_generated_by:
+  - id: ex:dataset/waam-2026-002-monitoring/recording
+    title: ["Recording of process signals"]
+    evaluated_activity: [ex:run/waam-2026-002]
+    started_at_time: "2026-11-04T08:38:00+01:00"
+    ended_at_time: "2026-11-04T12:06:00+01:00"
+    used_machine: [ex:machine/optris-ct-01, ex:machine/ewm-titan-xq-400]
+    uses_configuration:
+      - id: ex:run/waam-2026-002/pyrometer-config
+        title: "Pyrometer set-up for run waam-2026-002 (unchanged)"
+        based_on: ex:config/optris-ct-std
+        configures: ex:machine/optris-ct-01
+    investigated_property:
+      - {id: ex:vocab/surface-temperature, title: "surface temperature"}
+      - {id: ex:vocab/arc-current, title: "arc current"}
+      - {id: ex:vocab/arc-voltage, title: "arc voltage"}
+      - {id: ex:vocab/actual-wire-feed-speed, title: "actual wire feed speed"}

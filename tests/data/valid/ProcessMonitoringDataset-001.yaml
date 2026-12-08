@@ -1,0 +1,26 @@
+# Dataset produced while wall 2026-001 was built: pyrometer and arc signals.
+# Everything here is known when recording starts; the signal values are the data.
+# Machines, configurations and the deposition run are referenced by IRI from Registry-001.yaml.
+id: ex:dataset/waam-2026-001-monitoring
+title: ["Process monitoring of WAAM wall 2026-001"]
+description: ["Pyrometer surface temperature and arc current/voltage recorded during deposition of wall 2026-001."]
+is_about_activity: [ex:run/waam-2026-001]
+was_generated_by:
+  - id: ex:dataset/waam-2026-001-monitoring/recording
+    title: ["Recording of process signals"]
+    evaluated_activity: [ex:run/waam-2026-001]
+    started_at_time: "2026-11-03T09:10:00+01:00"
+    ended_at_time: "2026-11-03T11:15:00+01:00"
+    used_machine: [ex:machine/optris-ct-01, ex:machine/ewm-titan-xq-400]
+    # run-specific: only the changed setting is stated, everything else is inherited
+    uses_configuration:
+      - id: ex:run/waam-2026-001/pyrometer-config
+        title: "Pyrometer set-up for run waam-2026-001"
+        based_on: ex:config/optris-ct-std
+        configures: ex:machine/optris-ct-01
+        sampling_rate:
+          - {value: 100, unit: unit:HZ, has_quantity_type: quantitykind:Frequency}
+    investigated_property:
+      - {id: ex:vocab/surface-temperature, title: "surface temperature"}
+      - {id: ex:vocab/arc-current, title: "arc current"}
+      - {id: ex:vocab/arc-voltage, title: "arc voltage"}

@@ -1,0 +1,14 @@
+# validate-as: Machine
+# A machine-pool entry. Only facts that stay true across runs.
+id: ex:machine/ewm-titan-xq-400
+title: "Welding power source"
+type: {id: ex:vocab/welding-power-source, title: "welding power source"}
+manufacturer: "EWM"
+model_name: "Titan XQ 400 AC puls"
+serial_number: "SN-PLACEHOLDER-001"
+located_in: {title: "Additive manufacturing lab, hall 2"}
+capable_of:
+  - {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
+standard_configuration: ex:config/titan-xq-400-std
+has_quantitative_attribute:
+  - {title: "rated current", value: 400, unit: unit:A, has_quantity_type: quantitykind:ElectricCurrent, value_role: NOMINAL}

@@ -1,0 +1,113 @@
+# UC2 - "Lathe uses BoringBar" (plan Stage 1 slice): finish boring of a 42CrMo4 tube blank.
+# Shows that the skeleton is not WAAM-specific: no machining slots exist yet, so all settings use
+# the generic attributes. Illustrative values; IRIs, lot numbers and times are invented.
+
+machines:
+  - id: ex:machine/lathe-01
+    title: "CNC lathe 1"
+    type: {id: ex:vocab/cnc-lathe, title: "CNC lathe"}
+    manufacturer: "PLACEHOLDER"
+    capable_of:
+      - {id: ex:vocab/turning, title: "turning"}
+      - {id: ex:vocab/boring, title: "boring"}
+    has_part: [ex:machine/dynamometer-01]
+    has_quantitative_attribute:
+      - {title: "maximum spindle speed", value: 4000, unit: unit:REV-PER-MIN, has_quantity_type: quantitykind:AngularVelocity, value_role: NOMINAL}
+  - id: ex:machine/dynamometer-01
+    title: "Three-component dynamometer under the tool holder"
+    type: {id: ex:vocab/force-dynamometer, title: "cutting-force dynamometer"}
+    standard_configuration: ex:config/dynamometer-std
+  - id: ex:machine/roughness-tester-01
+    title: "Stylus profilometer"
+    type: {id: ex:vocab/stylus-profilometer, title: "stylus profilometer"}
+
+tools:
+  - id: ex:tool/boring-bar-01
+    title: "Boring bar, steel shank 16 mm"
+    type: {id: ex:vocab/boring-bar, title: "boring bar"}
+    standard_configuration: ex:config/boring-bar-std
+    has_quantitative_attribute:
+      - {title: "shank diameter", value: 16, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter, value_role: NOMINAL}
+  - id: ex:tool/insert-ccmt-09
+    title: "Turning insert CCMT 09T304"
+    type: {id: ex:vocab/cutting-insert, title: "cutting insert"}
+    is_consumable: true
+    part_of: [ex:tool/boring-bar-01]
+
+materials:
+  - id: ex:material/bar-42crmo4-lot-a17
+    title: ["42CrMo4+QT bar stock, lot A17"]
+    type: {id: ex:vocab/bar-stock, title: "bar stock"}
+    material_designation: "42CrMo4+QT (EN 10083-3)"
+    lot_number: "A17"
+
+device_configurations:
+  - id: ex:config/dynamometer-std
+    title: "Dynamometer standard set-up"
+    template_version: "1"
+    template_status: ACTIVE
+    configures: ex:machine/dynamometer-01
+    sampling_rate:
+      - {value: 10000, unit: unit:HZ, has_quantity_type: quantitykind:Frequency}
+  - id: ex:config/boring-bar-std
+    title: "Boring bar standard clamping"
+    template_version: "1"
+    template_status: ACTIVE
+    configures: ex:tool/boring-bar-01
+    has_quantitative_attribute:
+      - {title: "overhang length", value: 64, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+
+procedures:
+  - id: ex:sop/boring-finish-42crmo4-v1
+    title: "SOP finish boring of 42CrMo4"
+    template_version: "1"
+    template_status: ACTIVE
+    type: {id: ex:vocab/boring, title: "boring"}
+    has_quantitative_attribute:
+      - {title: "cutting speed", value: 180, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+      - {title: "feed per revolution", value: 0.10, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "depth of cut", value: 0.3, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    has_qualitative_attribute:
+      - {title: "coolant", value: "emulsion 6 %"}
+  - id: ex:sop/roughness-bore-v1
+    title: "SOP roughness of bores"
+    template_version: "1"
+    template_status: ACTIVE
+    has_quantitative_attribute:
+      - {title: "cut-off wavelength", value: 0.8, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "evaluation length", value: 4.0, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+
+workpieces:
+  - id: ex:workpiece/blank-17
+    title: ["Tube blank 17"]
+    type: {id: ex:vocab/tube-blank, title: "tube blank"}
+    made_of: [ex:material/bar-42crmo4-lot-a17]
+  - id: ex:workpiece/bored-17
+    title: ["Tube 17, finish bored"]
+    type: {id: ex:vocab/bored-tube, title: "bored tube"}
+    derived_from: ex:workpiece/blank-17
+    was_generated_by: [ex:run/boring-2026-017]
+
+process_steps:
+  - id: ex:run/boring-2026-017
+    title: ["Finish boring of tube 17"]
+    type: {id: ex:vocab/boring, title: "boring"}
+    started_at_time: "2026-11-07T13:20:00+01:00"
+    ended_at_time: "2026-11-07T13:24:00+01:00"
+    used_machine: [ex:machine/lathe-01]
+    used_tool: [ex:tool/boring-bar-01, ex:tool/insert-ccmt-09]
+    used_workpiece: [ex:workpiece/blank-17]
+    realized_plan:
+      id: ex:run/boring-2026-017/procedure
+      title: "Finish boring as run"
+      based_on: ex:sop/boring-finish-42crmo4-v1
+      has_quantitative_attribute:
+        - {title: "feed per revolution", value: 0.08, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    uses_configuration:
+      - id: ex:run/boring-2026-017/boring-bar-config
+        title: "Boring bar clamping for run boring-2026-017"
+        based_on: ex:config/boring-bar-std
+        configures: ex:tool/boring-bar-01
+        has_quantitative_attribute:
+          - {title: "overhang length", value: 80, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    generated_item: [ex:workpiece/bored-17]

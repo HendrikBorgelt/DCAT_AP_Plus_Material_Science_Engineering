@@ -1,0 +1,24 @@
+# Dataset of a tensile test on specimen V1. The SOP is used unchanged, so the run's plan only points to it.
+# The stress-strain curve and the strength values are the data; the record only names them.
+id: ex:dataset/wall-2026-001-V1-tensile
+title: ["Tensile test of specimen V1 from wall 2026-001"]
+description: ["Room-temperature tensile test of a specimen taken along the build direction from the middle of wall 2026-001."]
+is_about_entity: [ex:specimen/wall-2026-001-V1]
+was_generated_by:
+  - id: ex:dataset/wall-2026-001-V1-tensile/test
+    record_type: TensileTest
+    title: ["Tensile test"]
+    type: {id: ex:vocab/tensile-test, title: "tensile test"}
+    evaluated_entity: [ex:specimen/wall-2026-001-V1]
+    started_at_time: "2026-11-09T14:02:00+01:00"
+    used_machine: [ex:machine/instron-5585h]
+    used_tool: [ex:tool/extensometer-01]
+    # SOP used unchanged: the run's plan node only points to it
+    realized_plan:
+      id: ex:dataset/wall-2026-001-V1-tensile/test/plan
+      title: "Tensile test procedure as run"
+      based_on: ex:sop/tensile-iso6892-rt-v1
+    investigated_property:
+      - {id: ex:vocab/ultimate-tensile-strength, title: "ultimate tensile strength"}
+      - {id: ex:vocab/yield-strength, title: "yield strength"}
+      - {id: ex:vocab/elongation-after-fracture, title: "elongation after fracture"}

@@ -1,0 +1,209 @@
+# Registry: machine pool, tool list, material lots, templates, and the workpieces and process
+# steps that datasets refer to. Illustrative values; settings partly taken from Aldalur et al. 2020
+# (Alda20: EWM Titan XQ 400 AC puls, synergic pulse, 8 m/min, 15 mm stick-out, Ar + 20 % CO2 at
+# 17 L/min, 400 °C pyrometer limit, emissivity 0.5). IRIs, lot numbers and times are invented.
+# Note: named settings are lists, because DCAT-AP+ attribute slots are multivalued (see design note).
+
+# ---------------------------------------------------------------- machine pool
+machines:
+  - id: ex:machine/waam-cell-01
+    title: "WAAM cell 1"
+    type: {id: ex:vocab/waam-cell, title: "WAAM cell"}
+    located_in: {title: "Additive manufacturing lab, hall 2"}
+    capable_of:
+      - {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
+    has_part:
+      - ex:machine/ewm-titan-xq-400
+      - ex:machine/addilan-3plus2
+      - ex:machine/optris-ct-01
+  - id: ex:machine/ewm-titan-xq-400
+    title: "Welding power source"
+    type: {id: ex:vocab/welding-power-source, title: "welding power source"}
+    manufacturer: "EWM"
+    model_name: "Titan XQ 400 AC puls"
+    serial_number: "SN-PLACEHOLDER-001"
+    standard_configuration: ex:config/titan-xq-400-std
+  - id: ex:machine/addilan-3plus2
+    title: "Motion system"
+    type: {id: ex:vocab/cnc-gantry, title: "3+2-axis CNC motion system"}
+    manufacturer: "Addilan"
+  - id: ex:machine/optris-ct-01
+    title: "Pyrometer on torch"
+    type: {id: ex:vocab/pyrometer, title: "pyrometer"}
+    manufacturer: "Optris"
+    model_name: "CT"
+    standard_configuration: ex:config/optris-ct-std
+  - id: ex:machine/instron-5585h
+    title: "Universal testing machine"
+    type: {id: ex:vocab/universal-testing-machine, title: "universal testing machine"}
+    manufacturer: "Instron"
+    model_name: "5585H"
+    located_in: {title: "Materials testing lab"}
+    capable_of:
+      - {id: ex:vocab/tensile-test, title: "tensile test"}
+  - id: ex:machine/wire-edm-01
+    title: "Wire EDM"
+    type: {id: ex:vocab/wire-edm, title: "wire electrical discharge machine"}
+
+# ------------------------------------------------------------------- tool list
+tools:
+  - id: ex:tool/torch-01
+    title: "GMAW torch, water-cooled"
+    type: {id: ex:vocab/welding-torch, title: "welding torch"}
+    part_of: [ex:machine/waam-cell-01]
+  - id: ex:tool/contact-tip-12
+    title: "Contact tip 1.2 mm, CuCrZr"
+    type: {id: ex:vocab/contact-tip, title: "contact tip"}
+    is_consumable: true
+  - id: ex:tool/extensometer-01
+    title: "Contact extensometer"
+    type: {id: ex:vocab/extensometer, title: "extensometer"}
+    manufacturer: "Instron"
+    model_name: "EX2620-602"
+
+# --------------------------------------------------------------- material lots
+materials:
+  - id: ex:material/wire-er70s6-lot-4711
+    title: ["ER70S-6 wire, lot 4711"]
+    type: {id: ex:vocab/wire, title: "wire feedstock"}
+    material_designation: "EN ISO 14341-A G 42 3 M21 3Si1"
+    lot_number: "4711"
+    has_quantitative_attribute:
+      - title: "nominal wire diameter"
+        value: 1.2
+        unit: unit:MilliM
+        has_quantity_type: quantitykind:Diameter
+        value_role: NOMINAL
+  - id: ex:material/plate-s235jr-0815
+    title: ["S235JR substrate plate, 8 mm"]
+    type: {id: ex:vocab/substrate-plate, title: "substrate plate"}
+    material_designation: "S235JR"
+    lot_number: "0815"
+
+# ------------------------------------------------- standard device configurations
+device_configurations:
+  - id: ex:config/titan-xq-400-std
+    title: "Standard synergic set-up, steel 1.2 mm, Ar + 20 % CO2"
+    template_version: "1"
+    template_status: ACTIVE
+    configures: ex:machine/ewm-titan-xq-400
+    has_qualitative_attribute:
+      - title: "synergic line"
+        value: "steel / 1.2 mm / Ar + 20 % CO2 / pulse"
+      - title: "firmware version"
+        value: "PLACEHOLDER"
+  - id: ex:config/optris-ct-std
+    title: "Pyrometer standard set-up for mild steel"
+    template_version: "1"
+    template_status: ACTIVE
+    configures: ex:machine/optris-ct-01
+    sampling_rate:
+      - value: 10
+        unit: unit:HZ
+        has_quantity_type: quantitykind:Frequency
+    has_quantitative_attribute:
+      - title: "emissivity"
+        value: 0.5
+        unit: unit:UNITLESS
+        has_quantity_type: quantitykind:Emissivity
+
+# --------------------------------------------------- standard operating procedures
+procedures:
+  - id: ex:sop/waam-er70s6-pulse-v2
+    record_type: WAAMProcedure
+    title: "SOP WAAM thin wall, ER70S-6, synergic pulse"
+    template_version: "2"
+    previous_version: ex:sop/waam-er70s6-pulse-v1   # not shown
+    template_status: ACTIVE
+    document_reference:
+      - {id: ex:docs/sop-waam-er70s6-v2.pdf, title: "SOP document"}
+    arc_process_variant:
+      - value: "synergic pulsed GMAW (EWM MAG-PULS)"
+    wire_feed_speed:
+      - {value: 8, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+    travel_speed:
+      - {value: 0.4, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+    contact_tip_to_work_distance:
+      - {value: 15, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    shielding_gas:
+      - value: "Ar + 20 % CO2"
+    shielding_gas_flow_rate:
+      - {value: 17, unit: unit:L-PER-MIN, has_quantity_type: quantitykind:VolumeFlowRate}
+    interlayer_dwell_logic: TEMPERATURE_TRIGGERED
+    interpass_temperature:
+      - {value: 400, upper_bound: 400, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+    deposition_strategy: OSCILLATION
+    programmed_layer_height:
+      - {value: 1.7, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    number_of_layers: 40
+    # generic fallback for a setting that has no named slot (yet)
+    has_qualitative_attribute:
+      - title: "torch orientation"
+        value: "vertical"
+  - id: ex:sop/tensile-iso6892-rt-v1
+    record_type: TensileTestProcedure
+    title: "SOP tensile test at room temperature"
+    template_version: "1"
+    template_status: ACTIVE
+    test_standard:
+      - title: "ISO 6892-1"
+    test_rate_control: CROSSHEAD_SPEED
+    test_rate:
+      - {value: 2, unit: unit:MilliM-PER-MIN, has_quantity_type: quantitykind:Speed}
+    test_temperature:
+      - {value: 23, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+
+# ------------------------------------------------------- workpieces and specimens
+workpieces:
+  - id: ex:workpiece/wall-2026-001
+    title: ["Wall 2026-001"]
+    type: {id: ex:vocab/thin-wall, title: "wall"}
+    was_generated_by: [ex:run/waam-2026-001]
+specimens:
+  - id: ex:specimen/wall-2026-001-V1
+    title: ["Tensile specimen V1 from wall 2026-001"]
+    type: {id: ex:vocab/tensile-specimen, title: "tensile specimen"}
+    derived_from: ex:workpiece/wall-2026-001
+    was_generated_by: [ex:run/cutting-2026-001]
+    extraction_location:
+      region_label: "middle"
+      height_above_substrate:
+        - {value: 35, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    specimen_orientation: ALONG_BUILD_DIRECTION
+    surface_condition: MACHINED
+    specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
+
+# ---------------------------------------------------------------- process steps
+process_steps:
+  - id: ex:run/waam-2026-001
+    record_type: WAAMDeposition
+    title: ["Deposition of wall 2026-001"]
+    type: {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
+    started_at_time: "2026-11-03T09:12:00+01:00"
+    ended_at_time: "2026-11-03T11:14:00+01:00"
+    used_machine: [ex:machine/waam-cell-01]
+    used_tool: [ex:tool/torch-01, ex:tool/contact-tip-12]
+    used_material: [ex:material/wire-er70s6-lot-4711, ex:material/plate-s235jr-0815]
+    # the procedure as run: based on the SOP, states only what differs
+    realized_plan:
+      id: ex:run/waam-2026-001/procedure
+      title: "Procedure as run for waam-2026-001"
+      based_on: ex:sop/waam-er70s6-pulse-v2
+      interpass_temperature:
+        - {value: 300, upper_bound: 300, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+      number_of_layers: 42
+      toolpath_program: {id: ex:files/wall_220x20x70_osc.mpf, title: "CNC program"}
+    # the power source as configured: nothing changed, so only based_on
+    uses_configuration:
+      - id: ex:run/waam-2026-001/power-source-config
+        title: "Power source set-up for run waam-2026-001"
+        based_on: ex:config/titan-xq-400-std
+        configures: ex:machine/ewm-titan-xq-400
+    generated_item: [ex:workpiece/wall-2026-001]
+    precedes: [ex:run/cutting-2026-001]
+  - id: ex:run/cutting-2026-001
+    title: ["Specimen extraction from wall 2026-001"]
+    type: {id: ex:vocab/wire-edm-cutting, title: "wire EDM cutting"}
+    used_machine: [ex:machine/wire-edm-01]
+    used_workpiece: [ex:workpiece/wall-2026-001]
+    generated_item: [ex:specimen/wall-2026-001-V1]

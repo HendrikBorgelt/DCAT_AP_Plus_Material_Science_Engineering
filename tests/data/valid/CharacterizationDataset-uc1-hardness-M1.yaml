@@ -1,0 +1,20 @@
+# UC1 dataset 4: hardness profile on the cross-section M1 (generic procedure, one generic change).
+id: ex:dataset/wall-2026-002-M1-hardness
+title: ["Hardness profile of cross-section M1"]
+description: ["Vickers HV0.5 profile from substrate to top of wall 2026-002, stress relieved."]
+is_about_entity: [ex:specimen/wall-2026-002-M1]
+was_generated_by:
+  - id: ex:dataset/wall-2026-002-M1-hardness/test
+    record_type: Characterization
+    title: ["Vickers hardness profile"]
+    type: {id: ex:vocab/vickers-hardness-test, title: "Vickers hardness test"}
+    evaluated_entity: [ex:specimen/wall-2026-002-M1]
+    used_machine: [ex:machine/hardness-tester-01]
+    realized_plan:
+      id: ex:dataset/wall-2026-002-M1-hardness/test/plan
+      title: "Hardness profile as run"
+      based_on: ex:sop/hv05-profile-v1
+      has_quantitative_attribute:
+        - {title: "indent spacing", value: 1.0, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    investigated_property:
+      - {id: ex:vocab/vickers-hardness, title: "Vickers hardness"}

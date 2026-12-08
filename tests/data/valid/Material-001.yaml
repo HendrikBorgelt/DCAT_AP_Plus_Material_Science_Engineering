@@ -1,0 +1,11 @@
+# validate-as: Material
+# A material lot with its certificate.
+id: ex:material/wire-er70s6-lot-4711
+title: ["ER70S-6 wire, lot 4711"]
+type: {id: ex:vocab/wire, title: "wire feedstock"}
+material_designation: "EN ISO 14341-A G 42 3 M21 3Si1"
+lot_number: "4711"
+supplier: "PLACEHOLDER"
+certificate: {id: ex:docs/cert-4711.pdf, title: "Inspection certificate 3.1"}
+has_quantitative_attribute:
+  - {title: "nominal wire diameter", value: 1.2, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter, value_role: NOMINAL}

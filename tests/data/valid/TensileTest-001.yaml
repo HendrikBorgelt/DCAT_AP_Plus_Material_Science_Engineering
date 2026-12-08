@@ -1,0 +1,15 @@
+# validate-as: TensileTest
+# A tensile test that deviates from its SOP in one setting.
+id: ex:dataset/wall-2026-002-H1-tensile/test
+title: ["Tensile test H1"]
+evaluated_entity: [ex:specimen/wall-2026-002-H1]
+used_machine: [ex:machine/instron-5585h]
+used_tool: [ex:tool/extensometer-01]
+realized_plan:
+  id: ex:dataset/wall-2026-002-H1-tensile/test/plan
+  title: "Tensile test as run"
+  based_on: ex:sop/tensile-iso6892-rt-v1
+  test_rate:
+    - {value: 1, unit: unit:MilliM-PER-MIN, has_quantity_type: quantitykind:Speed}
+investigated_property:
+  - {id: ex:vocab/ultimate-tensile-strength, title: "ultimate tensile strength"}

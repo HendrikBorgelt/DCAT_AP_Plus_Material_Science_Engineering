@@ -1,0 +1,8 @@
+# validate-as: LocationInPart
+# Top of the wall, near the end of the deposition path.
+region_label: "top end"
+height_above_substrate:
+  - {value: 62, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+position_along_path:
+  - {value: 190, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+description: "Measured from the arc start of layer 1 (x = 0 in the CNC program)."

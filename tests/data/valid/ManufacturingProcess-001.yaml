@@ -1,0 +1,15 @@
+# validate-as: ManufacturingProcess
+# A heat-treatment step: generic procedure, new workpiece state as output.
+id: ex:run/heat-treatment-2026-002
+title: ["Stress relief of wall 2026-002"]
+type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+started_at_time: "2026-11-05T08:00:00+01:00"
+ended_at_time: "2026-11-05T14:30:00+01:00"
+used_machine: [ex:machine/furnace-01]
+used_workpiece: [ex:workpiece/wall-2026-002]
+realized_plan:
+  id: ex:run/heat-treatment-2026-002/procedure
+  title: "Stress relief as run"
+  based_on: ex:sop/stress-relief-600c-v1
+generated_item: [ex:workpiece/wall-2026-002-sr]
+precedes: [ex:run/cutting-2026-002]

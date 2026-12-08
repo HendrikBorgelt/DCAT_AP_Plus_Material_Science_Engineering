@@ -1,0 +1,13 @@
+# validate-as: Characterization
+# A hardness profile: generic characterization with a generic procedure.
+id: ex:dataset/wall-2026-002-M1-hardness/test
+title: ["Vickers hardness profile"]
+type: {id: ex:vocab/vickers-hardness-test, title: "Vickers hardness test"}
+evaluated_entity: [ex:specimen/wall-2026-002-M1]
+used_machine: [ex:machine/hardness-tester-01]
+realized_plan:
+  id: ex:dataset/wall-2026-002-M1-hardness/test/plan
+  title: "Hardness profile as run"
+  based_on: ex:sop/hv05-profile-v1
+investigated_property:
+  - {id: ex:vocab/vickers-hardness, title: "Vickers hardness"}

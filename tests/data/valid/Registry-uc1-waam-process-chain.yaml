@@ -1,0 +1,164 @@
+# UC1 - WAAM process chain: build -> stress relief -> specimen extraction -> CT, tensile, hardness.
+# Adds to examples/Registry-001.yaml (machine pool, wire lot, institute SOP), which it references by IRI.
+# Illustrative values; IRIs, times and lot numbers are invented.
+
+machines:
+  - id: ex:machine/furnace-01
+    title: "Chamber furnace"
+    type: {id: ex:vocab/heat-treatment-furnace, title: "heat-treatment furnace"}
+    capable_of:
+      - {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+  - id: ex:machine/ct-01
+    title: "Industrial CT"
+    type: {id: ex:vocab/x-ray-ct, title: "X-ray computed tomography system"}
+  - id: ex:machine/hardness-tester-01
+    title: "Micro-hardness tester"
+    type: {id: ex:vocab/hardness-tester, title: "hardness tester"}
+
+# A newer version of the power-source standard configuration (firmware update).
+device_configurations:
+  - id: ex:config/titan-xq-400-std-v2
+    title: "Standard synergic set-up, steel 1.2 mm, Ar + 20 % CO2 (firmware update)"
+    template_version: "2"
+    previous_version: ex:config/titan-xq-400-std
+    template_status: ACTIVE
+    configures: ex:machine/ewm-titan-xq-400
+    has_qualitative_attribute:
+      - {title: "synergic line", value: "steel / 1.2 mm / Ar + 20 % CO2 / pulse"}
+      - {title: "firmware version", value: "PLACEHOLDER-2"}
+
+procedures:
+  # Level 2 of the chain: a group variant of the institute SOP (level 1, in Registry-001).
+  - id: ex:sop/waam-er70s6-pulse-v2-groupB
+    record_type: WAAMProcedure
+    title: "Group B variant: bidirectional, fixed dwell"
+    template_version: "1"
+    template_status: ACTIVE
+    based_on: ex:sop/waam-er70s6-pulse-v2
+    travel_speed:
+      - {value: 0.5, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+    deposition_strategy: BIDIRECTIONAL
+    interlayer_dwell_logic: FIXED_TIME
+    interlayer_dwell_time:
+      - {value: 120, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+  - id: ex:sop/stress-relief-600c-v1
+    title: "SOP stress relief 600 °C"
+    template_version: "1"
+    template_status: ACTIVE
+    type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+    has_quantitative_attribute:
+      - {title: "holding temperature", value: 600, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+      - {title: "holding time", value: 2, unit: unit:HR, has_quantity_type: quantitykind:Time}
+    has_qualitative_attribute:
+      - {title: "furnace atmosphere", value: "argon"}
+      - {title: "cooling", value: "furnace cooling"}
+  - id: ex:sop/ct-wall-v1
+    title: "SOP CT of WAAM walls"
+    template_version: "1"
+    template_status: ACTIVE
+    has_quantitative_attribute:
+      - {title: "voxel size", value: 50, unit: unit:MicroM, has_quantity_type: quantitykind:Length}
+      - {title: "tube voltage", value: 200, unit: unit:KiloV, has_quantity_type: quantitykind:Voltage}
+  - id: ex:sop/hv05-profile-v1
+    title: "SOP Vickers HV0.5 profile along build direction"
+    template_version: "1"
+    template_status: ACTIVE
+    has_quantitative_attribute:
+      - {title: "test force", value: 4.903, unit: unit:N, has_quantity_type: quantitykind:Force}
+      - {title: "dwell time", value: 10, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+      - {title: "indent spacing", value: 0.5, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    has_qualitative_attribute:
+      - {title: "standard", value: "ISO 6507-1"}
+
+workpieces:
+  - id: ex:workpiece/wall-2026-002
+    title: ["Wall 2026-002, as built"]
+    type: {id: ex:vocab/thin-wall, title: "wall"}
+    was_generated_by: [ex:run/waam-2026-002]
+  - id: ex:workpiece/wall-2026-002-sr
+    title: ["Wall 2026-002, stress relieved"]
+    type: {id: ex:vocab/thin-wall, title: "wall"}
+    derived_from: ex:workpiece/wall-2026-002
+    was_generated_by: [ex:run/heat-treatment-2026-002]
+
+specimens:
+  - id: ex:specimen/wall-2026-002-V2
+    title: ["Tensile specimen V2"]
+    type: {id: ex:vocab/tensile-specimen, title: "tensile specimen"}
+    derived_from: ex:workpiece/wall-2026-002-sr
+    was_generated_by: [ex:run/cutting-2026-002]
+    extraction_location:
+      region_label: "middle"
+      height_above_substrate:
+        - {value: 35, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    specimen_orientation: ALONG_BUILD_DIRECTION
+    surface_condition: MACHINED
+    specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
+  - id: ex:specimen/wall-2026-002-H1
+    title: ["Tensile specimen H1"]
+    type: {id: ex:vocab/tensile-specimen, title: "tensile specimen"}
+    derived_from: ex:workpiece/wall-2026-002-sr
+    was_generated_by: [ex:run/cutting-2026-002]
+    extraction_location:
+      region_label: "top"
+      height_above_substrate:
+        - {value: 60, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      position_along_path:
+        - {value: 110, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    specimen_orientation: ALONG_TRAVEL_DIRECTION
+    surface_condition: MACHINED
+    specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
+  - id: ex:specimen/wall-2026-002-M1
+    title: ["Metallographic cross-section M1"]
+    type: {id: ex:vocab/metallographic-section, title: "metallographic cross-section"}
+    derived_from: ex:workpiece/wall-2026-002-sr
+    was_generated_by: [ex:run/cutting-2026-002]
+    extraction_location:
+      region_label: "middle, full height"
+      description: "Section plane normal to the travel direction, from substrate to top."
+    specimen_orientation: TRANSVERSE
+    surface_condition: POLISHED
+
+process_steps:
+  # Level 3 of the chain: the run, based on the group variant.
+  - id: ex:run/waam-2026-002
+    record_type: WAAMDeposition
+    title: ["Deposition of wall 2026-002"]
+    type: {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
+    started_at_time: "2026-11-04T08:40:00+01:00"
+    ended_at_time: "2026-11-04T12:05:00+01:00"
+    used_machine: [ex:machine/waam-cell-01]
+    used_tool: [ex:tool/torch-01, ex:tool/contact-tip-12]
+    used_material: [ex:material/wire-er70s6-lot-4711, ex:material/plate-s235jr-0815]
+    realized_plan:
+      id: ex:run/waam-2026-002/procedure
+      title: "Procedure as run for waam-2026-002"
+      based_on: ex:sop/waam-er70s6-pulse-v2-groupB
+      number_of_layers: 50
+      toolpath_program: {id: ex:files/wall_220x6x85_bidir.mpf, title: "CNC program"}
+    uses_configuration:
+      - id: ex:run/waam-2026-002/power-source-config
+        title: "Power source set-up for run waam-2026-002"
+        based_on: ex:config/titan-xq-400-std-v2
+        configures: ex:machine/ewm-titan-xq-400
+    generated_item: [ex:workpiece/wall-2026-002]
+    precedes: [ex:run/heat-treatment-2026-002]
+  - id: ex:run/heat-treatment-2026-002
+    title: ["Stress relief of wall 2026-002"]
+    type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+    started_at_time: "2026-11-05T08:00:00+01:00"
+    ended_at_time: "2026-11-05T14:30:00+01:00"
+    used_machine: [ex:machine/furnace-01]
+    used_workpiece: [ex:workpiece/wall-2026-002]
+    realized_plan:
+      id: ex:run/heat-treatment-2026-002/procedure
+      title: "Stress relief as run"
+      based_on: ex:sop/stress-relief-600c-v1
+    generated_item: [ex:workpiece/wall-2026-002-sr]
+    precedes: [ex:run/cutting-2026-002]
+  - id: ex:run/cutting-2026-002
+    title: ["Specimen extraction from wall 2026-002"]
+    type: {id: ex:vocab/wire-edm-cutting, title: "wire EDM cutting"}
+    used_machine: [ex:machine/wire-edm-01]
+    used_workpiece: [ex:workpiece/wall-2026-002-sr]
+    generated_item: [ex:specimen/wall-2026-002-V2, ex:specimen/wall-2026-002-H1, ex:specimen/wall-2026-002-M1]

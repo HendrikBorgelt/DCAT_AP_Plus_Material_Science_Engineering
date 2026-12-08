@@ -1,0 +1,13 @@
+# validate-as: Procedure
+# A generic procedure template: settings without named slots go into the generic attributes.
+id: ex:sop/stress-relief-600c-v1
+title: "SOP stress relief 600 °C"
+template_version: "1"
+template_status: ACTIVE
+type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+has_quantitative_attribute:
+  - {title: "holding temperature", value: 600, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+  - {title: "holding time", value: 2, unit: unit:HR, has_quantity_type: quantitykind:Time}
+has_qualitative_attribute:
+  - {title: "furnace atmosphere", value: "argon"}
+  - {title: "cooling", value: "furnace cooling"}

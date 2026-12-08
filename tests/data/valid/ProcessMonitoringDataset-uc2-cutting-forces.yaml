@@ -1,0 +1,19 @@
+# UC2 dataset 1: cutting forces recorded during the boring run.
+id: ex:dataset/boring-2026-017-forces
+title: ["Cutting forces during finish boring of tube 17"]
+description: ["Three-component cutting force at 10 kHz, dynamometer under the tool holder."]
+is_about_activity: [ex:run/boring-2026-017]
+was_generated_by:
+  - id: ex:dataset/boring-2026-017-forces/recording
+    title: ["Force recording"]
+    evaluated_activity: [ex:run/boring-2026-017]
+    used_machine: [ex:machine/dynamometer-01]
+    uses_configuration:
+      - id: ex:run/boring-2026-017/dynamometer-config
+        title: "Dynamometer set-up for run boring-2026-017 (unchanged)"
+        based_on: ex:config/dynamometer-std
+        configures: ex:machine/dynamometer-01
+    investigated_property:
+      - {id: ex:vocab/cutting-force, title: "cutting force"}
+      - {id: ex:vocab/feed-force, title: "feed force"}
+      - {id: ex:vocab/passive-force, title: "passive force"}

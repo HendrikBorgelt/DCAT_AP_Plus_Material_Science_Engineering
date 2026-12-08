@@ -1,0 +1,23 @@
+# UC1 dataset 3: tensile test of H1, run at a lower rate than the SOP says.
+id: ex:dataset/wall-2026-002-H1-tensile
+title: ["Tensile test of specimen H1 from wall 2026-002"]
+description: ["Room-temperature tensile test, specimen along the travel direction, top region; crosshead speed reduced to 1 mm/min."]
+is_about_entity: [ex:specimen/wall-2026-002-H1]
+was_generated_by:
+  - id: ex:dataset/wall-2026-002-H1-tensile/test
+    record_type: TensileTest
+    title: ["Tensile test"]
+    evaluated_entity: [ex:specimen/wall-2026-002-H1]
+    started_at_time: "2026-11-10T10:15:00+01:00"
+    used_machine: [ex:machine/instron-5585h]
+    used_tool: [ex:tool/extensometer-01]
+    realized_plan:
+      id: ex:dataset/wall-2026-002-H1-tensile/test/plan
+      title: "Tensile test as run"
+      based_on: ex:sop/tensile-iso6892-rt-v1
+      test_rate:
+        - {value: 1, unit: unit:MilliM-PER-MIN, has_quantity_type: quantitykind:Speed}
+    investigated_property:
+      - {id: ex:vocab/ultimate-tensile-strength, title: "ultimate tensile strength"}
+      - {id: ex:vocab/yield-strength, title: "yield strength"}
+      - {id: ex:vocab/elongation-after-fracture, title: "elongation after fracture"}

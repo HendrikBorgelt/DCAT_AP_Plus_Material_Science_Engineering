@@ -1,0 +1,12 @@
+# validate-as: ProcessMonitoring
+# The recording that produced a monitoring dataset; names the signals, not their values.
+id: ex:dataset/waam-2026-001-monitoring/recording
+title: ["Recording of process signals"]
+evaluated_activity: [ex:run/waam-2026-001]
+used_machine: [ex:machine/optris-ct-01]
+uses_configuration:
+  - id: ex:run/waam-2026-001/pyrometer-config
+    title: "Pyrometer set-up for run waam-2026-001"
+    based_on: ex:config/optris-ct-std
+investigated_property:
+  - {id: ex:vocab/surface-temperature, title: "surface temperature"}

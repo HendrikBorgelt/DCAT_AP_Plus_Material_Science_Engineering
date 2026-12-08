@@ -1,0 +1,8 @@
+# validate-as: DeviceConfiguration
+# A run-specific configuration: based on the standard pyrometer set-up, one setting changed.
+id: ex:run/waam-2026-001/pyrometer-config
+title: "Pyrometer set-up for run waam-2026-001"
+based_on: ex:config/optris-ct-std
+configures: ex:machine/optris-ct-01
+sampling_rate:
+  - {value: 100, unit: unit:HZ, has_quantity_type: quantitykind:Frequency}

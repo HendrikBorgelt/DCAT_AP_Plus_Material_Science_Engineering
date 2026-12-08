@@ -1,0 +1,20 @@
+# UC1 dataset 2: CT of the stress-relieved wall, before cutting.
+id: ex:dataset/wall-2026-002-sr-ct
+title: ["CT of wall 2026-002 after stress relief"]
+description: ["X-ray CT volume of the whole wall, used to place specimens away from pores."]
+is_about_entity: [ex:workpiece/wall-2026-002-sr]
+was_generated_by:
+  - id: ex:dataset/wall-2026-002-sr-ct/scan
+    record_type: Characterization
+    title: ["CT scan"]
+    type: {id: ex:vocab/x-ray-ct-scan, title: "X-ray computed tomography"}
+    evaluated_entity: [ex:workpiece/wall-2026-002-sr]
+    started_at_time: "2026-11-06T09:00:00+01:00"
+    used_machine: [ex:machine/ct-01]
+    realized_plan:
+      id: ex:dataset/wall-2026-002-sr-ct/scan/plan
+      title: "CT procedure as run"
+      based_on: ex:sop/ct-wall-v1
+    investigated_property:
+      - {id: ex:vocab/internal-porosity, title: "internal porosity"}
+    precedes: [ex:run/cutting-2026-002]

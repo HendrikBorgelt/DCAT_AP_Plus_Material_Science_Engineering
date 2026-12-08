@@ -1,0 +1,22 @@
+# validate-as: WAAMDeposition
+# A WAAM build: machine, tools, material, plan (deltas only), configuration, output.
+id: ex:run/waam-2026-001
+title: ["Deposition of wall 2026-001"]
+type: {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
+started_at_time: "2026-11-03T09:12:00+01:00"
+ended_at_time: "2026-11-03T11:14:00+01:00"
+used_machine: [ex:machine/waam-cell-01]
+used_tool: [ex:tool/torch-01, ex:tool/contact-tip-12]
+used_material: [ex:material/wire-er70s6-lot-4711, ex:material/plate-s235jr-0815]
+realized_plan:
+  id: ex:run/waam-2026-001/procedure
+  title: "Procedure as run for waam-2026-001"
+  based_on: ex:sop/waam-er70s6-pulse-v2
+  number_of_layers: 42
+uses_configuration:
+  - id: ex:run/waam-2026-001/power-source-config
+    title: "Power source set-up for run waam-2026-001"
+    based_on: ex:config/titan-xq-400-std
+    configures: ex:machine/ewm-titan-xq-400
+generated_item: [ex:workpiece/wall-2026-001]
+precedes: [ex:run/cutting-2026-001]

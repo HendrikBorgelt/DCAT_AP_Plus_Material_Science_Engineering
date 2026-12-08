@@ -1,0 +1,14 @@
+# validate-as: Specimen
+# A tensile specimen with where and how it was taken.
+id: ex:specimen/wall-2026-001-V1
+title: ["Tensile specimen V1 from wall 2026-001"]
+type: {id: ex:vocab/tensile-specimen, title: "tensile specimen"}
+derived_from: ex:workpiece/wall-2026-001
+was_generated_by: [ex:run/cutting-2026-001]
+extraction_location:
+  region_label: "middle"
+  height_above_substrate:
+    - {value: 35, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+specimen_orientation: ALONG_BUILD_DIRECTION
+surface_condition: MACHINED
+specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
