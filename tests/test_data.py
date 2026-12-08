@@ -5,7 +5,7 @@ import glob
 import pytest
 from pathlib import Path
 
-import dc_mse.datamodel.dc_mse
+import dp_mse.datamodel.dp_mse
 from linkml_runtime.loaders import yaml_loader
 
 DATA_DIR_VALID = Path(__file__).parent / "data" / "valid"
@@ -20,7 +20,7 @@ def test_valid_data_files(filepath):
     """Test loading of all valid data files."""
     target_class_name = Path(filepath).stem.split("-")[0]
     tgt_class = getattr(
-        dc_mse.datamodel.dc_mse,
+        dp_mse.datamodel.dp_mse,
         target_class_name,
     )
     obj = yaml_loader.load(filepath, target_class=tgt_class)
