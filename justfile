@@ -106,10 +106,12 @@ clean: _wsl2_compat_check _clean_project
 [group('model development')]
 site: gen-project gen-doc
 
-# Deploy documentation site to Github Pages
+# Deploy documentation site to Github Pages as version "dev" (normally done by
+# the deploy-docs workflow). Do not use "mkdocs gh-deploy": it replaces the whole
+# gh-pages branch and deletes all versions published with mike.
 [group('deployment')]
 deploy: site
-  mkd-gh-deploy
+  uv run mike deploy --push --update-aliases dev
 
 # Run all tests
 [group('model development')]

@@ -73,7 +73,7 @@ materials:
         value: 1.2
         unit: unit:MilliM
         has_quantity_type: quantitykind:Diameter
-        value_role: NOMINAL
+        value_role: nominal
   - id: ex:material/plate-s235jr-0815
     title: ["S235JR substrate plate, 8 mm"]
     type: {id: ex:vocab/substrate-plate, title: "substrate plate"}
@@ -85,7 +85,7 @@ device_configurations:
   - id: ex:config/titan-xq-400-std
     title: "Standard synergic set-up, steel 1.2 mm, Ar + 20 % CO2"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     configures: ex:machine/ewm-titan-xq-400
     has_qualitative_attribute:
       - title: "synergic line"
@@ -95,7 +95,7 @@ device_configurations:
   - id: ex:config/optris-ct-std
     title: "Pyrometer standard set-up for mild steel"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     configures: ex:machine/optris-ct-01
     sampling_rate:
       - value: 10
@@ -114,7 +114,7 @@ procedures:
     title: "SOP WAAM thin wall, ER70S-6, synergic pulse"
     template_version: "2"
     previous_version: ex:sop/waam-er70s6-pulse-v1   # not shown
-    template_status: ACTIVE
+    template_status: active
     document_reference:
       - {id: ex:docs/sop-waam-er70s6-v2.pdf, title: "SOP document"}
     arc_process_variant:
@@ -129,10 +129,10 @@ procedures:
       - value: "Ar + 20 % CO2"
     shielding_gas_flow_rate:
       - {value: 17, unit: unit:L-PER-MIN, has_quantity_type: quantitykind:VolumeFlowRate}
-    interlayer_dwell_logic: TEMPERATURE_TRIGGERED
+    interlayer_dwell_logic: temperature_triggered
     interpass_temperature:
       - {value: 400, upper_bound: 400, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
-    deposition_strategy: OSCILLATION
+    deposition_strategy: oscillation
     programmed_layer_height:
       - {value: 1.7, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
     number_of_layers: 40
@@ -144,10 +144,10 @@ procedures:
     record_type: TensileTestProcedure
     title: "SOP tensile test at room temperature"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     test_standard:
       - title: "ISO 6892-1"
-    test_rate_control: CROSSHEAD_SPEED
+    test_rate_control: crosshead_speed
     test_rate:
       - {value: 2, unit: unit:MilliM-PER-MIN, has_quantity_type: quantitykind:Speed}
     test_temperature:
@@ -169,14 +169,14 @@ specimens:
       region_label: "middle"
       height_above_substrate:
         - {value: 35, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
-    specimen_orientation: ALONG_BUILD_DIRECTION
-    surface_condition: MACHINED
+    specimen_orientation: along_build_direction
+    surface_condition: machined
     specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
 
 # ---------------------------------------------------------------- process steps
 process_steps:
   - id: ex:run/waam-2026-001
-    record_type: WAAMDeposition
+    record_type: DEDDeposition
     title: ["Deposition of wall 2026-001"]
     type: {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
     started_at_time: "2026-11-03T09:12:00+01:00"

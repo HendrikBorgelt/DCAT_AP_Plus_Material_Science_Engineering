@@ -1,0 +1,43 @@
+# validate-as: PBFProcedure
+# A laser powder bed fusion parameter set. Beam settings differ per region of the part, so
+# each region kind gets an ExposureParameterSet that states only its own values.
+id: ex:sop/lpbf-316l-30um-v3
+title: "L-PBF 316L, 30 µm layers"
+template_version: "3"
+previous_version: ex:sop/lpbf-316l-30um-v2
+template_status: active
+pbf_process_type: {id: ex:vocab/laser-pbf, title: "laser powder bed fusion"}
+programmed_layer_height:
+  - {value: 0.03, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+layer_rotation_angle:
+  - {value: 67, unit: unit:DEG, has_quantity_type: quantitykind:Angle}
+deposition_strategy: contour_plus_infill
+build_platform_temperature:
+  - {value: 80, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+recoating_passes: 1
+contour_count: 2
+shielding_gas:
+  - value: "Ar 4.6"
+oxygen_limit:
+  - {value: 1000, unit: unit:PPM, has_quantity_type: quantitykind:MoleFraction}
+exposure_parameter_sets:
+  - region_kind: infill
+    laser_power:
+      - {value: 200, unit: unit:W, has_quantity_type: quantitykind:Power}
+    travel_speed:
+      - {value: 800, unit: unit:MilliM-PER-SEC, has_quantity_type: quantitykind:Speed}
+    hatch_distance:
+      - {value: 0.10, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+  - region_kind: contour
+    laser_power:
+      - {value: 120, unit: unit:W, has_quantity_type: quantitykind:Power}
+    travel_speed:
+      - {value: 500, unit: unit:MilliM-PER-SEC, has_quantity_type: quantitykind:Speed}
+  - region_kind: down_skin
+    laser_power:
+      - {value: 100, unit: unit:W, has_quantity_type: quantitykind:Power}
+support_specification:
+  support_type: block
+  support_height:
+    - {value: 3, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+  support_removal_method: "wire EDM, then grinding"

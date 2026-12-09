@@ -1,25 +1,68 @@
 ---
 site_name: "DCAT_AP_Plus_Material_Science_Engineering"
+site_url: https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering
+repo_url: https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering
+
+# Look and feel follow the DCAT-AP+ documentation (nfdi-de/dcat-ap-plus):
+# Material theme, blue-grey/indigo palette, toggle between system/light/dark scheme,
+# and a logo that can differ between the light and the dark scheme.
 theme:
   # https://www.mkdocs.org/user-guide/configuration/#theme
   name: material
-  icon:
-    logo: material/book-open-page-variant
-  # palette:
-  #  scheme: slate
-  #  primary: cyan
+  # Template overrides (logo partial). Logo customization:
+  # https://github.com/squidfunk/mkdocs-material/discussions/2729
+  custom_dir: docs/overrides
+  # Used by docs/overrides/partials/logo.html; docs/stylesheets/extra.css shows
+  # the one that matches the active scheme. Placeholders: replace the SVG files
+  # (or point to a PNG) for a real logo.
+  logo_light_mode: 'images/dp_mse-logo-light.svg'
+  logo_dark_mode: 'images/dp_mse-logo-dark.svg'
+  favicon: 'images/dp_mse-logo-light.svg'
+
+  # Toggling between system/light/dark color schemes
+  # https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/
+  # Images can follow the scheme too: append #only-light or #only-dark to the
+  # image URL, e.g. ![diagram](images/x_dark.svg#only-dark) next to
+  # ![diagram](images/x_light.svg#only-light).
+  palette:
+
+    # Palette toggle for automatic mode
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: 'blue grey'
+      accent: 'indigo'
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: 'blue grey'
+      accent: 'indigo'
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+
   features:
+    - content.code.copy    # enable copy to clipboard
     - content.tabs.link
-    - header.autohide      # maximum screen space during scrolling
     - navigation.expand    # optimize user experience
     - navigation.instant   # optimize user experience
     - navigation.instant.progress
     - navigation.tracking  # update address bar
+    - search.highlight     # highlight search terms on the page
     - search.suggest       # suggest good completions
-    - content.code.copy    # enable copy to clipboard
 
-# extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
-extra_css: []
+# for adding extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
+extra_css:
+  - stylesheets/extra.css
 extra_javascript: []
 
 plugins:
@@ -27,9 +70,22 @@ plugins:
   - mknotebooks:
       execute: false
   - mermaid2:
-      version: 11.4.1
-  # https://pypi.org/project/mkdocs-pymdownx-material-extras
-  - mkdocs_pymdownx_material_extras:
+      # Mermaid.js version loaded from the CDN; 11.17.2 is the latest 11.x (2026-08).
+      version: 11.17.2
+      # Optionally provide a local copy of mermaid.js (path relative to docs/)
+      # javascript: local-js-pkgs/mermaid.min.js
+  - mike:
+      # Multi-version support, https://github.com/jimporter/mike
+      # The deploy-docs workflow publishes "dev" for every push to main, and
+      # vX.Y.Z (alias "latest") for every version tag.
+      canonical_version: "latest"
+      version_selector: true
+
+  # TODO rebuild docs on schema change see
+  # https://github.com/dalito/linkml-project-copier/issues/39
+  # - gen-files:
+  #     scripts:
+  #       - gen_pages.py  # or any other name or path
 
 markdown_extensions:
   - pymdownx.superfences:
@@ -61,18 +117,44 @@ watch:
 
 nav:
   - Home: index.md
+  - Getting started: getting-started.md
+  - Intended users: dp-mse-users.md
+  - Understanding the model:
+    - Overview: overview.md
+    - Design patterns: design-patterns.md
+  # docs/modules/*.md: hand-written introduction above a reference part that
+  # scripts/gen_module_docs.py generates (just gen-module-docs).
+  - Modules:
+    - Core: modules/core.md
+    - Deposition: modules/deposition.md
+    - Processing: modules/processing.md
+    - Monitoring: modules/monitoring.md
+    - Characterization: modules/characterization.md
+    - Simulation: modules/simulation.md
+  - Working with data:
+    - Records and queries: working-with-data/index.md
+    - Use cases: working-with-data/use-cases.md
+  - Contributing:
+    - How to extend: how-to-extend.md
   - Schema: elements/index.md
   - About: about.md
 
+# Version selector in the header (needs the mike plugin above).
+# https://squidfunk.github.io/mkdocs-material/setup/setting-up-versioning/
+extra:
+  version:
+    provider: mike
+    alias: true      # show aliases such as "latest" next to the version
+    default:
+      - latest
+
+# overrides/ holds theme templates, not pages: keep it out of the built site.
 exclude_docs: |
   /templates-linkml/
+  /overrides/
 
-site_url: https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering
-repo_url: https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering
-
-# Uncomment this block to enable use of Google Analytics.
-# Replace the property value with your own ID.
-# extra:
+# To enable Google Analytics, add this to the "extra" section above
+# and replace the property value with your own ID.
 #   analytics:
 #     provider: google
 #     property: G-XXXXXXXXXX

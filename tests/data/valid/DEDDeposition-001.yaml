@@ -1,4 +1,4 @@
-# validate-as: WAAMDeposition
+# validate-as: DEDDeposition
 # A WAAM build: machine, tools, material, plan (deltas only), configuration, output.
 id: ex:run/waam-2026-001
 title: ["Deposition of wall 2026-001"]

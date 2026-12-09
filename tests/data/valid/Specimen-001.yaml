@@ -9,6 +9,6 @@ extraction_location:
   region_label: "middle"
   height_above_substrate:
     - {value: 35, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
-specimen_orientation: ALONG_BUILD_DIRECTION
-surface_condition: MACHINED
+specimen_orientation: along_build_direction
+surface_condition: machined
 specimen_geometry: "round, neck diameter 4 mm, length 22 mm"

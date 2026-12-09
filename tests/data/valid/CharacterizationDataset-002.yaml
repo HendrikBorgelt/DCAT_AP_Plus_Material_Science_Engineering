@@ -1,0 +1,40 @@
+# validate-as: CharacterizationDataset
+# Residual stress of a wall by X-ray diffraction (sin²ψ). The plan is a DiffractionProcedure
+# (record_type names the subclass in the polymorphic realized_plan). A ResidualStressResult
+# states what the reported values are an average of; the stress values are the data.
+id: ex:dataset/wall-2026-002-rs-xrd
+title: ["Residual stress of wall 2026-002 by XRD"]
+description: ["Longitudinal and transverse residual stress at the surface of wall 2026-002, sin²ψ method."]
+is_about_entity: [ex:workpiece/wall-2026-002]
+was_generated_by:
+  - id: ex:dataset/wall-2026-002-rs-xrd/measurement
+    record_type: Characterization
+    title: ["XRD residual stress measurement"]
+    evaluated_entity: [ex:workpiece/wall-2026-002]
+    used_machine: [ex:machine/xrd-01]
+    laboratory: {name: ["PLACEHOLDER residual stress laboratory"]}
+    test_validity: valid
+    realized_plan:
+      record_type: DiffractionProcedure
+      id: ex:dataset/wall-2026-002-rs-xrd/measurement/plan
+      title: "XRD residual stress, as run"
+      based_on: ex:sop/xrd-rs-ferrite-v1
+      radiation_source: "Cr Kα"
+      tube_voltage:
+        - {value: 30, unit: unit:KiloV, has_quantity_type: quantitykind:Voltage}
+      tube_current:
+        - {value: 6.7, unit: unit:MilliA, has_quantity_type: quantitykind:ElectricCurrent}
+      beam_spot_size:
+        - {value: 1, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter}
+      measured_reflection: "α-Fe {211}"
+      stress_measurement_method: "sin²ψ, 11 ψ tilts between -45° and 45°"
+      diffraction_elastic_constants: "½s2 = 5.76e-6 1/MPa"
+    residual_stress_results:
+      - stress_kind: kind_i
+        stress_component: "σ11 along the travel direction and σ22 transverse to it"
+        information_depth:
+          - {value: 5, unit: unit:MicroM, has_quantity_type: quantitykind:Length}
+        measured_reflection: "α-Fe {211}"
+    investigated_property:
+      - {id: dp_mse_vocab:residual_stress, title: "residual stress"}
+      - {id: dp_mse_vocab:diffraction_line_broadening, title: "diffraction line broadening"}

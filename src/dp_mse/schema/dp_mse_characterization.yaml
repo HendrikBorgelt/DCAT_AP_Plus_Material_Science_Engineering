@@ -1,0 +1,2603 @@
+# ---------------------------------------------------------------------------
+# dp_MSE characterization
+# Bootstrapped on 2026-12-09 by crc_data_modeling/scripts/terms_to_schema.py from the term
+# sources (catalogue v0.15) and the skeleton; maintained by hand from here on.
+# Decisions: crc_data_modeling/docs/dp_mse_extension/worklog.md
+# ---------------------------------------------------------------------------
+id: https://w3id.org/HendrikBorgelt/dp_MSE/characterization
+name: dp_mse_characterization
+title: dp_MSE characterization
+description: 'Tests and measurements on workpieces and specimens: the characterization activity and its
+  dataset; mechanical test procedures (tensile, hardness, fatigue, tribological and component tests);
+  structural, chemical and residual-stress procedures (microscopy, diffraction, computed tomography, composition
+  analysis, hole drilling, ring-core milling); and records for metrology on hot parts.'
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp_mse: https://w3id.org/HendrikBorgelt/dp_MSE/
+  dp_mse_vocab: https://w3id.org/HendrikBorgelt/dp_MSE/vocab/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  prov: http://www.w3.org/ns/prov#
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  schema: http://schema.org/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  quantitykind: http://qudt.org/vocab/quantitykind/
+  m4i: http://w3id.org/nfdi4ing/metadata4ing#
+  obo: http://purl.obolibrary.org/obo/
+  pmd: https://w3id.org/pmd/co/
+  tto: https://w3id.org/pmd/tto/
+  mech: https://w3id.org/pmd/mech/
+  hto: https://w3id.org/pmd/hto/
+  vto: https://w3id.org/pmd/vto/
+  asmo: http://purls.helmholtz-metadaten.de/asmo/
+  time: http://www.w3.org/2006/time#
+  ex: http://example.org/
+default_prefix: dp_mse
+default_range: string
+imports:
+- dp_mse_core
+
+slots:
+
+  # --- TensileTestSettingsMixin ----------------------------------------------
+  test_standard:
+    description: Standard (and version) the test follows.
+    slot_uri: dcterms:conformsTo
+    range: Standard
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    close_mappings:
+    - pmd:PMD_0001026
+    annotations:
+      catalogue_ids: TC2, O9
+      term_file: characterization_mechanical
+  test_rate_control:
+    description: What the test rate refers to — crosshead speed, strain rate or stress rate.
+    slot_uri: dp_mse:test_rate_control
+    range: TestRateControlEnum
+    close_mappings:
+    - mech:MECH_0000010
+    annotations:
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+  test_rate:
+    is_a: has_quantitative_attribute
+    description: Test rate in the unit of its kind (mm/min, s⁻¹, MPa/s).
+    slot_uri: dp_mse:test_rate
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - tto:TTO_0000051
+    annotations:
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+      mapping_note: Crosshead speed maps to deformation speed (PMD_0080123), stress rate to TTO_0000052.
+  test_temperature:
+    is_a: has_quantitative_attribute
+    description: Test temperature.
+    slot_uri: dp_mse:test_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    broad_mappings:
+    - pmd:PMD_0000967
+    annotations:
+      unit_text: °C
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+
+  # --- TensileTestProcedure --------------------------------------------------
+  rate_schedule:
+    description: Changes of the test rate within the test, each with its switching point (e.g. after yield,
+      after 2 mm).
+    slot_uri: dp_mse:rate_schedule
+    range: RateSegment
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    annotations:
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+  extensometer_gauge_length:
+    is_a: has_quantitative_attribute
+    description: Gauge length of the extensometer.
+    slot_uri: dp_mse:extensometer_gauge_length
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    exact_mappings:
+    - tto:TTO_0000017
+    annotations:
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+  extensometer_removal_point:
+    description: When the extensometer was removed (e.g. after yield, at 2 % strain), which limits the strain
+      data.
+    slot_uri: dp_mse:extensometer_removal_point
+    range: string
+    annotations:
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+  original_gauge_length:
+    is_a: has_quantitative_attribute
+    description: Original gauge length of the test piece, needed to interpret elongation.
+    slot_uri: dp_mse:original_gauge_length
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    exact_mappings:
+    - tto:TTO_0000028
+    annotations:
+      catalogue_ids: SI7, SM27
+      term_file: characterization_mechanical
+
+  # --- Characterization ------------------------------------------------------
+  laboratory:
+    description: Laboratory or facility that carried out the measurement (internal, external, large-scale
+      facility).
+    slot_uri: dp_mse:laboratory
+    range: Agent
+    inlined: true
+    broad_mappings:
+    - obo:OBI_0000245
+    annotations:
+      catalogue_ids: TC1
+      term_file: characterization_mechanical
+  number_of_specimens:
+    description: Number of specimens tested under the same conditions.
+    slot_uri: dp_mse:number_of_specimens
+    range: integer
+    annotations:
+      catalogue_ids: TC1, SI12
+      term_file: characterization_mechanical
+  test_validity:
+    description: Outcome status of the test for one specimen (valid, invalid, excluded with reason, run-out).
+    slot_uri: dp_mse:test_validity
+    range: TestValidityEnum
+    related_mappings:
+    - mech:MECH_0002019
+    annotations:
+      catalogue_ids: SM31
+      term_file: characterization_mechanical
+      mapping_note: PMDco roles for the specimen side are failed specimen role (MECH_0002019), run out role
+        (MECH_0002018) and broken / unbroken tested test piece role (TTO).
+  laboratory_temperature:
+    is_a: has_quantitative_attribute
+    description: Room temperature during the measurement, as a value ("RT" is not enough).
+    slot_uri: dp_mse:laboratory_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    broad_mappings:
+    - pmd:PMD_0000967
+    annotations:
+      unit_text: °C
+      catalogue_ids: TC1
+      term_file: characterization_mechanical
+  analysis_software:
+    description: Software and version used for acquisition or evaluation.
+    slot_uri: dp_mse:analysis_software
+    range: string
+    broad_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: TC1, TC10
+      term_file: characterization_mechanical
+  hot_measurement_conditions:
+    description: Conditions of a measurement on a hot workpiece.
+    slot_uri: dp_mse:hot_measurement_conditions
+    range: HotMeasurementConditions
+    inlined: true
+  residual_stress_results:
+    description: What each reported residual-stress value is an average of (kind, component, information
+      depth, prior loading). The values themselves are data.
+    slot_uri: dp_mse:residual_stress_results
+    range: ResidualStressResult
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  # --- TribologicalTestProcedure ---------------------------------------------
+  test_level:
+    description: Category of the test from field test to simple specimen test (categories I–VI after DIN
+      50322).
+    slot_uri: dp_mse:test_level
+    range: TribologicalTestCategoryEnum
+    annotations:
+      catalogue_ids: O23, TC41
+      term_file: tribology
+  represented_component:
+    description: Component or contact that a model test stands for (e.g. radial shaft seal, sliding part
+      of a gear contact).
+    slot_uri: dp_mse:represented_component
+    range: string
+    annotations:
+      catalogue_ids: O23
+      term_file: tribology
+  transfer_rule:
+    description: Quantity kept equal between the model test and the component (line load, p·v, contact pressure),
+      and how the model geometry was chosen.
+    slot_uri: dp_mse:transfer_rule
+    range: string
+    annotations:
+      catalogue_ids: O23
+      term_file: tribology
+  lubricant:
+    description: Lubricant used in the test.
+    slot_uri: dp_mse:lubricant
+    range: Lubricant
+    inlined: false
+    close_mappings:
+    - pmd:PMD_0025026
+    annotations:
+      catalogue_ids: TC42
+      term_file: tribology
+  lubrication_method:
+    description: How the lubricant reaches the contact (circulating, sump with stated oil level, injection,
+      applied by hand, impregnated in the part, grease fill, solid lubricant).
+    slot_uri: dp_mse:lubrication_method
+    range: LubricationMethodEnum
+    annotations:
+      catalogue_ids: TC42
+      term_file: tribology
+  lubricant_quantity:
+    is_a: has_quantitative_attribute
+    description: Amount of lubricant (volume, or fill fraction of the free volume of a bearing).
+    slot_uri: dp_mse:lubricant_quantity
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020150
+    annotations:
+      catalogue_ids: TC42
+      term_file: tribology
+  load_stages:
+    description: Ordered stages of the test schedule, including running-in.
+    slot_uri: dp_mse:load_stages
+    range: LoadStage
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    list_elements_ordered: true
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+  stop_criterion:
+    description: Condition that ends the test or a stage (vibration threshold, friction or temperature limit,
+      pass time).
+    slot_uri: dp_mse:stop_criterion
+    range: string
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+  termination_reason:
+    description: Why the test ended (failure of the test part, stop criterion reached, failure of another
+      part, manual stop, planned end); decides whether a life value is censored.
+    slot_uri: dp_mse:termination_reason
+    range: TerminationReasonEnum
+    annotations:
+      catalogue_ids: TC43, SM31, SM64
+      term_file: tribology
+  test_atmosphere:
+    is_a: has_qualitative_attribute
+    description: Atmosphere around the contact during the test (laboratory air, inert gas, high vacuum).
+    slot_uri: dp_mse:test_atmosphere
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: TC44
+      term_file: tribology
+  test_chamber_pressure:
+    is_a: has_quantitative_attribute
+    description: Pressure in the test chamber (e.g. < 10⁻⁴ mbar for vacuum tests).
+    slot_uri: dp_mse:test_chamber_pressure
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mbar
+    broad_mappings:
+    - pmd:PMD_0000896
+    annotations:
+      catalogue_ids: TC44
+      term_file: tribology
+  specimen_conditioning:
+    description: Cleaning, drying and moisture or thermal conditioning before the test or before weighing,
+      with the time allowed until the next step.
+    slot_uri: dp_mse:specimen_conditioning
+    range: string
+    related_mappings:
+    - pmd:PMD_0000560
+    annotations:
+      catalogue_ids: TC44
+      term_file: tribology
+  test_assembly:
+    description: The assembly mounted in the rig, with test part and standard parts.
+    slot_uri: dp_mse:test_assembly
+    range: TestAssembly
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020152
+    annotations:
+      catalogue_ids: SI18
+      term_file: tribology
+
+  # --- LoadStage -------------------------------------------------------------
+  is_running_in:
+    description: Whether the stage is a running-in stage that is not evaluated.
+    slot_uri: dp_mse:is_running_in
+    range: boolean
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+  stage_load:
+    is_a: has_quantitative_attribute
+    description: Normal, axial or radial load of the stage, with its direction.
+    slot_uri: dp_mse:stage_load
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: N
+    broad_mappings:
+    - pmd:PMD_0020200
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+  stage_speed:
+    is_a: has_quantitative_attribute
+    description: Rotational speed (min⁻¹) or sliding or sum velocity (m/s) of the stage.
+    slot_uri: dp_mse:stage_speed
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+  stage_duration:
+    is_a: has_quantitative_attribute
+    description: Length of the stage in time, revolutions, load cycles or sliding distance.
+    slot_uri: dp_mse:stage_duration
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000143
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+  evaluation_window:
+    description: Part of the stage over which results are averaged (e.g. last 30 min; steady part without
+      ramps).
+    slot_uri: dp_mse:evaluation_window
+    range: string
+    annotations:
+      catalogue_ids: TC43, SM66
+      term_file: tribology
+
+  # --- TestAssembly ----------------------------------------------------------
+  test_part:
+    description: The part whose behaviour the test is about.
+    slot_uri: dp_mse:test_part
+    range: Workpiece
+    inlined: false
+    related_mappings:
+    - mech:MECH_0002017
+    annotations:
+      catalogue_ids: SI18
+      term_file: tribology
+  standard_parts:
+    description: Catalogue designations of the standard parts of the assembly (e.g. bearing type, counter-washers
+      of AISI 52100, standard gear).
+    slot_uri: dp_mse:standard_parts
+    range: string
+    multivalued: true
+    annotations:
+      catalogue_ids: SI18
+      term_file: tribology
+  part_modifications:
+    description: Changes to standard parts (rolling elements replaced or removed, cage replaced, coated
+      balls).
+    slot_uri: dp_mse:part_modifications
+    range: string
+    annotations:
+      catalogue_ids: SI18
+      term_file: tribology
+  mounting_position:
+    description: Position and order of the parts in the rig (e.g. positions L1–L4, test bearing on the motor
+      side).
+    slot_uri: dp_mse:mounting_position
+    range: string
+    related_mappings:
+    - obo:RO_0001025
+    annotations:
+      catalogue_ids: SI18
+      term_file: tribology
+
+  # --- HardnessTestProcedure -------------------------------------------------
+  hardness_scale:
+    description: Hardness method and scale (HV0.1, HV10, HRC, HB, HK, HM).
+    slot_uri: dp_mse:hardness_scale
+    range: HardnessScaleEnum
+    broad_mappings:
+    - pmd:PMD_0000789
+    annotations:
+      catalogue_ids: TC3, SM26
+      term_file: characterization_mechanical
+      mapping_note: Values map to PMDco vickers hardness (VTO_0000001) and brinell hardness (PMD_0000537);
+        Rockwell, Knoop and Martens have no class yet.
+  test_force:
+    is_a: has_quantitative_attribute
+    description: Test force (or load) of the indentation.
+    slot_uri: dp_mse:test_force
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: N
+    broad_mappings:
+    - pmd:PMD_0020200
+    annotations:
+      catalogue_ids: TC3
+      term_file: characterization_mechanical
+  dwell_time:
+    is_a: has_quantitative_attribute
+    description: Time the full test force is held.
+    slot_uri: dp_mse:dwell_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: TC3
+      term_file: characterization_mechanical
+  indent_spacing:
+    is_a: has_quantitative_attribute
+    description: Distance between neighbouring indents.
+    slot_uri: dp_mse:indent_spacing
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: TC3
+      term_file: characterization_mechanical
+  indentation_pattern:
+    description: Arrangement of the indents (line profile, grid, single points per zone).
+    slot_uri: dp_mse:indentation_pattern
+    range: IndentationPatternEnum
+    annotations:
+      catalogue_ids: TC3
+      term_file: characterization_mechanical
+  number_of_indents:
+    description: Number of indents per specimen, zone or line.
+    slot_uri: dp_mse:number_of_indents
+    range: integer
+    annotations:
+      catalogue_ids: TC3
+      term_file: characterization_mechanical
+  indenter_type:
+    description: Indenter geometry (Vickers, Knoop, Berkovich, ball, cone).
+    slot_uri: dp_mse:indenter_type
+    range: IndenterTypeEnum
+    annotations:
+      catalogue_ids: TC3, TC26
+      term_file: characterization_mechanical
+
+  # --- FatigueTestProcedure --------------------------------------------------
+  loading_type:
+    description: Loading type and path (axial, bending, torsion, biaxial in or out of phase).
+    slot_uri: dp_mse:loading_type
+    range: LoadingTypeEnum
+    exact_mappings:
+    - mech:MECH_0000008
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  fatigue_control_mode:
+    description: Controlled variable of the fatigue test (load or stress, strain, displacement).
+    slot_uri: dp_mse:fatigue_control_mode
+    range: ControlTypeEnum
+    exact_mappings:
+    - mech:MECH_0000010
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  load_ratio:
+    is_a: has_quantitative_attribute
+    description: Ratio of minimum to maximum load, stress or strain (R).
+    slot_uri: dp_mse:load_ratio
+    range: Quantity
+    inlined: true
+    exact_mappings:
+    - mech:MECH_0000020
+    annotations:
+      catalogue_ids: TC4, TC22
+      term_file: characterization_mechanical
+  test_frequency:
+    is_a: has_quantitative_attribute
+    description: Loading frequency, with changes during the test recorded as a schedule.
+    slot_uri: dp_mse:test_frequency
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Hz
+    exact_mappings:
+    - mech:MECH_0000014
+    annotations:
+      catalogue_ids: TC4, TC22
+      term_file: characterization_mechanical
+  waveform:
+    description: Shape of the loading signal (sinusoidal, triangular, square).
+    slot_uri: dp_mse:waveform
+    range: WaveformEnum
+    exact_mappings:
+    - mech:MECH_0000013
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  runout_limit:
+    description: Number of cycles after which an unbroken specimen counts as run-out.
+    slot_uri: dp_mse:runout_limit
+    range: integer
+    exact_mappings:
+    - mech:MECH_0000030
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  failure_criterion:
+    description: Condition at which a specimen counts as failed (fracture, stiffness drop, crack length).
+    slot_uri: dp_mse:failure_criterion
+    range: string
+    exact_mappings:
+    - mech:MECH_0000035
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  stress_amplitude:
+    is_a: has_quantitative_attribute
+    description: Stress amplitude of a stress-controlled test.
+    slot_uri: dp_mse:stress_amplitude
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: MPa
+    exact_mappings:
+    - mech:MECH_0000024
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  load_level_basis:
+    description: How load levels were chosen (absolute, or relative to a measured property such as 50 %
+      of UTS).
+    slot_uri: dp_mse:load_level_basis
+    range: string
+    annotations:
+      catalogue_ids: TC4
+      term_file: characterization_mechanical
+  notch_geometry:
+    description: Starter notch of a crack-growth specimen (method, root radius, length).
+    slot_uri: dp_mse:notch_geometry
+    range: string
+    broad_mappings:
+    - pmd:PMD_0020203
+    annotations:
+      catalogue_ids: TC22
+      term_file: characterization_mechanical
+  initial_crack_length:
+    is_a: has_quantitative_attribute
+    description: Initial crack length or a/W at the start of crack growth evaluation.
+    slot_uri: dp_mse:initial_crack_length
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    exact_mappings:
+    - mech:MECH_0000059
+    annotations:
+      catalogue_ids: TC22
+      term_file: characterization_mechanical
+  crack_length_method:
+    description: How crack length was measured (compliance, potential drop, optical).
+    slot_uri: dp_mse:crack_length_method
+    range: CrackLengthMethodEnum
+    annotations:
+      catalogue_ids: TC22
+      term_file: characterization_mechanical
+
+  # --- MicroscopyProcedure ---------------------------------------------------
+  sem_working_distance:
+    is_a: has_quantitative_attribute
+    description: Working distance between the objective lens of the SEM and the specimen.
+    slot_uri: dp_mse:sem_working_distance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: TC6
+      term_file: characterization_structure
+  probe_current:
+    is_a: has_quantitative_attribute
+    description: Beam (probe) current of the electron microscope.
+    slot_uri: dp_mse:probe_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: nA
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: TC6
+      term_file: characterization_structure
+  detector_type:
+    description: Detector used (SE, BSE, EDS, WDS, EBSD).
+    slot_uri: dp_mse:detector_type
+    range: DetectorEnum
+    multivalued: true
+    annotations:
+      catalogue_ids: TC6
+      term_file: characterization_structure
+  magnification:
+    is_a: has_quantitative_attribute
+    description: Magnification of an image (or its pixel size).
+    slot_uri: dp_mse:magnification
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: TC5, TC6, SM22, TC50
+      term_file: characterization_structure
+  eds_quantification:
+    description: EDS quantification — standardless or with standards — and the basis (wt% or at%).
+    slot_uri: dp_mse:eds_quantification
+    range: string
+    annotations:
+      catalogue_ids: TC6, SM9
+      term_file: characterization_structure
+  ebsd_step_size:
+    is_a: has_quantitative_attribute
+    description: Step size of an EBSD map.
+    slot_uri: dp_mse:ebsd_step_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      unit_text: µm
+      catalogue_ids: TC7
+      term_file: characterization_structure
+  ebsd_scan_area:
+    is_a: has_quantitative_attribute
+    description: Mapped area (or width × height) of an EBSD map.
+    slot_uri: dp_mse:ebsd_scan_area
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um2
+    broad_mappings:
+    - pmd:PMD_0080019
+    annotations:
+      unit_text: µm²
+      catalogue_ids: TC7
+      term_file: characterization_structure
+  ebsd_binning:
+    description: Camera binning of the EBSD detector (e.g. 4 × 4).
+    slot_uri: dp_mse:ebsd_binning
+    range: string
+    annotations:
+      catalogue_ids: TC7
+      term_file: characterization_structure
+  grain_boundary_threshold:
+    is_a: has_quantitative_attribute
+    description: Misorientation thresholds for low- and high-angle grain boundaries.
+    slot_uri: dp_mse:grain_boundary_threshold
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: TC7
+      term_file: characterization_structure
+  ebsd_cleanup:
+    description: Clean-up and indexing settings of the EBSD software (with software and version).
+    slot_uri: dp_mse:ebsd_cleanup
+    range: string
+    annotations:
+      catalogue_ids: TC7
+      term_file: characterization_structure
+
+  # --- DiffractionProcedure --------------------------------------------------
+  radiation_source:
+    description: Radiation (e.g. Cu-Kα, Co-Kα; neutrons or synchrotron with wavelength).
+    slot_uri: dp_mse:radiation_source
+    range: string
+    broad_mappings:
+    - pmd:PMD_0080065
+    annotations:
+      catalogue_ids: TC8, TC18, TC30
+      term_file: characterization_structure
+  tube_voltage:
+    is_a: has_quantitative_attribute
+    description: Acceleration voltage of the X-ray tube.
+    slot_uri: dp_mse:tube_voltage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: kV
+    broad_mappings:
+    - pmd:PMD_0000619
+    annotations:
+      catalogue_ids: TC8, TC9
+      term_file: characterization_structure
+  tube_current:
+    is_a: has_quantitative_attribute
+    description: Current of the X-ray tube.
+    slot_uri: dp_mse:tube_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mA
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: TC8, TC45
+      term_file: characterization_structure
+  scan_range_2theta:
+    is_a: has_quantitative_attribute
+    description: 2θ range of the scan (lower and upper bound).
+    slot_uri: dp_mse:scan_range_2theta
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: TC8
+      term_file: characterization_structure
+  step_width:
+    is_a: has_quantitative_attribute
+    description: 2θ step of the scan.
+    slot_uri: dp_mse:step_width
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: TC8
+      term_file: characterization_structure
+  counting_time:
+    is_a: has_quantitative_attribute
+    description: Counting time per step.
+    slot_uri: dp_mse:counting_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: TC8, TC45
+      term_file: characterization_structure
+  beam_spot_size:
+    is_a: has_quantitative_attribute
+    description: Size of the irradiated spot or collimator diameter.
+    slot_uri: dp_mse:beam_spot_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: TC8
+      term_file: characterization_structure
+  phase_quantification_method:
+    description: How phase fractions were derived (Rietveld, reference intensity ratio, semi-quantitative
+      software, direct comparison).
+    slot_uri: dp_mse:phase_quantification_method
+    range: PhaseQuantificationEnum
+    annotations:
+      catalogue_ids: TC8, SM18
+      term_file: characterization_structure
+  reference_database:
+    description: Reference database and version used for phase identification (e.g. ICDD PDF).
+    slot_uri: dp_mse:reference_database
+    range: string
+    annotations:
+      catalogue_ids: TC8
+      term_file: characterization_structure
+  texture_measurement_ranges:
+    description: Tilt and rotation ranges and reflections measured for pole figures.
+    slot_uri: dp_mse:texture_measurement_ranges
+    range: string
+    annotations:
+      catalogue_ids: TC8, SM20
+      term_file: characterization_structure
+  stress_measurement_method:
+    description: Residual-stress method (e.g. sin²ψ single peak, multi-reflection), with the d₀ approach.
+    slot_uri: dp_mse:stress_measurement_method
+    range: string
+    annotations:
+      catalogue_ids: TC18
+      term_file: characterization_structure
+  measured_reflection:
+    description: Lattice plane (hkl) and diffraction angle used for strain measurement.
+    slot_uri: dp_mse:measured_reflection
+    range: string
+    annotations:
+      catalogue_ids: TC18, TC45, O27
+      term_file: characterization_structure
+  diffraction_elastic_constants:
+    description: Diffraction elastic constants used to convert strain to stress (and their source).
+    slot_uri: dp_mse:diffraction_elastic_constants
+    range: string
+    related_mappings:
+    - pmd:PMD_0000618
+    annotations:
+      catalogue_ids: TC18, TC45
+      term_file: characterization_structure
+  irradiated_area:
+    is_a: has_quantitative_attribute
+    description: Irradiated (gauge) area of the stress measurement.
+    slot_uri: dp_mse:irradiated_area
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm2
+    broad_mappings:
+    - pmd:PMD_0080019
+    annotations:
+      unit_text: mm²
+      catalogue_ids: TC18
+      term_file: characterization_structure
+  energy_dispersive_settings:
+    description: Settings of an energy-dispersive diffraction measurement.
+    slot_uri: dp_mse:energy_dispersive_settings
+    range: EnergyDispersiveDiffractionSettings
+    inlined: true
+
+  # --- ComputedTomographyProcedure -------------------------------------------
+  voxel_size:
+    is_a: has_quantitative_attribute
+    description: Edge length of a voxel of the reconstructed volume.
+    slot_uri: dp_mse:voxel_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      unit_text: µm
+      catalogue_ids: TC9, TC49
+      term_file: characterization_structure
+  detection_threshold:
+    is_a: has_quantitative_attribute
+    description: Smallest feature (pore) size counted, as diameter or volume; needed for every "no defects"
+      claim.
+    slot_uri: dp_mse:detection_threshold
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      unit_text: µm
+      catalogue_ids: TC9, SM13, G6
+      term_file: characterization_structure
+  inspected_volume:
+    is_a: has_quantitative_attribute
+    description: Volume of material inspected.
+    slot_uri: dp_mse:inspected_volume
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm3
+    close_mappings:
+    - pmd:PMD_0020150
+    annotations:
+      unit_text: mm³
+      catalogue_ids: TC9, SM14
+      term_file: characterization_structure
+  segmentation_method:
+    description: Segmentation or thresholding method of the volume or image analysis.
+    slot_uri: dp_mse:segmentation_method
+    range: string
+    annotations:
+      catalogue_ids: TC9, TC10
+      term_file: characterization_structure
+  reconstruction_software:
+    description: Reconstruction and analysis software with version.
+    slot_uri: dp_mse:reconstruction_software
+    range: string
+    broad_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: TC9, TC49
+      term_file: characterization_structure
+  xray_prefilter:
+    description: Pre-filter in the beam (material and thickness, e.g. 0.5 mm Cu).
+    slot_uri: dp_mse:xray_prefilter
+    range: string
+    annotations:
+      catalogue_ids: TC9, TC49
+      term_file: characterization_structure
+  focal_spot_size:
+    is_a: has_quantitative_attribute
+    description: Focal spot size of the X-ray tube at the power used; limits the resolution when larger
+      than the voxel size.
+    slot_uri: dp_mse:focal_spot_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      unit_text: µm
+      catalogue_ids: TC9, TC49
+      term_file: characterization_structure
+  number_of_projections:
+    description: Number of projections per scan, with frame averaging and exposure time per projection.
+    slot_uri: dp_mse:number_of_projections
+    range: integer
+    annotations:
+      catalogue_ids: TC9, TC49
+      term_file: characterization_structure
+  surface_determination_method:
+    description: How the surface is found in the volume (global ISO-50 threshold, local adaptive with search
+      distance and start value, thresholds per material).
+    slot_uri: dp_mse:surface_determination_method
+    range: string
+    annotations:
+      catalogue_ids: TC49, G22
+      term_file: characterization_structure
+  scale_correction:
+    description: Correction of the voxel size from a reference object (e.g. sphere centre distances), with
+      correction factor and uncertainty.
+    slot_uri: dp_mse:scale_correction
+    range: string
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: TC49, G14
+      term_file: characterization_structure
+  beam_hardening_correction:
+    description: Correction of beam hardening and scatter (none, vendor linearisation, empirical cupping
+      correction, dual-energy calibration) with its parameters.
+    slot_uri: dp_mse:beam_hardening_correction
+    range: string
+    annotations:
+      catalogue_ids: TC49, G22
+      term_file: characterization_structure
+  surrounding_material_thickness:
+    is_a: has_quantitative_attribute
+    description: X-ray path length through material around the evaluated surface; more material gives more
+      noise and higher roughness values.
+    slot_uri: dp_mse:surrounding_material_thickness
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      catalogue_ids: TC49
+      term_file: characterization_structure
+
+  # --- CompositionAnalysisProcedure ------------------------------------------
+  analysis_method:
+    description: Method (OES, ICP-OES, GDOES, XRF, wet chemistry, combustion for C/S, inert-gas fusion for
+      O/N/H, EDS, EPMA-WDS).
+    slot_uri: dp_mse:analysis_method
+    range: CompositionMethodEnum
+    annotations:
+      catalogue_ids: TC20, SM8, SM9, SM11
+      term_file: characterization_structure
+  quantification_basis:
+    description: Basis of the reported fractions (wt% or at%).
+    slot_uri: dp_mse:quantification_basis
+    range: CompositionBasisEnum
+    related_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      catalogue_ids: TC20, SM9
+      term_file: characterization_structure
+  analysed_elements:
+    description: Elements quantified; methods differ in which elements are reliable (C, O, N not by EDS).
+    slot_uri: dp_mse:analysed_elements
+    range: string
+    multivalued: true
+    broad_mappings:
+    - pmd:PMD_0020140
+    annotations:
+      catalogue_ids: TC20
+      term_file: characterization_structure
+
+  # --- HotMeasurementConditions ----------------------------------------------
+  workpiece_temperature_at_measurement:
+    is_a: has_quantitative_attribute
+    description: Surface temperature of the workpiece during the measurement (value, range or field), and
+      how it was obtained (thermal camera with emissivity, pyrometer, assumed).
+    slot_uri: dp_mse:workpiece_temperature_at_measurement
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    broad_mappings:
+    - pmd:PMD_0000967
+    annotations:
+      unit_text: °C
+      catalogue_ids: TC48, SM70
+      term_file: metrology
+  time_after_previous_step:
+    is_a: has_quantitative_attribute
+    description: Time between the end of the previous process step (heating, forming, transfer) and the
+      measurement.
+    slot_uri: dp_mse:time_after_previous_step
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    broad_mappings:
+    - pmd:PMD_0000143
+    annotations:
+      catalogue_ids: TC48, SM70
+      term_file: metrology
+  refractive_index_field_handling:
+    description: How light deflection in the hot air around the part is handled (neglected with an estimated
+      error, forced air flow, reduced pressure, model-based correction).
+    slot_uri: dp_mse:refractive_index_field_handling
+    range: string
+    annotations:
+      catalogue_ids: TC48
+      term_file: metrology
+  shrinkage_correction:
+    description: Whether the geometry is reported hot as measured or scaled to room temperature, and how
+      (thermal expansion coefficient, temperature field).
+    slot_uri: dp_mse:shrinkage_correction
+    range: string
+    related_mappings:
+    - pmd:PMD_0080198
+    annotations:
+      catalogue_ids: TC48, SM70
+      term_file: metrology
+
+  # --- ResidualStressResult --------------------------------------------------
+  stress_kind:
+    description: Kind of residual stress (I, II or III after Macherauch; for multiphase materials also the
+      phase-specific value of a kind-I and kind-II mix).
+    slot_uri: dp_mse:stress_kind
+    range: ResidualStressKindEnum
+    annotations:
+      catalogue_ids: O27, SM37
+      term_file: residual_stress
+  stress_component:
+    description: Stress component and its direction in the workpiece frame (e.g. σ11 along the feed, σφ
+      at azimuth φ, principal stresses), with the assumed stress state (biaxial, rotationally symmetric).
+    slot_uri: dp_mse:stress_component
+    range: string
+    related_mappings:
+    - pmd:PMD_0020378
+    annotations:
+      catalogue_ids: SM37
+      term_file: residual_stress
+  information_depth:
+    is_a: has_quantitative_attribute
+    description: Depth below the surface to which the value is assigned (information depth of a reflection,
+      removed layer, or drilled increment).
+    slot_uri: dp_mse:information_depth
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0001046
+    annotations:
+      unit_text: µm
+      catalogue_ids: SM37, TC45
+      term_file: residual_stress
+  information_depth_definition:
+    description: How the information depth is defined (e.g. 1/e depth containing 63 % of the diffracted
+      intensity, mean over the ψ range; depth of removal; mid-depth of a drilling increment).
+    slot_uri: dp_mse:information_depth_definition
+    range: string
+    annotations:
+      catalogue_ids: TC45, O27
+      term_file: residual_stress
+  layer_removal_correction:
+    description: Whether and how the stress redistribution caused by layer removal was corrected.
+    slot_uri: dp_mse:layer_removal_correction
+    range: string
+    annotations:
+      catalogue_ids: SM37, TC45
+      term_file: residual_stress
+  prior_load_cycles:
+    description: Number of load cycles applied to the specimen before this measurement (interrupted test).
+    slot_uri: dp_mse:prior_load_cycles
+    range: integer
+    related_mappings:
+    - mech:MECH_0000049
+    annotations:
+      catalogue_ids: SM69
+      term_file: residual_stress
+  prior_stress_amplitude:
+    is_a: has_quantitative_attribute
+    description: Stress amplitude of the loading applied before this measurement.
+    slot_uri: dp_mse:prior_stress_amplitude
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: MPa
+    close_mappings:
+    - mech:MECH_0000024
+    annotations:
+      catalogue_ids: SM69
+      term_file: residual_stress
+
+  # --- EnergyDispersiveDiffractionSettings -----------------------------------
+  fixed_diffraction_angle:
+    is_a: has_quantitative_attribute
+    description: Diffraction angle (2θ or θ, stated which) kept fixed during the measurement.
+    slot_uri: dp_mse:fixed_diffraction_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: TC45
+      term_file: residual_stress
+  beam_optics:
+    description: Primary collimator (diameter, divergence, gas filling) and secondary Soller slit (divergence).
+    slot_uri: dp_mse:beam_optics
+    range: string
+    annotations:
+      catalogue_ids: TC45
+      term_file: residual_stress
+  energy_detector:
+    description: Energy-dispersive detector (type, model, cooling) with its energy resolution at a stated
+      energy.
+    slot_uri: dp_mse:energy_detector
+    range: string
+    annotations:
+      catalogue_ids: TC45
+      term_file: residual_stress
+  detector_dead_time:
+    is_a: has_quantitative_attribute
+    description: Dead time of the detector during the measurement, and whether it was kept constant over
+      the tilt angles.
+    slot_uri: dp_mse:detector_dead_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    annotations:
+      catalogue_ids: TC45
+      term_file: residual_stress
+  energy_calibration:
+    description: Conversion of detector channels to photon energy and the instrument correction function,
+      with the stress-free reference used.
+    slot_uri: dp_mse:energy_calibration
+    range: string
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: TC45, G14
+      term_file: residual_stress
+  evaluated_reflections:
+    description: Reflections evaluated, each with its energy and information depth.
+    slot_uri: dp_mse:evaluated_reflections
+    range: string
+    multivalued: true
+    annotations:
+      catalogue_ids: TC45
+      term_file: residual_stress
+
+  # --- HoleDrillingProcedure -------------------------------------------------
+  rosette_type:
+    description: Rosette design (type A, B or C per ASTM E837, or product) and gauge circle diameter.
+    slot_uri: dp_mse:rosette_type
+    range: string
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  gauge_application:
+    description: How the gauges are applied (glued polymer foil; thin film deposited directly on an insulation
+      layer).
+    slot_uri: dp_mse:gauge_application
+    range: string
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  hole_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of the drilled hole.
+    slot_uri: dp_mse:hole_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  drilling_tool:
+    description: Cutter (type, diameter, coating) and drive (e.g. air turbine with speed).
+    slot_uri: dp_mse:drilling_tool
+    range: string
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  depth_increments:
+    description: Number and size of the depth steps, and the final depth.
+    slot_uri: dp_mse:depth_increments
+    range: string
+    broad_mappings:
+    - pmd:PMD_0001046
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  zero_depth_method:
+    description: How the surface (zero depth) is found, and any offset corrected.
+    slot_uri: dp_mse:zero_depth_method
+    range: string
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  stress_evaluation_method:
+    description: Evaluation method (integral method of ASTM E837, power series, differential method) with
+      the calibration coefficients and their source (standard tables, FE).
+    slot_uri: dp_mse:stress_evaluation_method
+    range: string
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+  apparent_strain_compensation:
+    description: How strains from drilling heat are separated from relieved strains (temperature sensors,
+      waiting time).
+    slot_uri: dp_mse:apparent_strain_compensation
+    range: string
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+
+  # --- RingCoreMillingProcedure ----------------------------------------------
+  ion_beam_voltage:
+    is_a: has_quantitative_attribute
+    description: Acceleration voltage of the ion beam.
+    slot_uri: dp_mse:ion_beam_voltage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: kV
+    broad_mappings:
+    - pmd:PMD_0000619
+    annotations:
+      catalogue_ids: TC47
+      term_file: residual_stress
+  ion_beam_current:
+    is_a: has_quantitative_attribute
+    description: Ion beam current used for milling.
+    slot_uri: dp_mse:ion_beam_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: pA
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: TC47
+      term_file: residual_stress
+  milling_path:
+    description: Milling path (e.g. outer to inner) and drift correction.
+    slot_uri: dp_mse:milling_path
+    range: string
+    annotations:
+      catalogue_ids: TC47
+      term_file: residual_stress
+  pillar_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of the remaining pillar (core).
+    slot_uri: dp_mse:pillar_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      unit_text: µm
+      catalogue_ids: TC47
+      term_file: residual_stress
+  trench_depth:
+    is_a: has_quantitative_attribute
+    description: Final depth of the annular trench (full relief when depth / pillar diameter > 1).
+    slot_uri: dp_mse:trench_depth
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0001046
+    annotations:
+      unit_text: µm
+      catalogue_ids: TC47
+      term_file: residual_stress
+  relief_measurement:
+    description: How the relief is measured (image correlation of surface markers; nanoindentation on the
+      relieved pillar against the undisturbed surface) and the stress model used.
+    slot_uri: dp_mse:relief_measurement
+    range: string
+    annotations:
+      catalogue_ids: TC47
+      term_file: residual_stress
+
+  # --- RateSegment -----------------------------------------------------------
+  switching_point:
+    description: Point at which the segment starts (e.g. "after yield", "after 2 mm extension", "from 0.5
+      % strain").
+    slot_uri: dp_mse:switching_point
+    range: string
+
+classes:
+
+  TensileTestSettingsMixin:
+    mixin: true
+    description: The named tensile-test settings (catalogue TC2); used by TensileTestProcedure.
+    slots:
+    - test_standard
+    - test_rate_control
+    - test_rate
+    - test_temperature
+
+  TensileTestProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    mixins:
+    - TensileTestSettingsMixin
+    description: A Procedure with the named tensile-test settings (standard, rate and its kind, temperature),
+      the rate schedule when the rate changes during the test, and the extensometer and gauge-length settings.
+    slots:
+    - rate_schedule
+    - extensometer_gauge_length
+    - extensometer_removal_point
+    - original_gauge_length
+    slot_usage:
+      based_on:
+        range: TensileTestProcedure
+      previous_version:
+        range: TensileTestProcedure
+    related_mappings:
+    - pmd:PMD_0000974
+    annotations:
+      catalogue_ids: TC2
+      term_file: characterization_mechanical
+
+  Characterization:
+    is_a: DataGeneratingActivity
+    class_uri: prov:Activity
+    mixins:
+    - ProcessStepMixin
+    description: A test or measurement on a workpiece or specimen. It carries what all techniques share
+      (laboratory, number of specimens, validity, laboratory temperature, analysis software); the technique-specific
+      settings go into its realized Procedure.
+    slots:
+    - record_type
+    - investigated_property
+    - laboratory
+    - number_of_specimens
+    - test_validity
+    - laboratory_temperature
+    - analysis_software
+    - hot_measurement_conditions
+    - residual_stress_results
+    slot_usage:
+      evaluated_entity:
+        range: EvaluatedEntity
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      realized_plan:
+        range: Procedure
+        inlined: true
+      has_quantitative_attribute:
+        range: Quantity
+    close_mappings:
+    - obo:OBI_0000070
+    annotations:
+      catalogue_ids: TC1
+      term_file: characterization_mechanical
+
+  TensileTest:
+    is_a: Characterization
+    class_uri: prov:Activity
+    description: A Characterization whose plan is a TensileTestProcedure.
+    slot_usage:
+      realized_plan:
+        range: TensileTestProcedure
+        inlined: true
+
+  CharacterizationDataset:
+    is_a: Dataset
+    class_uri: dcat:Dataset
+    description: 'A dcat:Dataset from a test or measurement: generated by a Characterization, about the
+      workpiece or specimen it characterised.'
+    slot_usage:
+      was_generated_by:
+        range: Characterization
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      is_about_entity:
+        range: EvaluatedEntity
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+
+  TribologicalTestProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a tribometer or component test with its lubrication, schedule, environment, assembly
+      and test level.
+    slots:
+    - test_level
+    - represented_component
+    - transfer_rule
+    - lubricant
+    - lubrication_method
+    - lubricant_quantity
+    - load_stages
+    - stop_criterion
+    - termination_reason
+    - test_atmosphere
+    - test_chamber_pressure
+    - specimen_conditioning
+    - test_assembly
+    slot_usage:
+      based_on:
+        range: TribologicalTestProcedure
+      previous_version:
+        range: TribologicalTestProcedure
+    close_mappings:
+    - pmd:PMD_0001010
+    annotations:
+      catalogue_ids: TC17, TC41–TC44, O23
+      term_file: tribology
+      mapping_note: PMDco has a wear testing process; friction-only and component tests are not separated
+
+  LoadStage:
+    class_uri: dp_mse:LoadStage
+    description: One stage of a test schedule, the test counterpart of a layer block.
+    slots:
+    - is_running_in
+    - stage_load
+    - stage_speed
+    - stage_duration
+    - evaluation_window
+    annotations:
+      catalogue_ids: TC43
+      term_file: tribology
+      mapping_note: no PMDco class for test schedule stages
+
+  TestAssembly:
+    class_uri: dp_mse:TestAssembly
+    description: Assembly of parts tested together in a component rig; only one part may be the specimen.
+    slots:
+    - test_part
+    - standard_parts
+    - part_modifications
+    - mounting_position
+    broad_mappings:
+    - pmd:PMD_0020152
+    annotations:
+      catalogue_ids: SI18
+      term_file: tribology
+
+  HardnessTestProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a hardness or indentation test.
+    slots:
+    - hardness_scale
+    - test_force
+    - dwell_time
+    - indent_spacing
+    - indentation_pattern
+    - number_of_indents
+    - indenter_type
+    slot_usage:
+      based_on:
+        range: HardnessTestProcedure
+      previous_version:
+        range: HardnessTestProcedure
+    related_mappings:
+    - pmd:PMD_0000776
+    annotations:
+      catalogue_ids: TC3, TC26
+      term_file: characterization_mechanical
+
+  FatigueTestProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a fatigue or fatigue-crack-growth test.
+    slots:
+    - loading_type
+    - fatigue_control_mode
+    - load_ratio
+    - test_frequency
+    - waveform
+    - runout_limit
+    - failure_criterion
+    - stress_amplitude
+    - load_level_basis
+    - notch_geometry
+    - initial_crack_length
+    - crack_length_method
+    slot_usage:
+      based_on:
+        range: FatigueTestProcedure
+      previous_version:
+        range: FatigueTestProcedure
+    related_mappings:
+    - pmd:PMD_0000638
+    annotations:
+      catalogue_ids: TC4, TC22
+      term_file: characterization_mechanical
+
+  MicroscopyProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of optical or electron microscopy, including EDS and EBSD.
+    slots:
+    - accelerating_voltage
+    - sem_working_distance
+    - probe_current
+    - detector_type
+    - magnification
+    - eds_quantification
+    - ebsd_step_size
+    - ebsd_scan_area
+    - ebsd_binning
+    - grain_boundary_threshold
+    - ebsd_cleanup
+    slot_usage:
+      based_on:
+        range: MicroscopyProcedure
+      previous_version:
+        range: MicroscopyProcedure
+    related_mappings:
+    - pmd:PMD_0000856
+    annotations:
+      catalogue_ids: TC5–TC7
+      term_file: characterization_structure
+
+  DiffractionProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of X-ray (or neutron, synchrotron) diffraction for phases, texture or residual stress.
+    slots:
+    - radiation_source
+    - tube_voltage
+    - tube_current
+    - scan_range_2theta
+    - step_width
+    - counting_time
+    - beam_spot_size
+    - phase_quantification_method
+    - reference_database
+    - texture_measurement_ranges
+    - stress_measurement_method
+    - measured_reflection
+    - diffraction_elastic_constants
+    - irradiated_area
+    - energy_dispersive_settings
+    slot_usage:
+      based_on:
+        range: DiffractionProcedure
+      previous_version:
+        range: DiffractionProcedure
+    related_mappings:
+    - pmd:PMD_0001016
+    annotations:
+      catalogue_ids: TC8, TC18
+      term_file: characterization_structure
+
+  ComputedTomographyProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of X-ray computed tomography for defects and geometry.
+    slots:
+    - voxel_size
+    - tube_voltage
+    - detection_threshold
+    - inspected_volume
+    - segmentation_method
+    - reconstruction_software
+    - xray_prefilter
+    - focal_spot_size
+    - number_of_projections
+    - surface_determination_method
+    - scale_correction
+    - beam_hardening_correction
+    - surrounding_material_thickness
+    slot_usage:
+      based_on:
+        range: ComputedTomographyProcedure
+      previous_version:
+        range: ComputedTomographyProcedure
+    related_mappings:
+    - pmd:PMD_0001015
+    annotations:
+      catalogue_ids: TC9
+      term_file: characterization_structure
+
+  CompositionAnalysisProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a chemical composition analysis of feedstock or deposit.
+    slots:
+    - analysis_method
+    - quantification_basis
+    - analysed_elements
+    slot_usage:
+      based_on:
+        range: CompositionAnalysisProcedure
+      previous_version:
+        range: CompositionAnalysisProcedure
+    related_mappings:
+    - pmd:PMD_0000552
+    annotations:
+      catalogue_ids: TC20
+      term_file: characterization_structure
+
+  HotMeasurementConditions:
+    class_uri: dp_mse:HotMeasurementConditions
+    description: Inlined record of a measurement on a hot workpiece. The temperature source reuses thermographic_camera
+      and emissivity.
+    slots:
+    - workpiece_temperature_at_measurement
+    - time_after_previous_step
+    - refractive_index_field_handling
+    - shrinkage_correction
+    - emissivity
+    related_mappings:
+    - pmd:PMD_0000967
+    annotations:
+      catalogue_ids: TC48, SM70
+      term_file: metrology
+      mapping_note: PMDco temperature; no class for the conditions of a measurement
+
+  ResidualStressResult:
+    class_uri: dp_mse:ResidualStressResult
+    description: Inlined record attached to a residual-stress value. It states what the value is an average
+      of; the phase and reflection reuse measured_reflection.
+    slots:
+    - stress_kind
+    - stress_component
+    - information_depth
+    - information_depth_definition
+    - layer_removal_correction
+    - prior_load_cycles
+    - prior_stress_amplitude
+    - measured_reflection
+    broad_mappings:
+    - pmd:PMD_0080108
+    annotations:
+      catalogue_ids: SM37, SM69, O27
+      term_file: residual_stress
+      mapping_note: PMDco stress is the internal force per area; residual stress and its kinds have no own
+        PMDco term
+
+  EnergyDispersiveDiffractionSettings:
+    class_uri: dp_mse:EnergyDispersiveDiffractionSettings
+    description: Inlined settings of an energy-dispersive diffraction measurement in a DiffractionProcedure.
+      Tube current and counting time reuse the DiffractionProcedure terms.
+    slots:
+    - fixed_diffraction_angle
+    - beam_optics
+    - energy_detector
+    - detector_dead_time
+    - energy_calibration
+    - evaluated_reflections
+    related_mappings:
+    - pmd:PMD_0001016
+    annotations:
+      catalogue_ids: TC45
+      term_file: residual_stress
+      mapping_note: PMDco x-ray diffraction process; the energy-dispersive mode has no own class
+
+  HoleDrillingProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of an incremental hole-drilling measurement of residual stress. The gauges are values
+      of strain_gauge.
+    slots:
+    - rosette_type
+    - gauge_application
+    - hole_diameter
+    - drilling_tool
+    - depth_increments
+    - zero_depth_method
+    - stress_evaluation_method
+    - apparent_strain_compensation
+    slot_usage:
+      based_on:
+        range: HoleDrillingProcedure
+      previous_version:
+        range: HoleDrillingProcedure
+    annotations:
+      catalogue_ids: TC46
+      term_file: residual_stress
+      mapping_note: no PMDco class for hole drilling or relaxation methods
+
+  RingCoreMillingProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a micro-scale residual-stress measurement by FIB ring-core milling, with relief
+      measured by image correlation or by nanoindentation.
+    slots:
+    - ion_beam_voltage
+    - ion_beam_current
+    - milling_path
+    - pillar_diameter
+    - trench_depth
+    - relief_measurement
+    slot_usage:
+      based_on:
+        range: RingCoreMillingProcedure
+      previous_version:
+        range: RingCoreMillingProcedure
+    annotations:
+      catalogue_ids: TC47
+      term_file: residual_stress
+      mapping_note: no PMDco class for FIB milling or relaxation methods
+
+  RateSegment:
+    class_uri: dp_mse:RateSegment
+    description: One segment of a test-rate schedule, with the point at which it starts.
+    slots:
+    - switching_point
+    - test_rate_control
+    - test_rate
+    annotations:
+      added_by: dp_mse extension 2026-12-09 [claude], see worklog E12
+
+enums:
+
+  CharacterizationAttributeTypeEnum:
+    description: 'Types for the generic attributes of test and measurement procedures: rarer mechanical
+      tests, cellular, interface and component tests, tribology, other characterisation techniques, surface
+      texture and topography.'
+    permissible_values:
+      stress_reference_area:
+        description: Area used to compute stress (total cross-section of the specimen or solid area).
+        meaning: dp_mse_vocab:stress_reference_area
+        annotations:
+          catalogue_ids: TC39
+          term_file: cellular_structures
+          group: Cellular compression test settings
+          value_range: ReferenceAreaEnum
+          value_enum: ReferenceAreaEnum
+      plateau_strain_window:
+        description: Strain range over which the plateau stress is averaged (lower and upper bound).
+        meaning: dp_mse_vocab:plateau_strain_window
+        annotations:
+          catalogue_ids: TC39
+          term_file: cellular_structures
+          group: Cellular compression test settings
+          value_range: Quantity
+          typical_unit: '%'
+          ucum_code: '%'
+      platen_condition:
+        description: Platen lubrication or guidance (e.g. Teflon sheets, compression cage).
+        meaning: dp_mse_vocab:platen_condition
+        annotations:
+          catalogue_ids: TC39
+          term_file: cellular_structures
+          group: Cellular compression test settings
+          value_range: string
+      cells_across_specimen:
+        description: Number of cells across the smallest specimen dimension (size effect).
+        meaning: dp_mse_vocab:cells_across_specimen
+        annotations:
+          catalogue_ids: TC39
+          term_file: cellular_structures
+          group: Cellular compression test settings
+          value_range: integer
+      test_slice_thickness:
+        description: Thickness of the slice tested in a push-out test (after plane-parallel machining).
+        meaning: dp_mse_vocab:test_slice_thickness
+        broad_mappings:
+        - pmd:PMD_0050153
+        annotations:
+          catalogue_ids: TC40
+          term_file: hybrid_components
+          group: Interface and component test settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      sampling_start_offset:
+        description: Distance from a reference feature (e.g. where weld seams close) to the first sample
+          of a sampling plan.
+        meaning: dp_mse_vocab:sampling_start_offset
+        broad_mappings:
+        - pmd:PMD_0000141
+        annotations:
+          catalogue_ids: TC40, SI2
+          term_file: hybrid_components
+          group: Interface and component test settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      lubricant_temperature:
+        description: Temperature of the lubricant in a machine-element test rig.
+        meaning: dp_mse_vocab:lubricant_temperature
+        broad_mappings:
+        - pmd:PMD_0000967
+        annotations:
+          catalogue_ids: TC41, TC42
+          term_file: hybrid_components
+          group: Interface and component test settings
+          value_range: Quantity
+          typical_unit: °C
+          ucum_code: Cel
+      contact_pressure:
+        description: Hertzian contact pressure of the component test.
+        meaning: dp_mse_vocab:contact_pressure
+        close_mappings:
+        - pmd:PMD_0000896
+        annotations:
+          catalogue_ids: TC41, O24
+          term_file: hybrid_components
+          group: Interface and component test settings
+          value_range: Quantity
+          typical_unit: MPa
+          ucum_code: MPa
+      damage_mode:
+        description: Kind of surface damage (pitting, peeling, chipping, scuffing, abrasion) and the wear
+          phase (running-in, steady state, unstable).
+        meaning: dp_mse_vocab:damage_mode
+        annotations:
+          catalogue_ids: SM65
+          term_file: tribology
+          group: Tribological and sealing quantities
+          value_range: DamageModeEnum
+          value_enum: DamageModeEnum
+      operating_behaviour:
+        description: Class of the friction behaviour over the run (stable, metastable, unstable).
+        meaning: dp_mse_vocab:operating_behaviour
+        annotations:
+          catalogue_ids: SM66
+          term_file: tribology
+          group: Tribological and sealing quantities
+          value_range: OperatingBehaviourEnum
+          value_enum: OperatingBehaviourEnum
+      load_cell_capacity:
+        description: Capacity of the load cell used.
+        meaning: dp_mse_vocab:load_cell_capacity
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: TC2
+          term_file: characterization_mechanical
+          group: TensileTestProcedure
+          value_range: Quantity
+          typical_unit: kN
+          ucum_code: kN
+      maximum_indentation_load:
+        description: Maximum load of an instrumented or nanoindentation test.
+        meaning: dp_mse_vocab:maximum_indentation_load
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: TC26
+          term_file: characterization_mechanical
+          group: HardnessTestProcedure
+          value_range: Quantity
+          typical_unit: mN
+          ucum_code: mN
+      number_of_load_cycles:
+        description: Number of load–unload cycles of a cyclic indentation test.
+        meaning: dp_mse_vocab:number_of_load_cycles
+        annotations:
+          catalogue_ids: TC26
+          term_file: characterization_mechanical
+          group: HardnessTestProcedure
+          value_range: integer
+      impact_notch_type:
+        description: Notch type of an impact specimen (Charpy V, U).
+        meaning: dp_mse_vocab:impact_notch_type
+        broad_mappings:
+        - pmd:PMD_0020203
+        annotations:
+          catalogue_ids: TC23
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: string
+      pendulum_energy:
+        description: Nominal energy of the impact pendulum.
+        meaning: dp_mse_vocab:pendulum_energy
+        broad_mappings:
+        - pmd:PMD_0020142
+        annotations:
+          catalogue_ids: TC23
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: J
+          ucum_code: J
+      compression_specimen_ratio:
+        description: Height-to-diameter ratio of a compression specimen.
+        meaning: dp_mse_vocab:compression_specimen_ratio
+        annotations:
+          catalogue_ids: TC27
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+      counter_body:
+        description: Counter-body of a wear test (material, shape, diameter).
+        meaning: dp_mse_vocab:counter_body
+        annotations:
+          catalogue_ids: TC17
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: string
+      normal_load:
+        description: Normal load of a wear or friction test.
+        meaning: dp_mse_vocab:normal_load
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: TC17
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: N
+          ucum_code: N
+      sliding_speed:
+        description: Sliding speed of a wear test.
+        meaning: dp_mse_vocab:sliding_speed
+        broad_mappings:
+        - pmd:PMD_0080011
+        annotations:
+          catalogue_ids: TC17
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: mm/s
+          ucum_code: mm/s
+      sliding_distance:
+        description: Total sliding distance or number of cycles of a wear test.
+        meaning: dp_mse_vocab:sliding_distance
+        broad_mappings:
+        - pmd:PMD_0000141
+        annotations:
+          catalogue_ids: TC17
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: m
+          ucum_code: m
+      dic_setup:
+        description: DIC configuration (2D or 3D, cameras, speckle pattern, software).
+        meaning: dp_mse_vocab:dic_setup
+        annotations:
+          catalogue_ids: TC25
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: string
+      dic_subset_size:
+        description: Subset size of the DIC correlation (with step size).
+        meaning: dp_mse_vocab:dic_subset_size
+        annotations:
+          catalogue_ids: TC25
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: px
+          ucum_code: '{px}'
+      virtual_extensometer_length:
+        description: Length of a virtual extensometer evaluated from DIC.
+        meaning: dp_mse_vocab:virtual_extensometer_length
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: TC25
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      creep_stress:
+        description: Constant stress of a creep test (test temperature in test_temperature).
+        meaning: dp_mse_vocab:creep_stress
+        close_mappings:
+        - pmd:PMD_0080111
+        annotations:
+          catalogue_ids: TC35
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: MPa
+          ucum_code: MPa
+      creep_duration_limit:
+        description: Planned maximum duration of a creep test, or the rupture criterion.
+        meaning: dp_mse_vocab:creep_duration_limit
+        close_mappings:
+        - hto:HTO_0000008
+        annotations:
+          catalogue_ids: TC35
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: h
+          ucum_code: h
+      loading_amplitude_increment:
+        description: Step of the stress amplitude in a load-increase fatigue test (with the cycles per step
+          in load_step_cycles).
+        meaning: dp_mse_vocab:loading_amplitude_increment
+        exact_mappings:
+        - mech:MECH_0025009
+        annotations:
+          catalogue_ids: TC4
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: MPa
+          ucum_code: MPa
+      load_step_cycles:
+        description: Number of cycles per load step of a load-increase or block-loading fatigue test.
+        meaning: dp_mse_vocab:load_step_cycles
+        exact_mappings:
+        - mech:MECH_0000078
+        annotations:
+          catalogue_ids: TC4
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: integer
+      proof_test_pressure:
+        description: Pressure applied in a component proof test, with hold time and test medium.
+        meaning: dp_mse_vocab:proof_test_pressure
+        close_mappings:
+        - pmd:PMD_0000896
+        annotations:
+          catalogue_ids: TC37, SM58
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: MPa
+          ucum_code: MPa
+      leak_test_method:
+        description: Leak-detection method and acceptance criterion (e.g. pressure decay, helium leak test),
+          with the governing code.
+        meaning: dp_mse_vocab:leak_test_method
+        annotations:
+          catalogue_ids: TC37
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: string
+      extrusion_test_speed:
+        description: Piston or extrusion speed of a paste extrusion test.
+        meaning: dp_mse_vocab:extrusion_test_speed
+        broad_mappings:
+        - pmd:PMD_0080011
+        annotations:
+          catalogue_ids: TC38
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: mm/s
+          ucum_code: mm/s
+      die_diameter:
+        description: Diameter of the extrusion die or nozzle in a paste extrusion test.
+        meaning: dp_mse_vocab:die_diameter
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: TC38
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      imposed_elongation:
+        description: Elongation imposed during a hot-cracking test, with its speed.
+        meaning: dp_mse_vocab:imposed_elongation
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: TC33
+          term_file: characterization_mechanical
+          group: Other mechanical test settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      minimum_feature_size:
+        description: Smallest feature counted in an image analysis.
+        meaning: dp_mse_vocab:minimum_feature_size
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: TC10
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      number_of_fields:
+        description: Number of images or fields evaluated (and specimens they come from).
+        meaning: dp_mse_vocab:number_of_fields
+        annotations:
+          catalogue_ids: TC10, SM13
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: integer
+      alignment_method:
+        description: How a scan or CMM data set was aligned to the CAD model.
+        meaning: dp_mse_vocab:alignment_method
+        annotations:
+          catalogue_ids: TC19
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      stylus_tip_radius:
+        description: Tip radius of a stylus profilometer.
+        meaning: dp_mse_vocab:stylus_tip_radius
+        broad_mappings:
+        - pmd:PMD_0080061
+        annotations:
+          catalogue_ids: TC21
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      cut_off_length:
+        description: Cut-off wavelength of the roughness filter.
+        meaning: dp_mse_vocab:cut_off_length
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: TC21, TC49
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      evaluation_length:
+        description: Evaluation length of a roughness measurement.
+        meaning: dp_mse_vocab:evaluation_length
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: TC21
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      measuring_direction:
+        description: Direction of a profile measurement relative to the layers (along or across).
+        meaning: dp_mse_vocab:measuring_direction
+        annotations:
+          catalogue_ids: TC21, SM7
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      electrolyte:
+        description: Electrolyte of a corrosion test (composition, concentration, temperature).
+        meaning: dp_mse_vocab:electrolyte
+        broad_mappings:
+        - pmd:PMD_0020229
+        annotations:
+          catalogue_ids: TC24
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      reference_electrode:
+        description: Reference electrode of the electrochemical measurement (e.g. SCE, Ag/AgCl).
+        meaning: dp_mse_vocab:reference_electrode
+        annotations:
+          catalogue_ids: TC24
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      potential_scan_rate:
+        description: Scan rate of potentiodynamic polarisation.
+        meaning: dp_mse_vocab:potential_scan_rate
+        annotations:
+          catalogue_ids: TC24
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: mV/s
+          ucum_code: mV/s
+      eis_frequency_range:
+        description: Frequency range (lower and upper bound) of an impedance measurement, with amplitude.
+        meaning: dp_mse_vocab:eis_frequency_range
+        broad_mappings:
+        - pmd:PMD_0025007
+        annotations:
+          catalogue_ids: TC24
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: Hz
+          ucum_code: Hz
+      exposed_area:
+        description: Area of the specimen exposed to the electrolyte.
+        meaning: dp_mse_vocab:exposed_area
+        broad_mappings:
+        - pmd:PMD_0080019
+        annotations:
+          catalogue_ids: TC24
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: cm²
+          ucum_code: cm2
+      magnetising_field:
+        description: Field applied for magnetisation or demagnetisation (with frequency for AC demagnetisation).
+        meaning: dp_mse_vocab:magnetising_field
+        annotations:
+          catalogue_ids: TC28
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: T
+          ucum_code: T
+      analysis_heating_rate:
+        description: Heating rate of a thermal analysis.
+        meaning: dp_mse_vocab:analysis_heating_rate
+        close_mappings:
+        - pmd:PMD_0025023
+        annotations:
+          catalogue_ids: TC29
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: K/min
+          ucum_code: K/min
+      facility_name:
+        description: Large-scale facility and instrument or beamline (e.g. a neutron source and its SANS
+          instrument).
+        meaning: dp_mse_vocab:facility_name
+        annotations:
+          catalogue_ids: TC30
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      probe_wavelength:
+        description: Wavelength of the neutron or X-ray probe.
+        meaning: dp_mse_vocab:probe_wavelength
+        close_mappings:
+        - pmd:PMD_0080065
+        annotations:
+          catalogue_ids: TC30
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: Å
+          ucum_code: Ao
+      proposal_identifier:
+        description: Identifier of the beamtime proposal, which links to the facility's own metadata.
+        meaning: dp_mse_vocab:proposal_identifier
+        broad_mappings:
+        - obo:IAO_0020000
+        annotations:
+          catalogue_ids: TC30
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      powder_stream_measurement_setup:
+        description: Light-sheet and camera set-up of a powder-stream measurement (plane spacing, luminosity
+          thresholds, gas and feed settings).
+        meaning: dp_mse_vocab:powder_stream_measurement_setup
+        annotations:
+          catalogue_ids: TC32, D78
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      immersion_fluid:
+        description: Fluid and temperature of an Archimedes density measurement.
+        meaning: dp_mse_vocab:immersion_fluid
+        annotations:
+          catalogue_ids: TC34
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: string
+      reference_density:
+        description: Density of the fully dense material used to compute relative density, with its source.
+        meaning: dp_mse_vocab:reference_density
+        close_mappings:
+        - pmd:PMD_0000597
+        annotations:
+          catalogue_ids: TC34, SM44
+          term_file: characterization_structure
+          group: Other characterisation settings
+          value_range: Quantity
+          typical_unit: g/cm³
+          ucum_code: g/cm3
+      short_wavelength_cutoff:
+        description: λs cut-off (profile) or S-filter nesting index (areal) that removes short wavelengths;
+          to be matched to the lateral resolution or voxel size.
+        meaning: dp_mse_vocab:short_wavelength_cutoff
+        broad_mappings:
+        - pmd:PMD_0080065
+        annotations:
+          catalogue_ids: TC21, TC49
+          term_file: metrology
+          group: Surface texture and topography settings
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      lateral_sampling_interval:
+        description: Distance between measured points on the surface (or the voxel size after resampling).
+        meaning: dp_mse_vocab:lateral_sampling_interval
+        broad_mappings:
+        - pmd:PMD_0000141
+        annotations:
+          catalogue_ids: TC21, TC50
+          term_file: metrology
+          group: Surface texture and topography settings
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      numerical_aperture:
+        description: Numerical aperture of the objective of an optical topography instrument.
+        meaning: dp_mse_vocab:numerical_aperture
+        annotations:
+          catalogue_ids: TC21, TC50
+          term_file: metrology
+          group: Surface texture and topography settings
+          value_range: decimal
+      peak_position_method:
+        description: How the peak position is found (pseudo-Voigt fit, centre of gravity), and the deconvolution
+          of overlapping peaks.
+        meaning: dp_mse_vocab:peak_position_method
+        annotations:
+          catalogue_ids: TC45, TC18
+          term_file: residual_stress
+          group: EnergyDispersiveDiffractionSettings
+          value_range: string
+
+  CompositionMethodEnum:
+    description: Method.
+    permissible_values:
+      spark_oes:
+        description: Spark optical emission spectrometry.
+      icp_oes:
+        description: Inductively coupled plasma optical emission spectrometry.
+      gdoes:
+        description: Glow-discharge optical emission spectrometry.
+      xrf:
+        description: X-ray fluorescence.
+      wet_chemistry: {}
+      combustion_analysis:
+        description: Combustion analysis for carbon and sulphur.
+      inert_gas_fusion:
+        description: Inert-gas fusion for oxygen, nitrogen and hydrogen.
+      eds:
+        description: Energy-dispersive X-ray spectroscopy.
+      epma_wds:
+        description: Electron probe microanalysis with wavelength-dispersive spectroscopy.
+
+  ControlTypeEnum:
+    description: Controlled variable of the fatigue test.
+    permissible_values:
+      load:
+        description: Load (or stress) control.
+      strain:
+        description: Strain control.
+      displacement:
+        description: Displacement control.
+
+  CrackLengthMethodEnum:
+    description: How crack length was measured.
+    permissible_values:
+      compliance: {}
+      potential_drop: {}
+      optical: {}
+
+  DamageModeEnum:
+    description: Kind of surface damage and the wear phase.
+    permissible_values:
+      pitting: {}
+      peeling: {}
+      chipping: {}
+      scuffing: {}
+      abrasion: {}
+      running_in_wear:
+        description: Wear phase during running-in.
+      steady_state_wear:
+        description: Steady-state wear phase.
+      unstable_wear:
+        description: Unstable (progressive) wear phase.
+
+  DetectorEnum:
+    description: Detector used.
+    permissible_values:
+      se:
+        description: Secondary electron detector.
+      bse:
+        description: Backscattered electron detector.
+      eds:
+        description: Energy-dispersive X-ray detector.
+      wds:
+        description: Wavelength-dispersive X-ray detector.
+      ebsd:
+        description: Electron backscatter diffraction detector.
+
+  HardnessScaleEnum:
+    description: Hardness method and scale.
+    permissible_values:
+      hv:
+        description: Vickers; state the load in test_force (e.g. HV0.1, HV10).
+      hk:
+        description: Knoop.
+      hbw:
+        description: Brinell with tungsten-carbide ball.
+      hra:
+        description: Rockwell A.
+      hrb:
+        description: Rockwell B.
+      hrc:
+        description: Rockwell C.
+      hm:
+        description: Martens hardness (instrumented indentation).
+      hit:
+        description: Indentation hardness HIT (instrumented indentation).
+
+  IndentationPatternEnum:
+    description: Arrangement of the indents.
+    permissible_values:
+      line_profile: {}
+      grid: {}
+      single_points_per_zone: {}
+
+  IndenterTypeEnum:
+    description: Indenter geometry.
+    permissible_values:
+      vickers: {}
+      knoop: {}
+      berkovich: {}
+      ball: {}
+      cone: {}
+
+  LoadingTypeEnum:
+    description: Loading type and path.
+    permissible_values:
+      axial: {}
+      bending: {}
+      torsion: {}
+      biaxial_in_phase: {}
+      biaxial_out_of_phase: {}
+
+  LubricationMethodEnum:
+    description: How the lubricant reaches the contact.
+    permissible_values:
+      circulating: {}
+      sump:
+        description: Oil sump; state the oil level.
+      injection: {}
+      applied_by_hand: {}
+      impregnated:
+        description: Lubricant impregnated in the part.
+      grease_fill: {}
+      solid_lubricant: {}
+
+  OperatingBehaviourEnum:
+    description: Class of the friction behaviour over the run.
+    permissible_values:
+      stable: {}
+      metastable: {}
+      unstable: {}
+
+  PhaseQuantificationEnum:
+    description: How phase fractions were derived.
+    permissible_values:
+      rietveld: {}
+      reference_intensity_ratio: {}
+      semi_quantitative_software: {}
+      direct_comparison: {}
+
+  ReferenceAreaEnum:
+    description: Area used to compute stress.
+    permissible_values:
+      total_cross_section:
+        description: Total cross-section of the specimen.
+      solid_area:
+        description: Solid (load-bearing) area only.
+
+  ResidualStressKindEnum:
+    description: Kind of residual stress.
+    permissible_values:
+      kind_i:
+        description: Residual stress of the first kind (macro stress), after Macherauch.
+      kind_ii:
+        description: Residual stress of the second kind (grain-scale), after Macherauch.
+      kind_iii:
+        description: Residual stress of the third kind (atomic scale), after Macherauch.
+      phase_specific:
+        description: Phase-specific value in a multiphase material (mix of kind I and kind II).
+
+  TerminationReasonEnum:
+    description: Why the test ended; decides whether a life value is censored.
+    permissible_values:
+      test_part_failure:
+        description: Failure of the test part (an uncensored life value).
+      stop_criterion_reached: {}
+      other_part_failure:
+        description: Failure of another part of the assembly (the life value is censored).
+      manual_stop: {}
+      planned_end:
+        description: Planned end without failure (run-out; the life value is censored).
+
+  TestRateControlEnum:
+    description: What the test rate refers to — crosshead speed, strain rate or stress rate.
+    permissible_values:
+      crosshead_speed: {}
+      strain_rate: {}
+      stress_rate: {}
+
+  TestValidityEnum:
+    description: Outcome status of the test for one specimen.
+    permissible_values:
+      valid: {}
+      invalid: {}
+      excluded:
+        description: Excluded, with the reason stated in the record.
+      run_out:
+        description: Run-out (no failure within the limit).
+
+  TribologicalTestCategoryEnum:
+    description: Category of the test from field test to simple specimen test.
+    permissible_values:
+      category_i:
+        description: Field test under operating conditions (DIN 50322).
+      category_ii:
+        description: Test-bench test with the complete machine (DIN 50322).
+      category_iii:
+        description: Test-bench test with an assembly or subassembly (DIN 50322).
+      category_iv:
+        description: Test with an unchanged component or a scaled-down assembly (DIN 50322).
+      category_v:
+        description: Test with specimens under component-like stressing (DIN 50322).
+      category_vi:
+        description: Model test with simple specimens (DIN 50322).
+
+  WaveformEnum:
+    description: Shape of the loading signal.
+    permissible_values:
+      sinusoidal: {}
+      triangular: {}
+      square: {}
+

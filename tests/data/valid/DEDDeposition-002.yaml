@@ -1,0 +1,39 @@
+# validate-as: DEDDeposition
+# One run of the parameter study in ExperimentalDesign-001. The plan is the run node of a laser
+# DED template (record_type names the subclass); it states only the factor settings of this
+# design point. The run records a pause and a derived deposition efficiency with its inputs.
+id: ex:run/ldded-2026-031
+title: ["316L wall 2026-031, design point P2-V1"]
+type: {id: ex:vocab/laser-powder-ded, title: "laser powder DED"}
+started_at_time: "2026-11-18T08:40:00+01:00"
+ended_at_time: "2026-11-18T09:55:00+01:00"
+used_machine: [ex:machine/ldded-cell-02]
+used_material: [ex:material/powder-316l-lot-2026-17, ex:material/plate-316l-2026-05]
+part_of_design: ex:doe/ldded-316l-power-speed
+design_point: "P2-V1"
+realized_plan:
+  record_type: LaserDEDProcedure
+  id: ex:run/ldded-2026-031/procedure
+  title: "Procedure as run for ldded-2026-031"
+  based_on: ex:sop/ldded-316l-wall-v1
+  laser_power:
+    - {value: 1800, unit: unit:W, has_quantity_type: quantitykind:Power}
+  travel_speed:
+    - {value: 8, unit: unit:MilliM-PER-SEC, has_quantity_type: quantitykind:Speed}
+build_job_layout: single_part
+process_events:
+  - event_type: pause
+    at_layer: 23
+    event_time: "2026-11-18T09:10:00+01:00"
+    affected_setting: "powder hopper refilled; deposition resumed after 4 min"
+deposition_efficiency:
+  - value: 72
+    unit: unit:PERCENT
+    has_quantity_type: quantitykind:MassFraction
+    value_role: derived
+    derivation:
+      derivation_method: {id: ex:method/mass-balance, title: "deposit mass over delivered powder mass"}
+      derivation_input:
+        - {title: "deposit mass", value: 412, unit: unit:GM, has_quantity_type: quantitykind:Mass, value_role: measured}
+        - {title: "delivered powder mass", value: 572, unit: unit:GM, has_quantity_type: quantitykind:Mass, value_role: derived}
+generated_item: [ex:workpiece/wall-2026-031]

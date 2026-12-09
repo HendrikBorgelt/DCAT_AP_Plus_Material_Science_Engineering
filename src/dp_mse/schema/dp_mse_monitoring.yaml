@@ -1,0 +1,724 @@
+# ---------------------------------------------------------------------------
+# dp_MSE monitoring
+# Bootstrapped on 2026-12-09 by crc_data_modeling/scripts/terms_to_schema.py from the term
+# sources (catalogue v0.15) and the skeleton; maintained by hand from here on.
+# Decisions: crc_data_modeling/docs/dp_mse_extension/worklog.md
+# ---------------------------------------------------------------------------
+id: https://w3id.org/HendrikBorgelt/dp_MSE/monitoring
+name: dp_mse_monitoring
+title: dp_MSE monitoring
+description: 'Recording of signals while a part is made or used: the process-monitoring activity and its
+  dataset, sensor configurations (with fringe projection), machine logs, statistical monitoring and monitoring
+  in service.'
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp_mse: https://w3id.org/HendrikBorgelt/dp_MSE/
+  dp_mse_vocab: https://w3id.org/HendrikBorgelt/dp_MSE/vocab/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  prov: http://www.w3.org/ns/prov#
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  schema: http://schema.org/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  quantitykind: http://qudt.org/vocab/quantitykind/
+  m4i: http://w3id.org/nfdi4ing/metadata4ing#
+  obo: http://purl.obolibrary.org/obo/
+  pmd: https://w3id.org/pmd/co/
+  tto: https://w3id.org/pmd/tto/
+  mech: https://w3id.org/pmd/mech/
+  hto: https://w3id.org/pmd/hto/
+  vto: https://w3id.org/pmd/vto/
+  asmo: http://purls.helmholtz-metadaten.de/asmo/
+  time: http://www.w3.org/2006/time#
+  ex: http://example.org/
+default_prefix: dp_mse
+default_range: string
+imports:
+- dp_mse_core
+
+slots:
+
+  # --- ProcessMonitoring -----------------------------------------------------
+  spatial_registration_method:
+    description: How the signals are located on the part (synchronised machine positions, hand-eye calibration,
+      fiducials, post-hoc alignment).
+    slot_uri: dp_mse:spatial_registration_method
+    range: string
+    annotations:
+      catalogue_ids: I5, O3
+      term_file: process_monitoring
+  time_synchronisation:
+    description: How sensor clocks are synchronised with the machine and with each other (common trigger,
+      timestamps, offset).
+    slot_uri: dp_mse:time_synchronisation
+    range: string
+    annotations:
+      catalogue_ids: I5, I26
+      term_file: process_monitoring
+  data_quality_annotations:
+    description: Segments of the recorded data that are noisy, corrupted or excluded, with reason.
+    slot_uri: dp_mse:data_quality_annotations
+    range: ProcessEvent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    annotations:
+      catalogue_ids: I20
+      term_file: process_monitoring
+  machine_logs:
+    description: Logs the machine wrote itself during the monitored step, as exported.
+    slot_uri: dp_mse:machine_logs
+    range: MachineLog
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  statistical_monitoring:
+    description: Evaluations of the monitored signals against a learnt control region, with the alarms raised.
+    slot_uri: dp_mse:statistical_monitoring
+    range: StatisticalMonitoring
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  # --- SensorConfiguration ---------------------------------------------------
+  sensor_mounting:
+    description: How the sensor is mounted relative to the heat source (coaxial, paraxial leading or trailing,
+      fixed in the chamber, hand-held).
+    slot_uri: dp_mse:sensor_mounting
+    range: SensorMountingEnum
+    annotations:
+      catalogue_ids: D7, TC11
+      term_file: process_monitoring
+  viewing_angle:
+    is_a: has_quantitative_attribute
+    description: Angle between the sensor axis and the surface normal (or the beam axis).
+    slot_uri: dp_mse:viewing_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: D7, TC11
+      term_file: process_monitoring
+  sensor_distance:
+    is_a: has_quantitative_attribute
+    description: Distance between the sensor and the measured surface.
+    slot_uri: dp_mse:sensor_distance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D7, TC11, TC13, TC48
+      term_file: process_monitoring
+  signal_filter:
+    description: Digital or analogue filter applied to the signal before evaluation (type, pass band or
+      cut-off, e.g. band-pass ±50 Hz around the spindle frequency), and offset removal.
+    slot_uri: dp_mse:signal_filter
+    range: string
+    annotations:
+      catalogue_ids: I25
+      term_file: process_monitoring
+  signal_evaluation_window:
+    description: Part of the signal over which a reported value is averaged (e.g. steady part of the cut,
+      without entry and exit).
+    slot_uri: dp_mse:signal_evaluation_window
+    range: string
+    annotations:
+      catalogue_ids: I25
+      term_file: process_monitoring
+  exposure_time:
+    is_a: has_quantitative_attribute
+    description: Exposure or integration time of a camera or thermal sensor.
+    slot_uri: dp_mse:exposure_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: us
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      unit_text: µs
+      catalogue_ids: TC11, TC13, TC48
+      term_file: process_monitoring
+  image_resolution:
+    description: Image size in pixels (width × height) as recorded.
+    slot_uri: dp_mse:image_resolution
+    range: string
+    annotations:
+      catalogue_ids: TC11
+      term_file: process_monitoring
+  pixel_size:
+    is_a: has_quantitative_attribute
+    description: Size of one pixel on the object (spatial calibration).
+    slot_uri: dp_mse:pixel_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um/{px}
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      unit_text: µm/px
+      catalogue_ids: TC11
+      term_file: process_monitoring
+  bit_depth:
+    description: Bit depth of the recorded images or signals.
+    slot_uri: dp_mse:bit_depth
+    range: integer
+    annotations:
+      catalogue_ids: TC11, TC13
+      term_file: process_monitoring
+  spectral_band:
+    is_a: has_quantitative_attribute
+    description: Wavelength band of the sensor or of its band-pass filter (lower and upper bound).
+    slot_uri: dp_mse:spectral_band
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: nm
+    broad_mappings:
+    - pmd:PMD_0080065
+    annotations:
+      catalogue_ids: TC11, TC13, TC48
+      term_file: process_monitoring
+  optical_filter:
+    description: Filters in the optical path (band-pass, neutral density, laser-line blocking).
+    slot_uri: dp_mse:optical_filter
+    range: string
+    annotations:
+      catalogue_ids: TC11, TC48
+      term_file: process_monitoring
+  pyrometer_mode:
+    description: One-colour or two-colour (ratio) measurement.
+    slot_uri: dp_mse:pyrometer_mode
+    range: PyrometerModeEnum
+    annotations:
+      catalogue_ids: TC13
+      term_file: process_monitoring
+  measuring_range:
+    is_a: has_quantitative_attribute
+    description: Measuring range of the sensor (lower and upper bound), e.g. a calibrated temperature range.
+    slot_uri: dp_mse:measuring_range
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: TC13
+      term_file: process_monitoring
+  thermocouple_type:
+    description: Thermocouple type (K, J, N, S, ...).
+    slot_uri: dp_mse:thermocouple_type
+    range: ThermocoupleTypeEnum
+    annotations:
+      catalogue_ids: TC14
+      term_file: process_monitoring
+  sensor_position:
+    description: Position of a contact sensor on the substrate or part, in the workpiece frame.
+    slot_uri: dp_mse:sensor_position
+    range: LocationInPart
+    inlined: true
+    related_mappings:
+    - obo:RO_0001025
+    annotations:
+      catalogue_ids: I8, TC14
+      term_file: process_monitoring
+  electrical_measuring_points:
+    description: Where voltage is tapped and current is measured (e.g. torch neck to workpiece ground; power-source
+      terminals).
+    slot_uri: dp_mse:electrical_measuring_points
+    range: string
+    annotations:
+      catalogue_ids: D8, TC15
+      term_file: process_monitoring
+  current_sensor_type:
+    description: Kind of current sensor (Hall sensor, clamp meter, shunt, machine-internal).
+    slot_uri: dp_mse:current_sensor_type
+    range: CurrentSensorEnum
+    annotations:
+      catalogue_ids: TC15
+      term_file: process_monitoring
+  points_per_profile:
+    description: Number of points per scanner profile.
+    slot_uri: dp_mse:points_per_profile
+    range: integer
+    annotations:
+      catalogue_ids: TC12
+      term_file: process_monitoring
+  profile_spacing:
+    is_a: has_quantitative_attribute
+    description: Distance between consecutive profiles along the path.
+    slot_uri: dp_mse:profile_spacing
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: TC12
+      term_file: process_monitoring
+  scan_interval_layers:
+    description: Every how many layers a geometry scan is taken.
+    slot_uri: dp_mse:scan_interval_layers
+    range: integer
+    annotations:
+      catalogue_ids: TC12, I11
+      term_file: process_monitoring
+  scan_mode:
+    description: Whether deposition stops for the scan (stop-and-scan) or the scan runs during deposition
+      (on the fly).
+    slot_uri: dp_mse:scan_mode
+    range: ScanModeEnum
+    annotations:
+      catalogue_ids: TC12, I11
+      term_file: process_monitoring
+  evaluation_threshold:
+    description: Threshold or segmentation setting used to derive sizes from images.
+    slot_uri: dp_mse:evaluation_threshold
+    range: string
+    annotations:
+      catalogue_ids: TC11, I12
+      term_file: process_monitoring
+  gas_sampling_point:
+    description: Where the atmosphere is sampled (chamber, near the deposit, exhaust).
+    slot_uri: dp_mse:gas_sampling_point
+    range: string
+    related_mappings:
+    - obo:RO_0001025
+    annotations:
+      catalogue_ids: TC16
+      term_file: process_monitoring
+  fringe_projection:
+    description: Settings of a fringe-projection (structured-light) measurement made with this sensor.
+    slot_uri: dp_mse:fringe_projection
+    range: FringeProjectionSettings
+    inlined: true
+
+  # --- MachineLog ------------------------------------------------------------
+  log_source:
+    description: The system that wrote the log (machine control, monitoring module of the machine maker,
+      external acquisition) and its software version.
+    slot_uri: dp_mse:log_source
+    range: string
+    annotations:
+      catalogue_ids: I26
+      term_file: process_monitoring
+  logged_variable:
+    description: One variable of the log with its name in the file, the quantity it stands for, unit and
+      sampling interval; one entry per variable.
+    slot_uri: dp_mse:logged_variable
+    range: string
+    multivalued: true
+    broad_mappings:
+    - pmd:PMD_0000992
+    annotations:
+      catalogue_ids: I26
+      term_file: process_monitoring
+  log_index:
+    description: What the log entries are indexed by (time stamp, layer number or both) and which clock
+      gives the time stamps.
+    slot_uri: dp_mse:log_index
+    range: string
+    annotations:
+      catalogue_ids: I26, O3
+      term_file: process_monitoring
+  log_file:
+    description: The log file as exported from the machine, unchanged, with its format.
+    slot_uri: dp_mse:log_file
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: I26
+      term_file: process_monitoring
+
+  # --- StatisticalMonitoring -------------------------------------------------
+  monitored_signals:
+    description: The signals or features the monitor evaluates (slot names or variables of the machine log).
+    slot_uri: dp_mse:monitored_signals
+    range: string
+    multivalued: true
+    annotations:
+      catalogue_ids: O30
+      term_file: process_monitoring
+  monitoring_method:
+    description: Method that turns the signals into alarms, from the list of monitoring methods (control
+      chart, one-class classifier, fixed threshold), with its settings.
+    slot_uri: dp_mse:monitoring_method
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: MonitoringMethodEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    related_mappings:
+    - pmd:PMD_0000821
+    annotations:
+      catalogue_ids: O30
+      term_file: process_monitoring
+  reference_runs:
+    description: The in-control runs of the same product from which the control region was learnt.
+    slot_uri: dp_mse:reference_runs
+    range: Dataset
+    multivalued: true
+    inlined: false
+    annotations:
+      catalogue_ids: O30, O15
+      term_file: process_monitoring
+  control_limit:
+    is_a: has_quantitative_attribute
+    description: The limit at which an alarm is raised, with the false-alarm rate (Type I error) it was
+      set for and how it was checked (e.g. leave-one-out cross-validation).
+    slot_uri: dp_mse:control_limit
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: O30
+      term_file: process_monitoring
+  raised_alarms:
+    description: The alarms the monitor raised, each located by layer or time, with event type monitoring
+      alarm.
+    slot_uri: dp_mse:raised_alarms
+    range: ProcessEvent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    broad_mappings:
+    - obo:BFO_0000035
+    annotations:
+      catalogue_ids: O30, I19
+      term_file: process_monitoring
+
+  # --- ServiceMonitoring -----------------------------------------------------
+  service_conditions:
+    description: How the part was used while the signals were recorded (installation, load spectrum, environment,
+      duration).
+    slot_uri: dp_mse:service_conditions
+    range: string
+    annotations:
+      catalogue_ids: O31
+      term_file: process_monitoring
+
+  # --- FringeProjectionSettings ----------------------------------------------
+  projection_wavelength:
+    is_a: has_quantitative_attribute
+    description: Peak wavelength of the projected light (e.g. a green LED at 525 nm, chosen against the
+      self-radiation of hot parts).
+    slot_uri: dp_mse:projection_wavelength
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: nm
+    broad_mappings:
+    - pmd:PMD_0080065
+    annotations:
+      catalogue_ids: TC48, TC12
+      term_file: metrology
+  fringe_sequence:
+    description: Projected pattern sequence (e.g. multi-frequency phase shift with the number of frequencies
+      and images), exposure series for high dynamic range, and adaptations to changing illumination.
+    slot_uri: dp_mse:fringe_sequence
+    range: string
+    annotations:
+      catalogue_ids: TC48, TC12
+      term_file: metrology
+  camera_lens_type:
+    description: Lens type of each camera and of the projector (telecentric or entocentric), with focal
+      length or magnification.
+    slot_uri: dp_mse:camera_lens_type
+    range: string
+    annotations:
+      catalogue_ids: TC12
+      term_file: metrology
+  triangulation_angle:
+    is_a: has_quantitative_attribute
+    description: Angle between the projection and the viewing direction.
+    slot_uri: dp_mse:triangulation_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: TC12, TC48
+      term_file: metrology
+  protective_window:
+    description: Window between sensor and hot object (material, thickness), and whether its refraction
+      is part of the calibration model.
+    slot_uri: dp_mse:protective_window
+    range: string
+    annotations:
+      catalogue_ids: TC48
+      term_file: metrology
+  verification_measurement:
+    description: Measurement of a reference artefact that verifies the calibrated system (e.g. a sphere
+      of known radius, with fitted radius, standard deviation of the residuals and outlier rule).
+    slot_uri: dp_mse:verification_measurement
+    range: string
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: TC48, TC12, TC50
+      term_file: metrology
+
+classes:
+
+  ProcessMonitoring:
+    is_a: DataGeneratingActivity
+    class_uri: prov:Activity
+    mixins:
+    - ProcessStepMixin
+    description: Recording of signals during a manufacturing step. The signals are the data.
+    slots:
+    - investigated_property
+    - spatial_registration_method
+    - time_synchronisation
+    - data_quality_annotations
+    - machine_logs
+    - statistical_monitoring
+    slot_usage:
+      evaluated_activity:
+        range: ManufacturingProcess
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      realized_plan:
+        range: Procedure
+        inlined: true
+      has_quantitative_attribute:
+        range: Quantity
+    broad_mappings:
+    - obo:OBI_0000070
+    annotations:
+      term_file: process_monitoring
+
+  ProcessMonitoringDataset:
+    is_a: Dataset
+    class_uri: dcat:Dataset
+    description: 'A dcat:Dataset recorded during a manufacturing step: generated by a ProcessMonitoring,
+      about the ManufacturingProcess it observed.'
+    slot_usage:
+      was_generated_by:
+        range: ProcessMonitoring
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      is_about_activity:
+        range: ManufacturingProcess
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+
+  SensorConfiguration:
+    is_a: DeviceConfiguration
+    class_uri: prov:Plan
+    mixins:
+    - CalibrationMixin
+    description: Settings of a sensor for one run or as standard configuration (cameras, pyrometers, thermocouples,
+      scanners, electrical acquisition, gas analysers).
+    slots:
+    - sensor_mounting
+    - viewing_angle
+    - sensor_distance
+    - sampling_rate
+    - signal_filter
+    - signal_evaluation_window
+    - exposure_time
+    - image_resolution
+    - pixel_size
+    - bit_depth
+    - spectral_band
+    - optical_filter
+    - emissivity
+    - pyrometer_mode
+    - measuring_range
+    - thermocouple_type
+    - sensor_position
+    - electrical_measuring_points
+    - current_sensor_type
+    - points_per_profile
+    - profile_spacing
+    - scan_interval_layers
+    - scan_mode
+    - evaluation_threshold
+    - gas_sampling_point
+    - fringe_projection
+    slot_usage:
+      based_on:
+        range: SensorConfiguration
+      previous_version:
+        range: SensorConfiguration
+    close_mappings:
+    - pmd:PMD_0060006
+    annotations:
+      term_file: process_monitoring
+
+  MachineLog:
+    class_uri: dp_mse:MachineLog
+    description: The record a machine writes itself during a run (chamber pressure, temperatures, beam or
+      laser state, phase durations, recoater and powder-dosing sensors), kept as exported and with the list
+      of its variables. Inlined in a ProcessMonitoring.
+    slots:
+    - log_source
+    - logged_variable
+    - log_index
+    - log_file
+    broad_mappings:
+    - obo:IAO_0001000
+    annotations:
+      catalogue_ids: I26
+      term_file: process_monitoring
+
+  StatisticalMonitoring:
+    class_uri: dp_mse:StatisticalMonitoring
+    description: Evaluation of monitored signals against a control region learnt from reference runs, raising
+      alarms during the run. Inlined in a ProcessMonitoring; the alarms are derived results.
+    slots:
+    - monitored_signals
+    - monitoring_method
+    - reference_runs
+    - control_limit
+    - raised_alarms
+    annotations:
+      catalogue_ids: O30
+      term_file: process_monitoring
+      mapping_note: no PMDco class for statistical process monitoring
+
+  ServiceMonitoring:
+    is_a: DataGeneratingActivity
+    class_uri: prov:Activity
+    mixins:
+    - ProcessStepMixin
+    description: Recording of signals while a part is in use, by a sensor integrated into it or attached
+      to it (structural health monitoring). The part is the input entity; its integrated sensor links the
+      record to the manufacturing data.
+    slots:
+    - service_conditions
+    slot_usage:
+      evaluated_entity:
+        range: Workpiece
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      realized_plan:
+        range: Procedure
+        inlined: true
+      has_quantitative_attribute:
+        range: Quantity
+    broad_mappings:
+    - obo:OBI_0000070
+    annotations:
+      catalogue_ids: O31
+      term_file: process_monitoring
+
+  FringeProjectionSettings:
+    class_uri: dp_mse:FringeProjectionSettings
+    description: Inlined settings of a fringe-projection (structured-light) measurement, held by the sensor
+      configuration. Working distance, filter band and exposure reuse SensorConfiguration terms.
+    slots:
+    - projection_wavelength
+    - fringe_sequence
+    - camera_lens_type
+    - triangulation_angle
+    - protective_window
+    - verification_measurement
+    related_mappings:
+    - pmd:PMD_0000611
+    annotations:
+      catalogue_ids: TC12, TC48
+      term_file: metrology
+      mapping_note: PMDco dimension measuring process; structured-light measurement has no own class
+
+enums:
+
+  CurrentSensorEnum:
+    description: Kind of current sensor.
+    permissible_values:
+      hall_sensor: {}
+      clamp_meter: {}
+      shunt: {}
+      machine_internal:
+        description: Measured by the machine or power source itself.
+
+  MonitoringMethodEnum:
+    description: Methods that turn monitored signals into alarms.
+    permissible_values:
+      control_chart:
+        description: Control chart on one or several signals (Shewhart, CUSUM, EWMA, Hotelling T²) with
+          limits from the spread of in-control data under a distribution assumption.
+        meaning: dp_mse_vocab:control_chart
+        annotations:
+          catalogue_ids: O30
+          term_file: process_monitoring
+          group: Monitoring methods
+      one_class_classifier:
+        description: Classifier trained on in-control data only (support vector data description, one-class
+          support vector machine); any point outside the learnt region is out of control. Needs no distribution
+          assumption.
+        meaning: dp_mse_vocab:one_class_classifier
+        broad_mappings:
+        - pmd:PMD_0000821
+        annotations:
+          catalogue_ids: O30
+          term_file: process_monitoring
+          group: Monitoring methods
+      fixed_threshold:
+        description: Fixed limit on a signal or feature, set by hand or from a specification.
+        meaning: dp_mse_vocab:fixed_threshold
+        annotations:
+          catalogue_ids: O30
+          term_file: process_monitoring
+          group: Monitoring methods
+
+  PyrometerModeEnum:
+    description: One-colour or two-colour measurement.
+    permissible_values:
+      one_colour: {}
+      two_colour:
+        description: Ratio pyrometry.
+
+  ScanModeEnum:
+    description: Whether deposition stops for the scan or the scan runs during deposition.
+    permissible_values:
+      stop_and_scan:
+        description: Deposition stops for the scan.
+      on_the_fly:
+        description: The scan runs during deposition.
+
+  SensorMountingEnum:
+    description: How the sensor is mounted relative to the heat source.
+    permissible_values:
+      coaxial:
+        description: Coaxial with the heat source.
+      paraxial_leading:
+        description: Paraxial, ahead of the heat source.
+      paraxial_trailing:
+        description: Paraxial, behind the heat source.
+      fixed_in_chamber: {}
+      hand_held: {}
+
+  ThermocoupleTypeEnum:
+    description: Thermocouple type.
+    permissible_values:
+      type_k: {}
+      type_j: {}
+      type_n: {}
+      type_t: {}
+      type_e: {}
+      type_r: {}
+      type_s: {}
+      type_b: {}
+      type_c:
+        description: Tungsten-rhenium (type C).
+

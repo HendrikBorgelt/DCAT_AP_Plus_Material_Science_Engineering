@@ -1,6 +1,8 @@
 # UC2 - "Lathe uses BoringBar" (plan Stage 1 slice): finish boring of a 42CrMo4 tube blank.
-# Shows that the skeleton is not WAAM-specific: no machining slots exist yet, so all settings use
-# the generic attributes. Illustrative values; IRIs, lot numbers and times are invented.
+# Shows that the structure is not WAAM-specific. The SOP is a MachiningProcedure; its cutting
+# parameters are generic attributes typed from the processing vocabulary, and the overhang of
+# the boring bar is typed from the equipment vocabulary.
+# Illustrative values; IRIs, lot numbers and times are invented.
 
 machines:
   - id: ex:machine/lathe-01
@@ -12,7 +14,7 @@ machines:
       - {id: ex:vocab/boring, title: "boring"}
     has_part: [ex:machine/dynamometer-01]
     has_quantitative_attribute:
-      - {title: "maximum spindle speed", value: 4000, unit: unit:REV-PER-MIN, has_quantity_type: quantitykind:AngularVelocity, value_role: NOMINAL}
+      - {title: "maximum spindle speed", value: 4000, unit: unit:REV-PER-MIN, has_quantity_type: quantitykind:AngularVelocity, value_role: nominal}
   - id: ex:machine/dynamometer-01
     title: "Three-component dynamometer under the tool holder"
     type: {id: ex:vocab/force-dynamometer, title: "cutting-force dynamometer"}
@@ -27,7 +29,7 @@ tools:
     type: {id: ex:vocab/boring-bar, title: "boring bar"}
     standard_configuration: ex:config/boring-bar-std
     has_quantitative_attribute:
-      - {title: "shank diameter", value: 16, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter, value_role: NOMINAL}
+      - {title: "shank diameter", value: 16, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter, value_role: nominal}
   - id: ex:tool/insert-ccmt-09
     title: "Turning insert CCMT 09T304"
     type: {id: ex:vocab/cutting-insert, title: "cutting insert"}
@@ -45,37 +47,41 @@ device_configurations:
   - id: ex:config/dynamometer-std
     title: "Dynamometer standard set-up"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     configures: ex:machine/dynamometer-01
     sampling_rate:
       - {value: 10000, unit: unit:HZ, has_quantity_type: quantitykind:Frequency}
   - id: ex:config/boring-bar-std
     title: "Boring bar standard clamping"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     configures: ex:tool/boring-bar-01
     has_quantitative_attribute:
-      - {title: "overhang length", value: 64, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "overhang length", type: {id: dp_mse_vocab:tool_overhang_length, title: "tool overhang length"}, value: 64, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
 
 procedures:
+  # Cutting parameters are generic attributes typed from the processing vocabulary
+  # (dp_mse_vocab), so an override is matched by its type, whatever its title.
   - id: ex:sop/boring-finish-42crmo4-v1
+    record_type: MachiningProcedure
     title: "SOP finish boring of 42CrMo4"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     type: {id: ex:vocab/boring, title: "boring"}
+    machining_kind: turning
     has_quantitative_attribute:
-      - {title: "cutting speed", value: 180, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
-      - {title: "feed per revolution", value: 0.10, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
-      - {title: "depth of cut", value: 0.3, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "cutting speed", type: {id: dp_mse_vocab:cutting_speed, title: "cutting speed"}, value: 180, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+      - {title: "feed per revolution", type: {id: dp_mse_vocab:feed_per_revolution, title: "feed per revolution"}, value: 0.10, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "depth of cut", type: {id: dp_mse_vocab:depth_of_cut, title: "depth of cut"}, value: 0.3, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
     has_qualitative_attribute:
-      - {title: "coolant", value: "emulsion 6 %"}
+      - {title: "coolant", type: {id: dp_mse_vocab:coolant_type, title: "coolant type"}, value: "emulsion 6 %"}
   - id: ex:sop/roughness-bore-v1
     title: "SOP roughness of bores"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     has_quantitative_attribute:
-      - {title: "cut-off wavelength", value: 0.8, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
-      - {title: "evaluation length", value: 4.0, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "cut-off wavelength", type: {id: dp_mse_vocab:cut_off_length, title: "cut-off length"}, value: 0.8, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+      - {title: "evaluation length", type: {id: dp_mse_vocab:evaluation_length, title: "evaluation length"}, value: 4.0, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
 
 workpieces:
   - id: ex:workpiece/blank-17
@@ -102,12 +108,12 @@ process_steps:
       title: "Finish boring as run"
       based_on: ex:sop/boring-finish-42crmo4-v1
       has_quantitative_attribute:
-        - {title: "feed per revolution", value: 0.08, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+        - {title: "feed per revolution", type: {id: dp_mse_vocab:feed_per_revolution, title: "feed per revolution"}, value: 0.08, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
     uses_configuration:
       - id: ex:run/boring-2026-017/boring-bar-config
         title: "Boring bar clamping for run boring-2026-017"
         based_on: ex:config/boring-bar-std
         configures: ex:tool/boring-bar-01
         has_quantitative_attribute:
-          - {title: "overhang length", value: 80, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+          - {title: "overhang length", type: {id: dp_mse_vocab:tool_overhang_length, title: "tool overhang length"}, value: 80, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
     generated_item: [ex:workpiece/bored-17]

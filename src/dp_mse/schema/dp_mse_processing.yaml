@@ -1,0 +1,2071 @@
+# ---------------------------------------------------------------------------
+# dp_MSE processing
+# Bootstrapped on 2026-12-09 by crc_data_modeling/scripts/terms_to_schema.py from the term
+# sources (catalogue v0.15) and the skeleton; maintained by hand from here on.
+# Decisions: crc_data_modeling/docs/dp_mse_extension/worklog.md
+# ---------------------------------------------------------------------------
+id: https://w3id.org/HendrikBorgelt/dp_MSE/processing
+name: dp_mse_processing
+title: dp_MSE processing
+description: 'Plans of the other steps of a process chain: heat treatment (including case hardening, debinding
+  and sintering), machining and grinding with their tools, hot forming and co-extrusion, centrifugal casting,
+  powder metallurgy, foam production, surface treatment, feedstock preparation and specimen preparation.'
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp_mse: https://w3id.org/HendrikBorgelt/dp_MSE/
+  dp_mse_vocab: https://w3id.org/HendrikBorgelt/dp_MSE/vocab/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  prov: http://www.w3.org/ns/prov#
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  schema: http://schema.org/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  quantitykind: http://qudt.org/vocab/quantitykind/
+  m4i: http://w3id.org/nfdi4ing/metadata4ing#
+  obo: http://purl.obolibrary.org/obo/
+  pmd: https://w3id.org/pmd/co/
+  tto: https://w3id.org/pmd/tto/
+  mech: https://w3id.org/pmd/mech/
+  hto: https://w3id.org/pmd/hto/
+  vto: https://w3id.org/pmd/vto/
+  asmo: http://purls.helmholtz-metadaten.de/asmo/
+  time: http://www.w3.org/2006/time#
+  ex: http://example.org/
+default_prefix: dp_mse
+default_range: string
+imports:
+- dp_mse_core
+
+slots:
+
+  # --- FoamProductionProcedure -----------------------------------------------
+  precursor_consolidation:
+    description: How the foamable precursor was consolidated (cold isostatic pressing, extrusion, hot pressing,
+      powder rolling).
+    slot_uri: dp_mse:precursor_consolidation
+    range: ConsolidationEnum
+    annotations:
+      catalogue_ids: D113
+      term_file: cellular_structures
+  precursor_relative_density:
+    is_a: has_quantitative_attribute
+    description: Relative density of the consolidated precursor.
+    slot_uri: dp_mse:precursor_relative_density
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0000597
+    annotations:
+      catalogue_ids: D113
+      term_file: cellular_structures
+  blowing_agent:
+    description: The blowing agent lot (e.g. TiH₂), with its pre-treatment.
+    slot_uri: dp_mse:blowing_agent
+    range: Material
+    inlined: false
+    broad_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D113
+      term_file: cellular_structures
+  blowing_agent_content:
+    is_a: has_quantitative_attribute
+    description: Content of blowing agent in the precursor.
+    slot_uri: dp_mse:blowing_agent_content
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      unit_text: wt%
+      catalogue_ids: D113
+      term_file: cellular_structures
+  foaming_temperature:
+    is_a: has_quantitative_attribute
+    description: Furnace or melt temperature during foaming.
+    slot_uri: dp_mse:foaming_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D113
+      term_file: cellular_structures
+  foaming_time:
+    is_a: has_quantitative_attribute
+    description: Time the precursor is held at foaming temperature.
+    slot_uri: dp_mse:foaming_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D113
+      term_file: cellular_structures
+  face_sheet_bonding:
+    description: How face sheets are joined to the foam core (co-extrusion, roll cladding, adhesive, in-situ
+      foaming).
+    slot_uri: dp_mse:face_sheet_bonding
+    range: FaceSheetBondingEnum
+    annotations:
+      catalogue_ids: D113
+      term_file: cellular_structures
+
+  # --- CoExtrusionProcedure --------------------------------------------------
+  coextrusion_variant:
+    description: Variant of the process (direct co-extrusion of a composite billet, lateral angular co-extrusion
+      with fed reinforcement).
+    slot_uri: dp_mse:coextrusion_variant
+    range: CoExtrusionVariantEnum
+    annotations:
+      catalogue_ids: D116
+      term_file: hybrid_components
+  billet_preparation:
+    description: How the composite billet was made (matrix cast around an insert, core inserted into a drilled
+      billet, separate feeding).
+    slot_uri: dp_mse:billet_preparation
+    range: BilletPreparationEnum
+    annotations:
+      catalogue_ids: D116
+      term_file: hybrid_components
+  billet_preheat_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature to which the billet is preheated, with the holding time in billet_preheat_time.
+    slot_uri: dp_mse:billet_preheat_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D116
+      term_file: hybrid_components
+  billet_preheat_time:
+    is_a: has_quantitative_attribute
+    description: Holding time of the billet at preheat temperature.
+    slot_uri: dp_mse:billet_preheat_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: h
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D116
+      term_file: hybrid_components
+  tool_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature of the die or forming tool at the start of the process.
+    slot_uri: dp_mse:tool_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D116
+      term_file: hybrid_components
+  container_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature of the extrusion container.
+    slot_uri: dp_mse:container_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D116
+      term_file: hybrid_components
+  ram_speed:
+    is_a: has_quantitative_attribute
+    description: Ram speed of the press; a schedule when it changes during the stroke.
+    slot_uri: dp_mse:ram_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D116
+      term_file: hybrid_components
+  extrusion_ratio:
+    is_a: has_quantitative_attribute
+    description: Ratio of container to profile cross-section (value role derived, with the diameters used).
+    slot_uri: dp_mse:extrusion_ratio
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: D116
+      term_file: hybrid_components
+  reinforcement_content:
+    is_a: has_quantitative_attribute
+    description: Volume fraction of the reinforcing element in the compound profile.
+    slot_uri: dp_mse:reinforcement_content
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    close_mappings:
+    - pmd:PMD_0020104
+    annotations:
+      unit_text: vol%
+      catalogue_ids: D116
+      term_file: hybrid_components
+
+  # --- HotFormingProcedure ---------------------------------------------------
+  forming_kind:
+    description: Kind of forming step (die forging, cross-wedge rolling, extrusion, rolling).
+    slot_uri: dp_mse:forming_kind
+    range: FormingKindEnum
+    annotations:
+      catalogue_ids: D117
+      term_file: hybrid_components
+  workpiece_heating_method:
+    description: How the workpiece is heated before forming (induction, furnace, conduction).
+    slot_uri: dp_mse:workpiece_heating_method
+    range: HeatingMethodEnum
+    annotations:
+      catalogue_ids: D117
+      term_file: hybrid_components
+  forming_temperature:
+    is_a: has_quantitative_attribute
+    description: Workpiece temperature at the start of forming (per material when a gradient is set).
+    slot_uri: dp_mse:forming_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D117
+      term_file: hybrid_components
+  maximum_forming_force:
+    is_a: has_quantitative_attribute
+    description: Maximum force reached during forming (value role measured) or the press capacity used.
+    slot_uri: dp_mse:maximum_forming_force
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: kN
+    broad_mappings:
+    - pmd:PMD_0020200
+    annotations:
+      catalogue_ids: D117
+      term_file: hybrid_components
+  transfer_time:
+    is_a: has_quantitative_attribute
+    description: Time between leaving the heating or forming step and the next step (e.g. quench), during
+      which the material cools or recrystallises.
+    slot_uri: dp_mse:transfer_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D117
+      term_file: hybrid_components
+
+  # --- MachiningProcedure ----------------------------------------------------
+  machining_kind:
+    description: Kind of machining (face, slot, side or ball-end milling; turning, hard turning, cryogenic
+      turning; skive hobbing; re-contouring of welds).
+    slot_uri: dp_mse:machining_kind
+    range: MachiningKindEnum
+    annotations:
+      catalogue_ids: D98, TC36
+      term_file: machining
+  relocation_method:
+    description: How the part frame is found again after re-clamping (location pins, touch probe, face-milling
+      a reference surface).
+    slot_uri: dp_mse:relocation_method
+    range: string
+    annotations:
+      catalogue_ids: D52, O13
+      term_file: machining
+  workpiece_temperature_at_start:
+    is_a: has_quantitative_attribute
+    description: Temperature of the part when a machining step starts inside a hybrid build, with the waiting
+      time since the last deposition.
+    slot_uri: dp_mse:workpiece_temperature_at_start
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    broad_mappings:
+    - pmd:PMD_0000967
+    annotations:
+      unit_text: °C
+      catalogue_ids: G19
+      term_file: machining
+
+  # --- GrindingProcedure -----------------------------------------------------
+  grinding_kinematics:
+    description: Kinematics of grinding (pendulum or creep-feed; surface, cylindrical, infeed or plunge;
+      up or down grinding).
+    slot_uri: dp_mse:grinding_kinematics
+    range: GrindingKinematicsEnum
+    multivalued: true
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  grinding_wheel:
+    description: The grinding wheel used, with its specification.
+    slot_uri: dp_mse:grinding_wheel
+    range: GrindingWheel
+    inlined: true
+    related_mappings:
+    - pmd:PMD_0001998
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  coolant_nozzles:
+    description: Number, kind and position of the coolant nozzles.
+    slot_uri: dp_mse:coolant_nozzles
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  coolant_flow_rate:
+    is_a: has_quantitative_attribute
+    description: Volume flow of coolant, per nozzle or in total.
+    slot_uri: dp_mse:coolant_flow_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: L/min
+    close_mappings:
+    - pmd:PMD_0020226
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  coolant_jet_speed:
+    is_a: has_quantitative_attribute
+    description: Speed of the coolant jet at the nozzle exit.
+    slot_uri: dp_mse:coolant_jet_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: m/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  dressing:
+    description: Truing and dressing of the wheel before or during the step.
+    slot_uri: dp_mse:dressing
+    range: DressingSpecification
+    inlined: true
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+
+  # --- GrindingWheel ---------------------------------------------------------
+  abrasive_type:
+    description: Abrasive (corundum, silicon carbide, cBN, diamond).
+    slot_uri: dp_mse:abrasive_type
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  grain_size_designation:
+    description: Abrasive grain size by its designation (FEPA F80; D54, D33 for superabrasives).
+    slot_uri: dp_mse:grain_size_designation
+    range: string
+    broad_mappings:
+    - pmd:PMD_0020243
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  grain_concentration:
+    description: Concentration of superabrasive grains (e.g. C100) or structure number of a conventional
+      wheel.
+    slot_uri: dp_mse:grain_concentration
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  wheel_bond:
+    description: Bond of the wheel (vitrified, resin, metal, hybrid).
+    slot_uri: dp_mse:wheel_bond
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  wheel_shape:
+    description: Shape code of the wheel (e.g. 1A1).
+    slot_uri: dp_mse:wheel_shape
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  wheel_dimensions:
+    description: Diameter × width × bore of the wheel (mm).
+    slot_uri: dp_mse:wheel_dimensions
+    range: string
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+
+  # --- DressingSpecification -------------------------------------------------
+  dressing_tool:
+    description: Truing and dressing tools (fixed single-point diamond with its carat, CVD disc, corundum
+      block, diamond roller).
+    slot_uri: dp_mse:dressing_tool
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  dressing_depth:
+    is_a: has_quantitative_attribute
+    description: Depth of cut in dressing (ae).
+    slot_uri: dp_mse:dressing_depth
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0001046
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  dressing_feed_speed:
+    is_a: has_quantitative_attribute
+    description: Feed speed of the dressing tool (vf).
+    slot_uri: dp_mse:dressing_feed_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm/min
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  dressing_speed:
+    is_a: has_quantitative_attribute
+    description: Speed of the wheel or dressing roller during dressing.
+    slot_uri: dp_mse:dressing_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: m/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+  dressing_interval:
+    description: When dressing is done (before each workpiece, after n passes, at a set schedule).
+    slot_uri: dp_mse:dressing_interval
+    range: string
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+
+  # --- CuttingTool -----------------------------------------------------------
+  tool_kind:
+    description: Kind and designation of the tool (end mill, ball-end mill, face mill, turning insert with
+      ISO code, hob).
+    slot_uri: dp_mse:tool_kind
+    range: string
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  tool_diameter:
+    is_a: has_quantitative_attribute
+    description: Nominal diameter of the tool, with tolerance where given.
+    slot_uri: dp_mse:tool_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    close_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  number_of_cutting_edges:
+    description: Number of cutting edges (teeth, flutes).
+    slot_uri: dp_mse:number_of_cutting_edges
+    range: integer
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  cutting_material:
+    description: Cutting material of the edges (cemented carbide, cBN, PCD, HSS, ceramic).
+    slot_uri: dp_mse:cutting_material
+    range: string
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  tool_coating:
+    description: Coating of the cutting edges (e.g. multilayer TiCN, TiAlN, none).
+    slot_uri: dp_mse:tool_coating
+    range: string
+    related_mappings:
+    - pmd:PMD_0000563
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  measured_edge_radius:
+    is_a: has_quantitative_attribute
+    description: Cutting-edge radius measured on the tool, with the instrument.
+    slot_uri: dp_mse:measured_edge_radius
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    close_mappings:
+    - pmd:PMD_0080061
+    annotations:
+      unit_text: µm
+      catalogue_ids: D124
+      term_file: machining
+  tool_geometry_model:
+    description: Measured or CAD model of the cutting edges (e.g. from an optical tool-measuring machine),
+      used as simulation input.
+    slot_uri: dp_mse:tool_geometry_model
+    range: Document
+    inlined: true
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  tool_state_at_start:
+    description: State of the tool at the start of a step or test (new; used, with prior cutting length
+      or number of tests; reground).
+    slot_uri: dp_mse:tool_state_at_start
+    range: string
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  tool_exchange_rule:
+    description: Rule for changing the tool (new tool per test; after n parameter sets; at a wear limit).
+    slot_uri: dp_mse:tool_exchange_rule
+    range: string
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+  tool_bending_stiffness:
+    is_a: has_quantitative_attribute
+    description: Bending stiffness of the clamped tool, with the method (e.g. soft collision in the machine).
+    slot_uri: dp_mse:tool_bending_stiffness
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: N/um
+    close_mappings:
+    - pmd:PMD_0000949
+    annotations:
+      unit_text: N/µm
+      catalogue_ids: D124
+      term_file: machining
+
+  # --- DebindingSinteringProcedure -------------------------------------------
+  debinding_method:
+    description: How the binder is removed (catalytic, thermal, solvent), with the agent.
+    slot_uri: dp_mse:debinding_method
+    range: DebindingMethodEnum
+    annotations:
+      catalogue_ids: D107
+      term_file: other_processes
+  debinding_atmosphere:
+    is_a: has_qualitative_attribute
+    description: Gas atmosphere during debinding (e.g. N₂ with acid vapour).
+    slot_uri: dp_mse:debinding_atmosphere
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: D107
+      term_file: other_processes
+  debinding_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature of the debinding step.
+    slot_uri: dp_mse:debinding_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D107
+      term_file: other_processes
+  expected_shrinkage:
+    is_a: has_quantitative_attribute
+    description: Linear shrinkage expected during sintering, per direction when anisotropic (scaling applied
+      in the design).
+    slot_uri: dp_mse:expected_shrinkage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    annotations:
+      catalogue_ids: D107, SM4
+      term_file: other_processes
+
+  # --- CentrifugalCastingProcedure -------------------------------------------
+  casting_orientation:
+    description: Axis of mould rotation (horizontal or vertical).
+    slot_uri: dp_mse:casting_orientation
+    range: CastingOrientationEnum
+    annotations:
+      catalogue_ids: D110
+      term_file: other_processes
+  mould_rotation_speed:
+    is_a: has_quantitative_attribute
+    description: Rotational speed of the mould (or the resulting G factor).
+    slot_uri: dp_mse:mould_rotation_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '{rev}/min'
+    broad_mappings:
+    - pmd:PMD_0025007
+    annotations:
+      unit_text: rpm
+      catalogue_ids: D110
+      term_file: other_processes
+  pouring_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature of the melt when poured.
+    slot_uri: dp_mse:pouring_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D110
+      term_file: other_processes
+  mould_preheat_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature of the mould before pouring.
+    slot_uri: dp_mse:mould_preheat_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D110
+      term_file: other_processes
+  pouring_time:
+    is_a: has_quantitative_attribute
+    description: Duration of pouring (or pouring rate).
+    slot_uri: dp_mse:pouring_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D110
+      term_file: other_processes
+  melt_treatment:
+    description: Melt preparation before casting (flux cover, degassing agent, stirring time and speed).
+    slot_uri: dp_mse:melt_treatment
+    range: string
+    annotations:
+      catalogue_ids: D110
+      term_file: other_processes
+  mixing_ratio:
+    is_a: has_quantitative_attribute
+    description: Share of each constituent in a blend.
+    slot_uri: dp_mse:mixing_ratio
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      unit_text: wt% or mol%
+      catalogue_ids: D90, D110
+      term_file: material
+
+  # --- PowderMetallurgyProcedure ---------------------------------------------
+  powder_grade:
+    description: Trade or standard designation of the PM powder or material (e.g. a pre-alloyed grade, Sint-D31
+      per DIN 30910-4), with admixed elements.
+    slot_uri: dp_mse:powder_grade
+    range: string
+    annotations:
+      catalogue_ids: D119
+      term_file: tribology
+  sintered_density:
+    is_a: has_quantitative_attribute
+    description: Density reached after sintering; the controlled variable of a PM route (value role nominal
+      as specified, or measured).
+    slot_uri: dp_mse:sintered_density
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: g/cm3
+    close_mappings:
+    - pmd:PMD_0000597
+    annotations:
+      unit_text: g/cm³
+      catalogue_ids: D119, SM44
+      term_file: tribology
+  sintering_temperature:
+    is_a: has_quantitative_attribute
+    description: Target temperature of sintering.
+    slot_uri: dp_mse:sintering_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D119
+      term_file: tribology
+  sintering_time:
+    is_a: has_quantitative_attribute
+    description: Holding time at sintering temperature.
+    slot_uri: dp_mse:sintering_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: min
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D119
+      term_file: tribology
+  sintering_pressure:
+    is_a: has_quantitative_attribute
+    description: Pressure applied during pressure-assisted sintering (spark plasma sintering, hot pressing).
+    slot_uri: dp_mse:sintering_pressure
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: MPa
+    broad_mappings:
+    - pmd:PMD_0000896
+    annotations:
+      catalogue_ids: D119
+      term_file: tribology
+  impregnation_lubricant:
+    description: Lubricant with which the open porosity was impregnated, with the impregnation method.
+    slot_uri: dp_mse:impregnation_lubricant
+    range: Lubricant
+    inlined: false
+    related_mappings:
+    - pmd:PMD_0025026
+    annotations:
+      catalogue_ids: D119, TC42
+      term_file: tribology
+  furnace_atmosphere:
+    is_a: has_qualitative_attribute
+    description: Atmosphere in the furnace (air, argon, vacuum, nitrogen).
+    slot_uri: dp_mse:furnace_atmosphere
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: D97, D107, D119
+      term_file: manufacturing_process
+
+  # --- SurfaceTreatmentProcedure ---------------------------------------------
+  peening_media:
+    description: Material, size range and hardness of the shot or particles (e.g. stainless beads 0.09–0.3
+      mm, ≈ 470 HV; Ti grade 2, 5–35 µm).
+    slot_uri: dp_mse:peening_media
+    range: string
+    related_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  impact_velocity:
+    is_a: has_quantitative_attribute
+    description: Velocity of shot or particles at impact; set through the blast-wheel speed, or computed
+      by flow simulation (value role derived, with the model).
+    slot_uri: dp_mse:impact_velocity
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: m/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D120, O24
+      term_file: tribology
+  peening_distance:
+    is_a: has_quantitative_attribute
+    description: Distance from blast wheel or nozzle to the treated surface.
+    slot_uri: dp_mse:peening_distance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  peening_intensity:
+    is_a: has_quantitative_attribute
+    description: Almen intensity of a peening process, with the strip type.
+    slot_uri: dp_mse:peening_intensity
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: D120, G18
+      term_file: tribology
+  peening_coverage:
+    is_a: has_quantitative_attribute
+    description: Fraction of the surface covered by impacts.
+    slot_uri: dp_mse:peening_coverage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0025036
+    annotations:
+      catalogue_ids: D120, G18
+      term_file: tribology
+  rolling_elements:
+    description: Number, material and diameter of the balls or rollers of a deep-rolling tool.
+    slot_uri: dp_mse:rolling_elements
+    range: string
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  rolling_pressure:
+    is_a: has_quantitative_attribute
+    description: Pressure of a hydrostatic rolling tool (or the rolling force of a mechanical tool, stated
+      which).
+    slot_uri: dp_mse:rolling_pressure
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: bar
+    broad_mappings:
+    - pmd:PMD_0000896
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  rolling_speed:
+    is_a: has_quantitative_attribute
+    description: Surface speed during deep rolling.
+    slot_uri: dp_mse:rolling_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: m/min
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  rolling_feed:
+    is_a: has_quantitative_attribute
+    description: Feed per revolution during deep rolling.
+    slot_uri: dp_mse:rolling_feed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm/{rev}
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      unit_text: mm/rev
+      catalogue_ids: D120
+      term_file: tribology
+  rolling_passes:
+    description: Number of rolling passes over the same surface.
+    slot_uri: dp_mse:rolling_passes
+    range: integer
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  texture_geometry:
+    description: Geometry of a microtexture (dimple length, width and depth; orientation to a reference
+      direction; pattern and spacing).
+    slot_uri: dp_mse:texture_geometry
+    range: string
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  target_roughness:
+    is_a: has_quantitative_attribute
+    description: Roughness value the finishing must reach, with its parameter (e.g. Ra 0.14 µm required
+      by a bearing test); value role nominal.
+    slot_uri: dp_mse:target_roughness
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0020308
+    annotations:
+      unit_text: µm
+      catalogue_ids: D120, SI8
+      term_file: tribology
+  grinding_variant:
+    description: Grinding variant of the final surface (infeed or plunge grinding, longitudinal grinding),
+      with the standard that requires it.
+    slot_uri: dp_mse:grinding_variant
+    range: GrindingVariantEnum
+    broad_mappings:
+    - pmd:PMD_0000823
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+  coating_thickness:
+    is_a: has_quantitative_attribute
+    description: Thickness of a thin functional coating of the contact (e.g. DLC, silver on rolling elements).
+    slot_uri: dp_mse:coating_thickness
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      unit_text: µm
+      catalogue_ids: D120
+      term_file: tribology
+  treatment_duration:
+    is_a: has_quantitative_attribute
+    description: Duration of blending, milling, sieving or drying, or of a surface treatment (e.g. blasting
+      time).
+    slot_uri: dp_mse:treatment_duration
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: h
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D49, D90, D91, D120
+      term_file: material
+  surface_treatment_kind:
+    description: Surface treatment applied to the part or specimen (pickling, shot peening, micro peening,
+      laser shock peening, rolling, microtexturing, finishing to a target roughness).
+    slot_uri: dp_mse:surface_treatment_kind
+    range: SurfaceTreatmentEnum
+    annotations:
+      catalogue_ids: SI9, D98, D120
+      term_file: workpiece_specimen
+
+  # --- CaseHardeningSpecification --------------------------------------------
+  case_hardening_variant:
+    description: Variant of the treatment (gas carburising, low-pressure carburising, carbonitriding, induction
+      hardening).
+    slot_uri: dp_mse:case_hardening_variant
+    range: CaseHardeningVariantEnum
+    broad_mappings:
+    - hto:HTO_0000072
+    annotations:
+      catalogue_ids: D121
+      term_file: tribology
+  case_hardening_depth:
+    is_a: has_quantitative_attribute
+    description: Depth at which the hardness falls to the threshold hardness; target (nominal, e.g. 0.8
+      + 0.2 mm) or measured.
+    slot_uri: dp_mse:case_hardening_depth
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0001046
+    annotations:
+      catalogue_ids: D121
+      term_file: tribology
+  case_depth_threshold_hardness:
+    is_a: has_quantitative_attribute
+    description: Hardness that defines the case depth (e.g. 550 HV1 in CHD550HV1), with the hardness scale.
+    slot_uri: dp_mse:case_depth_threshold_hardness
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000773
+    annotations:
+      catalogue_ids: D121
+      term_file: tribology
+  target_surface_hardness:
+    is_a: has_quantitative_attribute
+    description: Specified surface hardness after hardening and tempering, with scale and tolerance.
+    slot_uri: dp_mse:target_surface_hardness
+    range: Quantity
+    inlined: true
+    close_mappings:
+    - mech:MECH_0002010
+    annotations:
+      catalogue_ids: D121
+      term_file: tribology
+
+  # --- FeedstockPreparationProcedure -----------------------------------------
+  preparation_kind:
+    description: Kind of preparation (blending, ball milling, sieving, drying, baking).
+    slot_uri: dp_mse:preparation_kind
+    range: PreparationKindEnum
+    annotations:
+      catalogue_ids: D49, D90, D91
+      term_file: material
+  rotation_speed:
+    is_a: has_quantitative_attribute
+    description: Rotation speed of a tumbler, mixer or ball mill.
+    slot_uri: dp_mse:rotation_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '{rev}/min'
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      unit_text: rpm
+      catalogue_ids: D90
+      term_file: material
+  treatment_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature of drying or baking.
+    slot_uri: dp_mse:treatment_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D49
+      term_file: material
+  treatment_atmosphere:
+    is_a: has_qualitative_attribute
+    description: Atmosphere of the preparation (air, argon, vacuum).
+    slot_uri: dp_mse:treatment_atmosphere
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: D49, D90
+      term_file: material
+  retained_size_fraction:
+    is_a: has_quantitative_attribute
+    description: Size fraction kept after sieving (lower and upper bound, or mesh designation).
+    slot_uri: dp_mse:retained_size_fraction
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      unit_text: µm
+      catalogue_ids: D91
+      term_file: material
+  blend_verification:
+    description: The measurement that checked the composition of the blend (e.g. XRF).
+    slot_uri: dp_mse:blend_verification
+    range: Activity
+    inlined: false
+    related_mappings:
+    - obo:OBI_0000070
+    annotations:
+      catalogue_ids: D90
+      term_file: material
+
+  # --- SpecimenPreparationProcedure ------------------------------------------
+  extraction_method:
+    description: How the specimen was cut out (wire EDM, water jet, saw, milling, turning).
+    slot_uri: dp_mse:extraction_method
+    range: ExtractionMethodEnum
+    broad_mappings:
+    - pmd:PMD_0000614
+    annotations:
+      catalogue_ids: SI6
+      term_file: workpiece_specimen
+  material_removed:
+    is_a: has_quantitative_attribute
+    description: Material removed from the as-built surface by machining (or the final thickness).
+    slot_uri: dp_mse:material_removed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      catalogue_ids: SI8, D98
+      term_file: workpiece_specimen
+  grinding_polishing_sequence:
+    description: Grinding and polishing steps with abrasive sizes, down to the final polish (e.g. SiC 180–2500,
+      diamond 3/1 µm, 0.05 µm silica).
+    slot_uri: dp_mse:grinding_polishing_sequence
+    range: string
+    annotations:
+      catalogue_ids: SI10
+      term_file: workpiece_specimen
+  mounting_method:
+    description: Embedding of the section (hot, cold, none).
+    slot_uri: dp_mse:mounting_method
+    range: MountingEnum
+    related_mappings:
+    - pmd:PMD_0020191
+    annotations:
+      catalogue_ids: SI10
+      term_file: workpiece_specimen
+  etchant:
+    description: Etchant by composition and, where used, eponym (e.g. Kalling's No. 2, Kroll's, nital 3
+      %, 10 % oxalic acid electrolytic).
+    slot_uri: dp_mse:etchant
+    range: string
+    broad_mappings:
+    - pmd:PMD_0020229
+    annotations:
+      catalogue_ids: SI10, TC5
+      term_file: workpiece_specimen
+  etching_time:
+    is_a: has_quantitative_attribute
+    description: Duration of etching.
+    slot_uri: dp_mse:etching_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: SI10
+      term_file: workpiece_specimen
+  electrolytic_voltage:
+    is_a: has_quantitative_attribute
+    description: Voltage of electrolytic etching or electropolishing.
+    slot_uri: dp_mse:electrolytic_voltage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: V
+    broad_mappings:
+    - pmd:PMD_0000619
+    annotations:
+      catalogue_ids: SI10
+      term_file: workpiece_specimen
+
+  # --- HeatTreatmentProcedure ------------------------------------------------
+  treatment_designation:
+    description: Designation of the treatment (e.g. solution treatment, H900, stress relief), with the standard
+      that defines it.
+    slot_uri: dp_mse:treatment_designation
+    range: DefinedTerm
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0020000
+    annotations:
+      catalogue_ids: D96, SI14
+      term_file: manufacturing_process
+  treatment_segments:
+    description: The heating, holding, cooling and quenching segments in order.
+    slot_uri: dp_mse:treatment_segments
+    range: HeatTreatmentSegment
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    list_elements_ordered: true
+    broad_mappings:
+    - obo:BFO_0000051
+    annotations:
+      catalogue_ids: D96, D107
+      term_file: manufacturing_process
+  treatment_load:
+    description: What was treated (whole part, section, individual specimens); decides which entity gets
+      the new state.
+    slot_uri: dp_mse:treatment_load
+    range: TreatmentLoadEnum
+    annotations:
+      catalogue_ids: D97
+      term_file: manufacturing_process
+  case_hardening:
+    description: The specified outcome of a case-hardening treatment; the time-temperature schedule stays
+      in treatment_segments.
+    slot_uri: dp_mse:case_hardening
+    range: CaseHardeningSpecification
+    inlined: true
+
+  # --- HeatTreatmentSegment --------------------------------------------------
+  segment_kind:
+    description: Kind of segment (heating, holding, cooling, quenching).
+    slot_uri: dp_mse:segment_kind
+    range: SegmentKindEnum
+    annotations:
+      catalogue_ids: D96
+      term_file: manufacturing_process
+  target_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature to be reached or held in the segment.
+    slot_uri: dp_mse:target_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    exact_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D96
+      term_file: manufacturing_process
+  temperature_change_rate:
+    is_a: has_quantitative_attribute
+    description: Heating or cooling rate prescribed for the segment.
+    slot_uri: dp_mse:temperature_change_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: K/min
+    exact_mappings:
+    - hto:HTO_0000003
+    annotations:
+      catalogue_ids: D96
+      term_file: manufacturing_process
+  holding_time:
+    is_a: has_quantitative_attribute
+    description: Duration of a holding segment.
+    slot_uri: dp_mse:holding_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: h
+    exact_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D96
+      term_file: manufacturing_process
+  cooling_medium:
+    description: Medium of a cooling or quenching segment (water, oil, air, furnace, gas).
+    slot_uri: dp_mse:cooling_medium
+    range: CoolingMediumEnum
+    annotations:
+      catalogue_ids: D96
+      term_file: manufacturing_process
+
+classes:
+
+  FoamProductionProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of foam production by powder compact foaming or melt routes.
+    slots:
+    - precursor_consolidation
+    - precursor_relative_density
+    - blowing_agent
+    - blowing_agent_content
+    - foaming_temperature
+    - foaming_time
+    - face_sheet_bonding
+    slot_usage:
+      based_on:
+        range: FoamProductionProcedure
+      previous_version:
+        range: FoamProductionProcedure
+    annotations:
+      catalogue_ids: D113
+      term_file: cellular_structures
+      mapping_note: no PMDco term for foaming
+
+  CoExtrusionProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a co-extrusion of a hybrid profile.
+    slots:
+    - coextrusion_variant
+    - billet_preparation
+    - billet_preheat_temperature
+    - billet_preheat_time
+    - tool_temperature
+    - container_temperature
+    - ram_speed
+    - extrusion_ratio
+    - reinforcement_content
+    slot_usage:
+      based_on:
+        range: CoExtrusionProcedure
+      previous_version:
+        range: CoExtrusionProcedure
+    broad_mappings:
+    - pmd:PMD_0000646
+    annotations:
+      catalogue_ids: D116
+      term_file: hybrid_components
+
+  HotFormingProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a hot-forming step in a hybrid process chain (die forging, cross-wedge rolling,
+      extrusion).
+    slots:
+    - forming_kind
+    - workpiece_heating_method
+    - forming_temperature
+    - maximum_forming_force
+    - transfer_time
+    slot_usage:
+      based_on:
+        range: HotFormingProcedure
+      previous_version:
+        range: HotFormingProcedure
+    close_mappings:
+    - pmd:PMD_0000646
+    annotations:
+      catalogue_ids: D117
+      term_file: hybrid_components
+
+  MachiningProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a milling, turning or re-contouring step inside a build or a process chain. Cutting
+      parameters reuse cutting_speed, feed_per_tooth, depth_of_cut, width_of_cut, milling_mode and cutting_tool;
+      clamping reuses fixturing.
+    slots:
+    - machining_kind
+    - relocation_method
+    - workpiece_temperature_at_start
+    - fixturing
+    slot_usage:
+      based_on:
+        range: MachiningProcedure
+      previous_version:
+        range: MachiningProcedure
+    close_mappings:
+    - pmd:PMD_0000822
+    annotations:
+      catalogue_ids: D98, TC36, G19
+      term_file: machining
+      mapping_note: PMDco machining with geometrically defined cutting edges (DIN 8589); PMDco has no subclasses
+        for milling or turning
+
+  GrindingProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a grinding step or grinding test. Wheel speed reuses cutting_speed and depth of
+      cut reuses depth_of_cut.
+    slots:
+    - grinding_kinematics
+    - grinding_wheel
+    - coolant_nozzles
+    - coolant_flow_rate
+    - coolant_jet_speed
+    - dressing
+    slot_usage:
+      based_on:
+        range: GrindingProcedure
+      previous_version:
+        range: GrindingProcedure
+    close_mappings:
+    - pmd:PMD_0000823
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+      mapping_note: PMDco machining with geometrically undefined cutting edges (DIN 8589); grinding has
+        no own PMDco class
+
+  GrindingWheel:
+    class_uri: dp_mse:GrindingWheel
+    description: Inlined specification of a grinding wheel, as given by the wheel designation.
+    slots:
+    - abrasive_type
+    - grain_size_designation
+    - grain_concentration
+    - wheel_bond
+    - wheel_shape
+    - wheel_dimensions
+    related_mappings:
+    - pmd:PMD_0001998
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+      mapping_note: PMDco cutting device; there is no class for tools with geometrically undefined cutting
+        edges
+
+  DressingSpecification:
+    class_uri: dp_mse:DressingSpecification
+    description: Inlined record of how the wheel was trued and dressed.
+    slots:
+    - dressing_tool
+    - dressing_depth
+    - dressing_feed_speed
+    - dressing_speed
+    - dressing_interval
+    annotations:
+      catalogue_ids: D123
+      term_file: machining
+      mapping_note: no PMDco term for truing or dressing
+
+  CuttingTool:
+    is_a: Tool
+    class_uri: prov:Agent
+    description: A cutting tool in the tool list. It is a consumable (is_consumable); its use history belongs
+      to each step or test that uses it. Referenced by cutting_tool.
+    slots:
+    - tool_kind
+    - tool_diameter
+    - number_of_cutting_edges
+    - cutting_material
+    - tool_coating
+    - measured_edge_radius
+    - tool_geometry_model
+    - tool_state_at_start
+    - tool_exchange_rule
+    - tool_bending_stiffness
+    slot_usage:
+      is_consumable:
+        ifabsent: 'true'
+    close_mappings:
+    - pmd:PMD_0001998
+    annotations:
+      catalogue_ids: D124
+      term_file: machining
+
+  DebindingSinteringProcedure:
+    is_a: HeatTreatmentProcedure
+    class_uri: prov:Plan
+    description: Plan of the debinding and sintering steps of sinter-based AM (metal FFF, binder jetting).
+      The sintering profile uses treatment_segments and furnace_atmosphere of HeatTreatmentProcedure.
+    slots:
+    - debinding_method
+    - debinding_atmosphere
+    - debinding_temperature
+    - expected_shrinkage
+    slot_usage:
+      based_on:
+        range: DebindingSinteringProcedure
+      previous_version:
+        range: DebindingSinteringProcedure
+    related_mappings:
+    - pmd:PMD_0000934
+    annotations:
+      term_file: other_processes
+
+  CentrifugalCastingProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of centrifugal casting of a graded composite. Reinforcement particles are a Material
+      lot (particle_size_range, mixing_ratio).
+    slots:
+    - casting_orientation
+    - mould_rotation_speed
+    - pouring_temperature
+    - mould_preheat_temperature
+    - pouring_time
+    - melt_treatment
+    - mixing_ratio
+    slot_usage:
+      based_on:
+        range: CentrifugalCastingProcedure
+      previous_version:
+        range: CentrifugalCastingProcedure
+    broad_mappings:
+    - pmd:PMD_0000906
+    annotations:
+      catalogue_ids: D110
+      term_file: other_processes
+
+  PowderMetallurgyProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a powder-metallurgy route (pressing and sintering, spark plasma sintering, oil
+      impregnation). Compaction pressure and furnace atmosphere reuse existing terms.
+    slots:
+    - powder_grade
+    - sintered_density
+    - sintering_temperature
+    - sintering_time
+    - sintering_pressure
+    - impregnation_lubricant
+    - furnace_atmosphere
+    slot_usage:
+      based_on:
+        range: PowderMetallurgyProcedure
+      previous_version:
+        range: PowderMetallurgyProcedure
+    close_mappings:
+    - pmd:PMD_0000934
+    annotations:
+      catalogue_ids: D119
+      term_file: tribology
+      mapping_note: PMDco sintering includes the compaction of the shaped powder by heating; pressing and
+        impregnation have no PMDco term
+
+  SurfaceTreatmentProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a surface treatment of a functional surface (shot peening, micro peening, deep
+      rolling, microtexturing, finishing to a target roughness, thin coatings). The kind of treatment reuses
+      surface_treatment_kind; the duration reuses treatment_duration.
+    slots:
+    - peening_media
+    - impact_velocity
+    - peening_distance
+    - peening_intensity
+    - peening_coverage
+    - rolling_elements
+    - rolling_pressure
+    - rolling_speed
+    - rolling_feed
+    - rolling_passes
+    - texture_geometry
+    - target_roughness
+    - grinding_variant
+    - coating_thickness
+    - surface_treatment_kind
+    - treatment_duration
+    slot_usage:
+      based_on:
+        range: SurfaceTreatmentProcedure
+      previous_version:
+        range: SurfaceTreatmentProcedure
+    related_mappings:
+    - pmd:PMD_0000772
+    annotations:
+      catalogue_ids: D120
+      term_file: tribology
+      mapping_note: peening is hardening by forming (DIN 8580); grinding and polishing are machining with
+        geometrically undefined cutting edges (PMD_0000823); thin layers are coating (PMD_0000563)
+
+  CaseHardeningSpecification:
+    class_uri: dp_mse:CaseHardeningSpecification
+    description: Specification of a case-hardening treatment inlined in a HeatTreatmentProcedure; the time–temperature
+      schedule stays in the heat-treatment segments.
+    slots:
+    - case_hardening_variant
+    - case_hardening_depth
+    - case_depth_threshold_hardness
+    - target_surface_hardness
+    related_mappings:
+    - hto:HTO_0000072
+    annotations:
+      catalogue_ids: D121
+      term_file: tribology
+      mapping_note: the HTO term is the process; this class holds its specified outcome
+
+  FeedstockPreparationProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a feedstock preparation step — blending, milling, sieving, drying or baking — that
+      produces a new material lot.
+    slots:
+    - preparation_kind
+    - mixing_ratio
+    - rotation_speed
+    - treatment_duration
+    - treatment_temperature
+    - treatment_atmosphere
+    - retained_size_fraction
+    - blend_verification
+    slot_usage:
+      based_on:
+        range: FeedstockPreparationProcedure
+      previous_version:
+        range: FeedstockPreparationProcedure
+    broad_mappings:
+    - obo:IAO_0000104
+    annotations:
+      term_file: material
+
+  SpecimenPreparationProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of specimen extraction, machining and metallographic preparation.
+    slots:
+    - extraction_method
+    - material_removed
+    - grinding_polishing_sequence
+    - mounting_method
+    - etchant
+    - etching_time
+    - electrolytic_voltage
+    - surface_treatment_kind
+    slot_usage:
+      based_on:
+        range: SpecimenPreparationProcedure
+      previous_version:
+        range: SpecimenPreparationProcedure
+    broad_mappings:
+    - obo:IAO_0000104
+    annotations:
+      term_file: workpiece_specimen
+
+  HeatTreatmentProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Plan of a heat treatment as an ordered list of segments, aligned with the recipes of the
+      PMDco heat-treatment ontology (HTO).
+    slots:
+    - treatment_designation
+    - treatment_segments
+    - furnace_atmosphere
+    - treatment_load
+    - case_hardening
+    slot_usage:
+      based_on:
+        range: HeatTreatmentProcedure
+      previous_version:
+        range: HeatTreatmentProcedure
+    close_mappings:
+    - pmd:PMD_0060008
+    annotations:
+      term_file: manufacturing_process
+
+  HeatTreatmentSegment:
+    class_uri: dp_mse:HeatTreatmentSegment
+    description: One segment of a heat-treatment recipe.
+    slots:
+    - segment_kind
+    - target_temperature
+    - temperature_change_rate
+    - holding_time
+    - cooling_medium
+    broad_mappings:
+    - pmd:PMD_0060008
+    annotations:
+      term_file: manufacturing_process
+
+enums:
+
+  BilletPreparationEnum:
+    description: How the composite billet was made.
+    permissible_values:
+      cast_around_insert:
+        description: The matrix was cast around an insert.
+      core_inserted_into_drilled_billet:
+        description: A core was inserted into a drilled billet.
+      separate_feeding:
+        description: Matrix and reinforcement are fed separately.
+
+  CaseHardeningVariantEnum:
+    description: Variant of the treatment.
+    permissible_values:
+      gas_carburising: {}
+      low_pressure_carburising: {}
+      carbonitriding: {}
+      induction_hardening: {}
+
+  CastingOrientationEnum:
+    description: Axis of mould rotation.
+    permissible_values:
+      horizontal:
+        description: Horizontal axis of mould rotation.
+      vertical:
+        description: Vertical axis of mould rotation.
+
+  CoExtrusionVariantEnum:
+    description: Variant of the process.
+    permissible_values:
+      direct_coextrusion:
+        description: Direct co-extrusion of a composite billet.
+      lateral_angular_coextrusion:
+        description: Lateral angular co-extrusion with fed reinforcement.
+
+  ConsolidationEnum:
+    description: How the foamable precursor was consolidated.
+    permissible_values:
+      cold_isostatic_pressing: {}
+      extrusion: {}
+      hot_pressing: {}
+      powder_rolling: {}
+
+  CoolingMediumEnum:
+    description: Medium of a cooling or quenching segment.
+    permissible_values:
+      water: {}
+      oil: {}
+      air: {}
+      furnace:
+        description: Cooling in the furnace.
+      gas:
+        description: Gas quenching.
+
+  DebindingMethodEnum:
+    description: How the binder is removed, with the agent.
+    permissible_values:
+      catalytic: {}
+      thermal: {}
+      solvent: {}
+
+  ExtractionMethodEnum:
+    description: How the specimen was cut out.
+    permissible_values:
+      wire_edm:
+        description: Wire electrical discharge machining.
+      water_jet: {}
+      saw: {}
+      milling: {}
+      turning: {}
+
+  FaceSheetBondingEnum:
+    description: How face sheets are joined to the foam core.
+    permissible_values:
+      co_extrusion: {}
+      roll_cladding: {}
+      adhesive: {}
+      in_situ_foaming: {}
+
+  FormingKindEnum:
+    description: Kind of forming step.
+    permissible_values:
+      die_forging: {}
+      cross_wedge_rolling: {}
+      extrusion: {}
+      rolling: {}
+
+  GrindingKinematicsEnum:
+    description: Kinematics of grinding.
+    permissible_values:
+      pendulum_grinding: {}
+      creep_feed_grinding: {}
+      surface_grinding: {}
+      cylindrical_grinding: {}
+      plunge_grinding:
+        description: Plunge (infeed) grinding.
+      up_grinding: {}
+      down_grinding: {}
+
+  GrindingVariantEnum:
+    description: Grinding variant of the final surface, with the standard that requires it.
+    permissible_values:
+      plunge_grinding:
+        description: Plunge (infeed) grinding.
+      longitudinal_grinding: {}
+
+  HeatingMethodEnum:
+    description: How the workpiece is heated before forming.
+    permissible_values:
+      induction: {}
+      furnace: {}
+      conduction: {}
+
+  LayerProcessEnum:
+    description: Process used for a layer.
+    permissible_values:
+      tape_casting: {}
+      screen_printing: {}
+      plasma_spraying: {}
+      eb_pvd:
+        description: Electron-beam physical vapour deposition.
+
+  MachiningKindEnum:
+    description: Kind of machining.
+    permissible_values:
+      face_milling: {}
+      slot_milling: {}
+      side_milling: {}
+      ball_end_milling: {}
+      turning: {}
+      hard_turning: {}
+      cryogenic_turning: {}
+      skive_hobbing: {}
+      weld_recontouring:
+        description: Re-contouring of welds or deposits.
+
+  MountingEnum:
+    description: Embedding of the section.
+    permissible_values:
+      hot:
+        description: Hot embedding.
+      cold:
+        description: Cold embedding.
+      none:
+        description: Not embedded.
+
+  PreparationKindEnum:
+    description: Kind of preparation.
+    permissible_values:
+      blending: {}
+      ball_milling: {}
+      sieving: {}
+      drying: {}
+      baking: {}
+
+  ProcessingAttributeTypeEnum:
+    description: 'Types for the generic attributes of processing plans: porous-metal routes, layer and coating
+      processes for graded layers, machining, grinding, heat treatment, feedstock and specimen preparation.'
+    permissible_values:
+      space_holder_material:
+        description: Material of the space holder (e.g. PMMA, NaCl, carbamide) and how it is removed.
+        meaning: dp_mse_vocab:space_holder_material
+        annotations:
+          catalogue_ids: D114
+          term_file: cellular_structures
+          group: Porous-metal routes
+          value_range: string
+      space_holder_size_fraction:
+        description: Particle size fraction of the space holder (lower and upper bound).
+        meaning: dp_mse_vocab:space_holder_size_fraction
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D114
+          term_file: cellular_structures
+          group: Porous-metal routes
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      space_holder_volume_fraction:
+        description: Volume fraction of space holder in the powder mixture.
+        meaning: dp_mse_vocab:space_holder_volume_fraction
+        close_mappings:
+        - pmd:PMD_0020104
+        annotations:
+          catalogue_ids: D114
+          term_file: cellular_structures
+          group: Porous-metal routes
+          value_range: Quantity
+          typical_unit: vol%
+          ucum_code: '%'
+      compaction_pressure:
+        description: Pressure used to compact the powder or powder–holder mixture.
+        meaning: dp_mse_vocab:compaction_pressure
+        close_mappings:
+        - pmd:PMD_0000896
+        annotations:
+          catalogue_ids: D114, D119
+          term_file: cellular_structures
+          group: Porous-metal routes
+          value_range: Quantity
+          typical_unit: MPa
+          ucum_code: MPa
+      sheet_compression_ratio:
+        description: Thickness reduction applied to a porous sheet to set its porosity.
+        meaning: dp_mse_vocab:sheet_compression_ratio
+        annotations:
+          catalogue_ids: D114
+          term_file: cellular_structures
+          group: Porous-metal routes
+          value_range: Quantity
+          typical_unit: '%'
+          ucum_code: '%'
+      cell_size_ppi:
+        description: Nominal cell size class of a purchased foam in pores per inch.
+        meaning: dp_mse_vocab:cell_size_ppi
+        annotations:
+          catalogue_ids: D115
+          term_file: cellular_structures
+          group: Porous-metal routes
+          value_range: Quantity
+          typical_unit: pores per inch
+      coolant_type:
+        description: Cooling lubricant of a machining or grinding step (dry, emulsion, mineral oil, minimum
+          quantity lubrication, cryogenic CO₂ or LN₂), with product name where given.
+        meaning: dp_mse_vocab:coolant_type
+        related_mappings:
+        - pmd:PMD_0025026
+        annotations:
+          catalogue_ids: D98, D123, TC36
+          term_file: machining
+          group: MachiningProcedure
+          value_range: string
+      feed_speed:
+        description: Feed speed of the workpiece, table or tool (vw, vf).
+        meaning: dp_mse_vocab:feed_speed
+        broad_mappings:
+        - pmd:PMD_0080011
+        annotations:
+          catalogue_ids: D123, D98
+          term_file: machining
+          group: GrindingProcedure
+          value_range: Quantity
+          typical_unit: mm/min
+          ucum_code: mm/min
+      layer_process_kind:
+        description: Process used for a layer (tape casting, screen printing, plasma spraying, EB-PVD).
+        meaning: dp_mse_vocab:layer_process_kind
+        broad_mappings:
+        - pmd:PMD_0000563
+        annotations:
+          catalogue_ids: D111
+          term_file: other_processes
+          group: Layer and coating processes for graded layers
+          value_range: LayerProcessEnum
+          value_enum: LayerProcessEnum
+      firing_temperature:
+        description: Co-firing or sintering temperature of a layer stack.
+        meaning: dp_mse_vocab:firing_temperature
+        close_mappings:
+        - hto:HTO_0000006
+        annotations:
+          catalogue_ids: D111
+          term_file: other_processes
+          group: Layer and coating processes for graded layers
+          value_range: Quantity
+          typical_unit: °C
+          ucum_code: Cel
+      layer_mass_ratio:
+        description: Mass ratio of the constituents in one layer of a graded stack.
+        meaning: dp_mse_vocab:layer_mass_ratio
+        broad_mappings:
+        - pmd:PMD_0020102
+        annotations:
+          catalogue_ids: D111, D81
+          term_file: other_processes
+          group: Layer and coating processes for graded layers
+          value_range: Quantity
+          typical_unit: wt%
+          ucum_code: '%'
+      ball_to_powder_ratio:
+        description: Mass ratio of milling balls to powder.
+        meaning: dp_mse_vocab:ball_to_powder_ratio
+        related_mappings:
+        - pmd:PMD_0020102
+        annotations:
+          catalogue_ids: D90
+          term_file: material
+          group: FeedstockPreparationProcedure
+          value_range: Quantity
+      depth_of_cut:
+        description: Depth of cut of the final machining pass.
+        meaning: dp_mse_vocab:depth_of_cut
+        broad_mappings:
+        - pmd:PMD_0001046
+        annotations:
+          catalogue_ids: D98, D123
+          term_file: workpiece_specimen
+          group: SpecimenPreparationProcedure
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      cutting_speed:
+        description: Cutting speed of a machining step.
+        meaning: dp_mse_vocab:cutting_speed
+        broad_mappings:
+        - pmd:PMD_0080011
+        annotations:
+          catalogue_ids: D98, TC36, D123
+          term_file: workpiece_specimen
+          group: SpecimenPreparationProcedure
+          value_range: Quantity
+          typical_unit: m/min
+          ucum_code: m/min
+      feed_per_tooth:
+        description: Feed per tooth of a milling step.
+        meaning: dp_mse_vocab:feed_per_tooth
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: D98, TC36
+          term_file: workpiece_specimen
+          group: SpecimenPreparationProcedure
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      feed_per_revolution:
+        description: Feed of the tool per revolution of the workpiece or the spindle in a cutting step (turning,
+          boring, drilling). For deep rolling, use the named setting rolling_feed.
+        meaning: dp_mse_vocab:feed_per_revolution
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          group: MachiningProcedure
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      width_of_cut:
+        description: Radial width of cut of a milling step.
+        meaning: dp_mse_vocab:width_of_cut
+        broad_mappings:
+        - pmd:PMD_0050154
+        annotations:
+          catalogue_ids: D98, TC36
+          term_file: workpiece_specimen
+          group: SpecimenPreparationProcedure
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      milling_mode:
+        description: Up or down milling, dry or with coolant.
+        meaning: dp_mse_vocab:milling_mode
+        annotations:
+          catalogue_ids: D98, TC36
+          term_file: workpiece_specimen
+          group: SpecimenPreparationProcedure
+          value_range: string
+      cutting_tool:
+        description: Cutting tool (type, diameter, number of teeth, helix, rake and clearance angles, coating,
+          measured cutting-edge radius). Details and use history in CuttingTool (machining).
+        meaning: dp_mse_vocab:cutting_tool
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D98, TC36, D124
+          term_file: workpiece_specimen
+          group: SpecimenPreparationProcedure
+          value_range: string or CuttingTool (reference)
+      temperature_control_point:
+        description: Where the controlling or recording thermocouple sat (furnace, load).
+        meaning: dp_mse_vocab:temperature_control_point
+        annotations:
+          catalogue_ids: D97
+          term_file: manufacturing_process
+          group: HeatTreatmentProcedure
+          value_range: string
+
+  SegmentKindEnum:
+    description: Kind of segment.
+    permissible_values:
+      heating: {}
+      holding: {}
+      cooling: {}
+      quenching: {}
+
+  SurfaceTreatmentEnum:
+    description: Surface treatment applied to the part or specimen.
+    permissible_values:
+      pickling: {}
+      shot_peening: {}
+      micro_peening: {}
+      laser_shock_peening: {}
+      deep_rolling:
+        description: Deep (or hydrostatic) rolling.
+      microtexturing: {}
+      finishing_to_target_roughness:
+        description: Finishing to a target roughness (see target_roughness).
+
+  TreatmentLoadEnum:
+    description: What was treated; decides which entity gets the new state.
+    permissible_values:
+      whole_part: {}
+      section: {}
+      individual_specimens: {}
+

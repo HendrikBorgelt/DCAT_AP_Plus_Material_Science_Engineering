@@ -6,4 +6,4 @@ lower_bound: 90
 upper_bound: 110
 unit: unit:DEG_C
 has_quantity_type: quantitykind:Temperature
-value_role: SPECIFIED
+value_role: specified

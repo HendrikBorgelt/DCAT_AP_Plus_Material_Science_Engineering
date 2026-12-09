@@ -11,4 +11,4 @@ capable_of:
   - {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
 standard_configuration: ex:config/titan-xq-400-std
 has_quantitative_attribute:
-  - {title: "rated current", value: 400, unit: unit:A, has_quantity_type: quantitykind:ElectricCurrent, value_role: NOMINAL}
+  - {title: "rated current", value: 400, unit: unit:A, has_quantity_type: quantitykind:ElectricCurrent, value_role: nominal}

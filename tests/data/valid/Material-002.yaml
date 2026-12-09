@@ -1,0 +1,65 @@
+# validate-as: Material
+# A powder lot for laser DED. The certificate composition is a list of ChemicalComposition
+# entries (one per element, with basis, qualifier and source). Settings that have no named
+# slot are generic attributes whose type comes from the material attribute-type vocabulary.
+id: ex:material/powder-316l-lot-2026-17
+title: ["316L powder, lot 2026-17"]
+record_type: Material
+material_designation: "AISI 316L (1.4404)"
+lot_number: "2026-17"
+supplier: "PLACEHOLDER powder supplier"
+certificate: {id: ex:docs/powder-316l-lot-2026-17-certificate.pdf, title: "Inspection certificate EN 10204 3.1"}
+feedstock_form: powder
+production_route: gas_atomisation
+particle_morphology: spherical
+particle_size_method: laser_diffraction
+particle_size_d50:
+  - {value: 72, unit: unit:MicroM, has_quantity_type: quantitykind:Length, value_role: measured}
+reuse_count: 0
+chemical_composition:
+  - element: Cr
+    fraction:
+      - {value: 17.4, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+    composition_basis: mass_fraction
+    composition_source: certificate
+  - element: Ni
+    fraction:
+      - {value: 12.1, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+    composition_basis: mass_fraction
+    composition_source: certificate
+  - element: Mo
+    fraction:
+      - {value: 2.4, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+    composition_basis: mass_fraction
+    composition_source: certificate
+  - element: C
+    fraction:
+      - {value: 0.03, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+    composition_basis: mass_fraction
+    fraction_qualifier: maximum
+    composition_source: specification
+  # the balance element needs no number
+  - element: Fe
+    composition_basis: mass_fraction
+    fraction_qualifier: balance
+    composition_source: certificate
+has_quantitative_attribute:
+  - title: "D10"
+    type: {id: dp_mse_vocab:particle_size_d10, title: "particle size D10"}
+    value: 48
+    unit: unit:MicroM
+    has_quantity_type: quantitykind:Length
+    value_role: measured
+  - title: "D90"
+    type: {id: dp_mse_vocab:particle_size_d90, title: "particle size D90"}
+    value: 101
+    unit: unit:MicroM
+    has_quantity_type: quantitykind:Length
+    value_role: measured
+  - title: "Hall flow time"
+    type: {id: dp_mse_vocab:flowability, title: "flowability"}
+    value: 15.2
+    unit: unit:SEC
+    has_quantity_type: quantitykind:Time
+    reported_value: "15.2 s/50 g"
+    value_role: measured

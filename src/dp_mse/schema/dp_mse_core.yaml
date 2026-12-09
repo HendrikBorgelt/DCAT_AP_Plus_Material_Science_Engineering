@@ -1,0 +1,5275 @@
+# ---------------------------------------------------------------------------
+# dp_MSE core
+# Bootstrapped on 2026-12-09 by crc_data_modeling/scripts/terms_to_schema.py from the term
+# sources (catalogue v0.15) and the skeleton; maintained by hand from here on.
+# Decisions: crc_data_modeling/docs/dp_mse_extension/worklog.md
+# ---------------------------------------------------------------------------
+id: https://w3id.org/HendrikBorgelt/dp_MSE/core
+name: dp_mse_core
+title: dp_MSE core
+description: 'Common building blocks of dp_MSE. It holds the recurring process-step description (after
+  the metadata4ing processing-step pattern) and the template mechanism (standard procedures and standard
+  device configurations). It also holds the Quantity value node with derivations, composition and events,
+  and the registry entities: machines and tools, material lots, workpieces, specimens and locations. On
+  top come the manufacturing-step backbone, experimental designs and the registry container.'
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp_mse: https://w3id.org/HendrikBorgelt/dp_MSE/
+  dp_mse_vocab: https://w3id.org/HendrikBorgelt/dp_MSE/vocab/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  prov: http://www.w3.org/ns/prov#
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  schema: http://schema.org/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  quantitykind: http://qudt.org/vocab/quantitykind/
+  m4i: http://w3id.org/nfdi4ing/metadata4ing#
+  obo: http://purl.obolibrary.org/obo/
+  pmd: https://w3id.org/pmd/co/
+  tto: https://w3id.org/pmd/tto/
+  mech: https://w3id.org/pmd/mech/
+  hto: https://w3id.org/pmd/hto/
+  vto: https://w3id.org/pmd/vto/
+  asmo: http://purls.helmholtz-metadaten.de/asmo/
+  time: http://www.w3.org/2006/time#
+  ex: http://example.org/
+default_prefix: dp_mse
+default_range: string
+imports:
+- linkml:types
+- imports/dcat_ap_plus
+
+slots:
+
+  # --- ProcessStepMixin ------------------------------------------------------
+  started_at_time:
+    description: When the activity started (date, time and time zone).
+    slot_uri: prov:startedAtTime
+    range: datetime
+    exact_mappings:
+    - schema:startTime
+    broad_mappings:
+    - obo:BFO_0000203
+    annotations:
+      catalogue_ids: I18
+      term_file: common
+      mapping_note: The schema's slot_uri prov:startedAtTime is the exact counterpart, but PROV is not part
+        of PMDco (it is in the index only through the ASMO file). In PMDco the process occupies a temporal
+        region (BFO_0000199) whose first instant (BFO_0000222) carries the xsd:dateTime (time:inXSDDateTime).
+  ended_at_time:
+    description: When the activity ended (date, time and time zone).
+    slot_uri: prov:endedAtTime
+    range: datetime
+    exact_mappings:
+    - schema:endTime
+    broad_mappings:
+    - obo:BFO_0000203
+    annotations:
+      catalogue_ids: I18
+      term_file: common
+      mapping_note: The schema's slot_uri prov:endedAtTime is the exact counterpart outside PMDco. In PMDco
+        the last instant (BFO_0000224) of the temporal region the process occupies carries the xsd:dateTime.
+  precedes:
+    description: An activity that started after this one ended, within the same process chain. Gives the
+      order of steps; use had_input_activity when the later step also uses an output of this one.
+    slot_uri: dp_mse:precedes
+    range: Activity
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    exact_mappings:
+    - obo:BFO_0000063
+    close_mappings:
+    - BFO:0000063
+    annotations:
+      catalogue_ids: O11
+      term_file: common
+  used_machine:
+    is_a: carried_out_by
+    description: A machine or instrument from the machine pool that carried out the activity.
+    slot_uri: prov:wasAssociatedWith
+    range: Machine
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    close_mappings:
+    - m4i:hasEmployedTool
+    broad_mappings:
+    - obo:RO_0000057
+    annotations:
+      catalogue_ids: D1, D2, TC1
+      term_file: common
+      mapping_note: PMDco states that the device participates in the process; the schema adds that it comes
+        from the registry.
+  used_tool:
+    is_a: carried_out_by
+    description: A tool from the tool list (torch, nozzle, contact tip, indenter, extensometer, grips, ...).
+    slot_uri: prov:wasAssociatedWith
+    range: Tool
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    exact_mappings:
+    - m4i:hasEmployedTool
+    broad_mappings:
+    - obo:RO_0000057
+    annotations:
+      catalogue_ids: D4, D61
+      term_file: common
+  uses_configuration:
+    description: The configuration of a machine or tool as used in this run. Always a run-specific node
+      that is based_on a standard configuration from the registry; it states only the settings that differ
+      and is empty apart from based_on when nothing changed.
+    slot_uri: dp_mse:uses_configuration
+    range: DeviceConfiguration
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    exact_mappings:
+    - m4i:usesConfiguration
+    close_mappings:
+    - pmd:PMD_0060006
+    annotations:
+      catalogue_ids: D7, TC1
+      term_file: common
+  machine_condition:
+    description: State of the machine at the time of the run (last maintenance or recalibration, last acceptance
+      build and its result, known faults).
+    slot_uri: dp_mse:machine_condition
+    range: string
+    annotations:
+      catalogue_ids: G24
+      term_file: common
+
+  # --- TemplateMixin ---------------------------------------------------------
+  record_type:
+    description: Names the profile class of a record in a list whose range is a parent class (e.g. a WAAMProcedure
+      in the list of procedures). Needed by the LinkML object loader; forms set it automatically. CoreMeta4Cat
+      uses activity_designator for the same purpose.
+    slot_uri: dp_mse:record_type
+    range: string
+    designates_type: true
+  based_on:
+    description: The template this one derives from. Every setting stated here overrides the setting of
+      the same slot in the template; every setting not stated is inherited. Chains are allowed (institute
+      SOP -> group variant -> run).
+    slot_uri: prov:wasDerivedFrom
+    inlined: false
+    inlined_as_list: false
+    annotations:
+      term_file: common
+  previous_version:
+    description: The previous version of the same template (version history, not a variant).
+    slot_uri: prov:wasRevisionOf
+    inlined: false
+    inlined_as_list: false
+    annotations:
+      term_file: common
+  template_version:
+    description: Version label of the template.
+    slot_uri: dcat:version
+    annotations:
+      term_file: common
+  template_status:
+    description: Life-cycle status of a template (draft, active, retired). Only active templates should
+      be offered in forms.
+    slot_uri: dp_mse:template_status
+    range: TemplateStatusEnum
+    annotations:
+      term_file: common
+  document_reference:
+    description: The human-readable document of the procedure or configuration (PDF, wiki page).
+    slot_uri: foaf:page
+    range: Document
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    close_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: D22, D31
+      term_file: common
+
+  # --- EquipmentMixin --------------------------------------------------------
+  manufacturer:
+    description: The company that made the machine or tool.
+    slot_uri: schema:manufacturer
+    close_mappings:
+    - obo:OBI_0000304
+    annotations:
+      catalogue_ids: D1, D2, D58, D60, TC1
+      term_file: equipment
+      mapping_note: The value is a manufacturer in the OBI sense (OBI_0000835, a person or organization
+        that has a manufacturer role); the slot itself corresponds to the relation is_manufactured_by. The
+        schema's slot_uri is schema:manufacturer.
+  model_name:
+    description: The manufacturer's model designation.
+    slot_uri: schema:model
+    broad_mappings:
+    - obo:IAO_0020000
+    annotations:
+      catalogue_ids: D1, D2, D58, D60, D61, TC1
+      term_file: equipment
+  serial_number:
+    description: The manufacturer's serial number of this unit.
+    slot_uri: schema:serialNumber
+    broad_mappings:
+    - obo:IAO_0020000
+    annotations:
+      catalogue_ids: TC1
+      term_file: equipment
+  located_in:
+    description: Where the machine or tool normally is (laboratory, hall).
+    slot_uri: prov:atLocation
+    range: Surrounding
+    inlined: true
+    exact_mappings:
+    - obo:RO_0001025
+    annotations:
+      term_file: equipment
+  capable_of:
+    description: Techniques the machine or tool can carry out; used to filter the machine pool in forms.
+    slot_uri: dp_mse:capable_of
+    range: DefinedTerm
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    close_mappings:
+    - m4i:implementsMethod
+    - obo:RO_0000085
+    annotations:
+      catalogue_ids: D62
+      term_file: equipment
+  standard_configuration:
+    description: The configuration a machine or tool is normally used with.
+    slot_uri: dp_mse:standard_configuration
+    range: DeviceConfiguration
+    inlined: false
+    inlined_as_list: false
+    close_mappings:
+    - pmd:PMD_0060006
+    annotations:
+      catalogue_ids: D7
+      term_file: equipment
+
+  # --- Quantity --------------------------------------------------------------
+  value_role:
+    description: Whether the value was specified (setpoint), is nominal (datasheet, design), was measured,
+      or was derived. Absent means specified, which is the normal case for metadata.
+    slot_uri: dp_mse:value_role
+    range: ValueRoleEnum
+    related_mappings:
+    - pmd:PMD_0060009
+    annotations:
+      catalogue_ids: O1
+      term_file: common
+      mapping_note: PMDco expresses the role by the class of the information entity — specification datum
+        (PMD_0060009) or setpoint (HTO_0000032) for SPECIFIED, measurement datum (IAO_0000109) for MEASURED.
+  lower_bound:
+    description: Lower limit of a tolerance, window or range, in the unit of the quantity.
+    slot_uri: dp_mse:lower_bound
+    range: float
+    close_mappings:
+    - m4i:hasMinimumValue
+    annotations:
+      catalogue_ids: D40, D94
+      term_file: common
+  upper_bound:
+    description: Upper limit of a tolerance, window or range, in the unit of the quantity.
+    slot_uri: dp_mse:upper_bound
+    range: float
+    close_mappings:
+    - m4i:hasMaximumValue
+    annotations:
+      catalogue_ids: D40, D94
+      term_file: common
+  reported_value:
+    description: The value and unit exactly as printed in the source, kept next to the normalised value
+      so that unit slips stay checkable.
+    slot_uri: dp_mse:reported_value
+    range: string
+    related_mappings:
+    - obo:OBI_0002135
+    annotations:
+      catalogue_ids: O6
+      term_file: common
+  uncertainty:
+    description: Standard deviation or stated uncertainty of the value, in the unit of the quantity.
+    slot_uri: dp_mse:uncertainty
+    range: float
+    exact_mappings:
+    - pmd:PMD_0001036
+    annotations:
+      catalogue_ids: O7, SI12, TC49
+      term_file: common
+  number_of_values:
+    description: Number of individual values (specimens, indents, images) an aggregated value is based on.
+    slot_uri: dp_mse:number_of_values
+    range: integer
+    annotations:
+      catalogue_ids: O7, SI12
+      term_file: common
+  statistic:
+    description: Which statistic the value is (mean, RMS, median, minimum, maximum, single value).
+    slot_uri: dp_mse:statistic
+    range: StatisticEnum
+    annotations:
+      catalogue_ids: I1, O7
+      term_file: common
+  derivation:
+    description: How a derived value was obtained — formula or method, inputs and assumed constants.
+    slot_uri: dp_mse:derivation
+    range: Derivation
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0025012
+    annotations:
+      catalogue_ids: D19, D95, O8
+      term_file: common
+
+  # --- Machine ---------------------------------------------------------------
+  firmware_version:
+    description: Firmware and, for synergic power sources, the version of the internal characteristic-line
+      database.
+    slot_uri: dp_mse:firmware_version
+    range: string
+    broad_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: D2, D11
+      term_file: equipment
+
+  # --- Tool ------------------------------------------------------------------
+  is_consumable:
+    description: True for tools that wear and are replaced (contact tip, nozzle, cutting insert).
+    slot_uri: dp_mse:is_consumable
+    range: boolean
+    annotations:
+      catalogue_ids: D4, D61
+      term_file: equipment
+
+  # --- Procedure -------------------------------------------------------------
+  parameter_source:
+    description: Where the settings of this procedure came from (previous study, screening, design of experiments,
+      model, vendor, proprietary data, trial and error).
+    slot_uri: dp_mse:parameter_source
+    range: ParameterSourceEnum
+    annotations:
+      catalogue_ids: D57, O2, O5
+      term_file: common
+  parameter_source_reference:
+    description: The study, dataset, screening run or vendor document the settings were taken from.
+    slot_uri: dp_mse:parameter_source_reference
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: D57
+      term_file: common
+
+  # --- DeviceConfiguration ---------------------------------------------------
+  configures:
+    description: The machine or tool this configuration applies to.
+    slot_uri: dp_mse:configures
+    range: Device
+    inlined: false
+    inlined_as_list: false
+    exact_mappings:
+    - m4i:configures
+  configuration_file:
+    description: A machine program, parameter file or export that holds the configuration.
+    slot_uri: dp_mse:configuration_file
+    range: Document
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    close_mappings:
+    - m4i:hasFile
+  sampling_rate:
+    is_a: has_quantitative_attribute
+    description: Sampling or frame rate of the sensor.
+    slot_uri: dp_mse:sampling_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Hz
+    close_mappings:
+    - pmd:PMD_0025007
+    annotations:
+      catalogue_ids: TC11, TC13, TC14, TC15, I25, TC52, I26
+      term_file: process_monitoring
+
+  # --- Material --------------------------------------------------------------
+  material_designation:
+    description: Standard designation, classification or material number (e.g. "AWS A5.18 ER70S-6", "1.4542").
+    slot_uri: dp_mse:material_designation
+    broad_mappings:
+    - obo:IAO_0020000
+    annotations:
+      catalogue_ids: D45, D115
+      term_file: material
+  lot_number:
+    description: Lot, batch or heat number of the supplier.
+    slot_uri: dp_mse:lot_number
+    broad_mappings:
+    - obo:IAO_0020000
+    annotations:
+      catalogue_ids: D47, G2, G17
+      term_file: material
+  supplier:
+    description: Company that supplied the lot.
+    slot_uri: dp_mse:supplier
+    related_mappings:
+    - obo:OBI_0000304
+    annotations:
+      catalogue_ids: D45, D115
+      term_file: material
+  certificate:
+    description: Inspection certificate of the lot (e.g. EN 10204 3.1) with its values.
+    slot_uri: dp_mse:certificate
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: D47
+      term_file: material
+  feedstock_form:
+    description: Physical form of the lot (wire, powder, strip, sheet, plate, bar, insert).
+    slot_uri: dp_mse:feedstock_form
+    range: FeedstockFormEnum
+    annotations:
+      catalogue_ids: D45, D89
+      term_file: material
+  wire_diameter:
+    is_a: has_quantitative_attribute
+    description: Nominal wire diameter.
+    slot_uri: dp_mse:wire_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D46
+      term_file: material
+  chemical_composition:
+    description: Composition of the lot, each value with basis, qualifier and source (certificate, specification,
+      measured); includes O, N, H when known.
+    slot_uri: dp_mse:chemical_composition
+    range: ChemicalComposition
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    close_mappings:
+    - pmd:PMD_0000551
+    annotations:
+      catalogue_ids: D47, D48, D88
+      term_file: material
+  delivery_condition:
+    description: Condition of a semi-finished substrate or insert as delivered (hot-rolled, cold-rolled,
+      annealed, sintered).
+    slot_uri: dp_mse:delivery_condition
+    range: string
+    annotations:
+      catalogue_ids: D50
+      term_file: material
+  particle_size_range:
+    is_a: has_quantitative_attribute
+    description: Nominal particle size range or sieve cut (lower and upper bound) of a powder lot.
+    slot_uri: dp_mse:particle_size_range
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0020335
+    annotations:
+      unit_text: µm
+      catalogue_ids: D84, D110
+      term_file: material
+      pmdco_proposal: powder particle size distribution
+      pmdco_proposal_definition: A characteristic material property of a powder that describes the statistical
+        distribution of its particle sizes, determined by a stated method and on a stated basis (mass, volume
+        or number).
+  particle_size_d50:
+    is_a: has_quantitative_attribute
+    description: Median particle size (D50) of a powder lot; state the method and basis.
+    slot_uri: dp_mse:particle_size_d50
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      unit_text: µm
+      catalogue_ids: D84
+      term_file: material
+  particle_size_method:
+    description: Method of the size data (sieve specification, sieve analysis, laser diffraction, image
+      analysis).
+    slot_uri: dp_mse:particle_size_method
+    range: ParticleSizeMethodEnum
+    annotations:
+      catalogue_ids: D84, TC31
+      term_file: material
+  particle_morphology:
+    description: Particle shape class of a powder (spherical, spherical with satellites, irregular, angular).
+    slot_uri: dp_mse:particle_morphology
+    range: ParticleMorphologyEnum
+    broad_mappings:
+    - pmd:PMD_0050155
+    annotations:
+      catalogue_ids: D85
+      term_file: material
+  production_route:
+    description: How the feedstock was produced (gas or argon atomisation, water atomisation, plasma rotating
+      electrode, drawing, rolling).
+    slot_uri: dp_mse:production_route
+    range: ProductionRouteEnum
+    annotations:
+      catalogue_ids: D85
+      term_file: material
+  reuse_count:
+    description: Number of build cycles the powder of this lot has gone through (0 for virgin powder).
+    slot_uri: dp_mse:reuse_count
+    range: integer
+    annotations:
+      catalogue_ids: D87, G10
+      term_file: material
+  virgin_fraction:
+    is_a: has_quantitative_attribute
+    description: Share of virgin powder in a lot blended from used and fresh powder.
+    slot_uri: dp_mse:virgin_fraction
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      unit_text: wt%
+      catalogue_ids: D87, G10
+      term_file: material
+
+  # --- Workpiece -------------------------------------------------------------
+  derived_from:
+    description: The workpiece or state this one was cut, machined or treated from.
+    slot_uri: prov:wasDerivedFrom
+    range: EvaluatedEntity
+    inlined: false
+    inlined_as_list: false
+    close_mappings:
+    - obo:RO_0001000
+    annotations:
+      catalogue_ids: SI1, SI9, SI13
+      term_file: workpiece_specimen
+      mapping_note: For two states of the same part, PMDco offers is transformed from state (PMD_0020321)
+        between temporally qualified continuants.
+  made_of:
+    description: The material lot(s) a workpiece consists of, when no generating step is recorded (purchased
+      blanks, bar stock). For built parts this follows from the step's used_material.
+    slot_uri: dp_mse:made_of
+    range: Material
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    related_mappings:
+    - obo:BFO_0000051
+    annotations:
+      catalogue_ids: D50
+      term_file: workpiece_specimen
+  integrated_sensor:
+    description: A sensor integrated into the part during its manufacture; it stays part of the workpiece
+      and can record in later steps and in use.
+    slot_uri: dp_mse:integrated_sensor
+    range: IntegratedSensor
+    inlined: true
+    broad_mappings:
+    - obo:BFO_0000051
+    annotations:
+      catalogue_ids: SI19, O31
+      term_file: workpiece_specimen
+  workpiece_frame:
+    description: Coordinate frame of the workpiece (build, travel or scan and step-over directions, origin).
+    slot_uri: dp_mse:workpiece_frame
+    range: WorkpieceFrame
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000027
+    annotations:
+      catalogue_ids: D30, O13
+      term_file: workpiece_specimen
+      pmdco_proposal: workpiece coordinate frame
+      pmdco_proposal_definition: A data entity that specifies three orthogonal reference directions and
+        an origin of a workpiece, used to state locations and orientations within it.
+  build_orientation_angle:
+    is_a: has_quantitative_attribute
+    description: Angle between a stated part axis and the build platform as the part was built (e.g. 0°,
+      45°, 90°).
+    slot_uri: dp_mse:build_orientation_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: D105, SI3, D30
+      term_file: workpiece_specimen
+  build_plate_position:
+    description: Position of the workpiece on the build plate or in the build job (e.g. centre, corner,
+      slot number, coordinates).
+    slot_uri: dp_mse:build_plate_position
+    range: string
+    related_mappings:
+    - obo:RO_0001025
+    annotations:
+      catalogue_ids: SI16, D80, D105
+      term_file: workpiece_specimen
+  condition_designation:
+    description: Short label of the material state (as-deposited, solution-treated, H900, stress-relieved,
+      machined).
+    slot_uri: dp_mse:condition_designation
+    range: DefinedTerm
+    inlined: true
+    related_mappings:
+    - pmd:PMD_0000068
+    annotations:
+      catalogue_ids: SI14
+      term_file: workpiece_specimen
+      mapping_note: The state itself is a PMDco temporally qualified continuant; the designation is its
+        label.
+  material_origin:
+    description: How the material of the workpiece was made (additive, wrought, cast, other); marks reference
+      material tested alongside AM parts.
+    slot_uri: dp_mse:material_origin
+    range: MaterialOriginEnum
+    annotations:
+      catalogue_ids: SI17
+      term_file: workpiece_specimen
+  joining_zones:
+    description: Joining zones of a hybrid workpiece, each as a region of its own.
+    slot_uri: dp_mse:joining_zones
+    range: JoiningZone
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cellular_architecture:
+    description: The designed cellular architecture of a lattice workpiece (on a Workpiece) or of the build
+      design (on a PBFProcedure).
+    slot_uri: dp_mse:cellular_architecture
+    range: CellularArchitecture
+    inlined: true
+
+  # --- Specimen --------------------------------------------------------------
+  extraction_location:
+    description: Where in the workpiece the specimen was taken.
+    slot_uri: dp_mse:extraction_location
+    range: LocationInPart
+    inlined: true
+    related_mappings:
+    - obo:RO_0001025
+    annotations:
+      catalogue_ids: SI2
+      term_file: workpiece_specimen
+  specimen_orientation:
+    description: Specimen axis relative to the workpiece frame (along build direction, along travel direction,
+      transverse, other).
+    slot_uri: dp_mse:specimen_orientation
+    range: SpecimenOrientationEnum
+    annotations:
+      catalogue_ids: SI3
+      term_file: workpiece_specimen
+  surface_condition:
+    description: Surface condition at test (as built, machined, ground, polished).
+    slot_uri: dp_mse:surface_condition
+    range: SurfaceConditionEnum
+    broad_mappings:
+    - pmd:PMD_0020308
+    annotations:
+      catalogue_ids: SI8
+      term_file: workpiece_specimen
+  specimen_geometry:
+    description: Specimen type and nominal geometry, e.g. "ISO 6892-1 round, d0 = 4 mm, L0 = 20 mm".
+    slot_uri: dp_mse:specimen_geometry
+    broad_mappings:
+    - pmd:PMD_0050155
+    annotations:
+      catalogue_ids: SI7
+      term_file: workpiece_specimen
+      mapping_note: Tensile specimens are PMDco tensile testpiece (PMD_0020193); mounted sections are metallographic
+        section (embedded sample) (PMD_0020191).
+  orientation_angle:
+    is_a: has_quantitative_attribute
+    description: Angle between the specimen axis and the build direction (0° = along BD), for orientations
+      an enumeration cannot express.
+    slot_uri: dp_mse:orientation_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: SI3
+      term_file: workpiece_specimen
+  section_plane:
+    description: Plane of a section or specimen face in the workpiece frame (e.g. BD–SD, XY, YZ, XZ).
+    slot_uri: dp_mse:section_plane
+    range: SectionPlaneEnum
+    related_mappings:
+    - obo:BFO_0000009
+    annotations:
+      catalogue_ids: SI3
+      term_file: workpiece_specimen
+  specimen_size_class:
+    description: Size class of the specimen (standard, sub-size, miniature, micro).
+    slot_uri: dp_mse:specimen_size_class
+    range: SpecimenSizeClassEnum
+    annotations:
+      catalogue_ids: SI7
+      term_file: workpiece_specimen
+  specimen_standard:
+    description: Standard the specimen geometry follows (e.g. ASTM E8/E8M, DIN 50125, ASTM E466).
+    slot_uri: dp_mse:specimen_standard
+    range: Standard
+    inlined: true
+    close_mappings:
+    - pmd:PMD_0001026
+    annotations:
+      catalogue_ids: SI7, O9
+      term_file: workpiece_specimen
+  measured_cross_section:
+    is_a: has_quantitative_attribute
+    description: Cross-section of the gauge section measured before the test (value role measured), with
+      number of measurements.
+    slot_uri: dp_mse:measured_cross_section
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm2
+    close_mappings:
+    - tto:TTO_0000026
+    annotations:
+      unit_text: mm²
+      catalogue_ids: SM40, G9
+      term_file: workpiece_specimen
+  replicate_group:
+    description: Identifier of the statistical set the specimen belongs to (same condition, orientation
+      and location).
+    slot_uri: dp_mse:replicate_group
+    range: string
+    close_mappings:
+    - obo:RO_0002350
+    annotations:
+      catalogue_ids: SI12
+      term_file: workpiece_specimen
+  selection_rule:
+    description: Why this specimen was selected for treatment or testing (e.g. lowest porosity), or why
+      others were excluded.
+    slot_uri: dp_mse:selection_rule
+    range: string
+    annotations:
+      catalogue_ids: SI15
+      term_file: workpiece_specimen
+
+  # --- LocationInPart --------------------------------------------------------
+  region_label:
+    description: Region name as used in the lab's cut plan (e.g. "middle", "MB", "1#").
+    slot_uri: dp_mse:region_label
+    annotations:
+      catalogue_ids: SI2, SI5
+      term_file: workpiece_specimen
+  height_above_substrate:
+    is_a: has_quantitative_attribute
+    description: Height of the location above the substrate surface, along the build direction.
+    slot_uri: dp_mse:height_above_substrate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    close_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: SI2
+      term_file: workpiece_specimen
+  position_along_path:
+    is_a: has_quantitative_attribute
+    description: Distance from the start of the deposition path (begin, middle and end effects).
+    slot_uri: dp_mse:position_along_path
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    close_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: SI2, SI4
+      term_file: workpiece_specimen
+  distance_from_side:
+    is_a: has_quantitative_attribute
+    description: Distance from a side face of the workpiece, along the step-over direction.
+    slot_uri: dp_mse:distance_from_side
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    close_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: SI2
+      term_file: workpiece_specimen
+  layer_range:
+    description: Layers covered by the location (e.g. "1–5", "26–30").
+    slot_uri: dp_mse:layer_range
+    range: string
+    broad_mappings:
+    - obo:BFO_0000024
+    annotations:
+      catalogue_ids: SI2, SI5
+      term_file: workpiece_specimen
+  zone_class:
+    description: Position relative to transient zones (start transient, steady state, end transient, first
+      layers).
+    slot_uri: dp_mse:zone_class
+    range: ZoneClassEnum
+    annotations:
+      catalogue_ids: SI4
+      term_file: workpiece_specimen
+  material_zone_label:
+    description: Material zone of a multi-material part at the location (e.g. "IN625 region", "interface",
+      "transition zone").
+    slot_uri: dp_mse:material_zone_label
+    range: string
+    annotations:
+      catalogue_ids: SI5, SI11, SM71
+      term_file: workpiece_specimen
+  microstructural_zone:
+    description: Microstructural zone of a measurement point (layer centre, heat-affected band, interface,
+      overlap zone).
+    slot_uri: dp_mse:microstructural_zone
+    range: MicrostructuralZoneEnum
+    related_mappings:
+    - pmd:PMD_0000857
+    annotations:
+      catalogue_ids: SI5
+      term_file: workpiece_specimen
+
+  # --- ManufacturingProcess --------------------------------------------------
+  used_material:
+    is_a: had_input_entity
+    description: Material consumed or transformed (wire lot, powder lot, substrate plate, insert).
+    slot_uri: prov:used
+    range: Material
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    close_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D45, D50, D89
+      term_file: manufacturing_process
+  used_workpiece:
+    is_a: had_input_entity
+    description: An existing workpiece processed further (machining, heat treatment, repair, further deposition).
+    slot_uri: prov:used
+    range: EvaluatedEntity
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    close_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: SI9, D96, D98
+      term_file: manufacturing_process
+  generated_item:
+    is_a: had_output_entity
+    description: The workpiece(s) or specimen(s) produced by the step; several for multi-part build jobs.
+    slot_uri: prov:generated
+    range: EvaluatedEntity
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    close_mappings:
+    - obo:OBI_0000299
+    annotations:
+      catalogue_ids: SI1, D80
+      term_file: manufacturing_process
+  part_of_design:
+    description: The experimental design this run belongs to.
+    slot_uri: dp_mse:part_of_design
+    range: ExperimentalDesign
+    inlined: false
+    annotations:
+      catalogue_ids: D92, O5
+      term_file: manufacturing_process
+  design_point:
+    description: Run label or factor-level combination of the run within its design (e.g. "L9 run 4", "centre
+      point 2").
+    slot_uri: dp_mse:design_point
+    range: string
+    annotations:
+      catalogue_ids: D92
+      term_file: manufacturing_process
+
+  # --- ProcessMonitoring -----------------------------------------------------
+  investigated_property:
+    description: A property whose values are contained in the generated data (e.g. arc current, ultimate
+      tensile strength). Names the property only; the values are data, not metadata.
+    slot_uri: dp_mse:investigated_property
+    range: DefinedTerm
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    bindings:
+    - range: InvestigatedPropertyEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    close_mappings:
+    - m4i:investigatesProperty
+    - schema:variableMeasured
+
+  # --- Registry --------------------------------------------------------------
+  machines:
+    description: 'The machine pool: machines, instruments and sensors, each described once and referenced
+      by IRI from the process steps.'
+    slot_uri: dp_mse:machines
+    range: Machine
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tools:
+    description: 'The tool list: tools that can be mounted on machines, each described once and referenced
+      by IRI.'
+    slot_uri: dp_mse:tools
+    range: Tool
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  materials:
+    description: Material lots (wire, powder, substrate plates, inserts) referenced by the process steps.
+    slot_uri: dp_mse:materials
+    range: Material
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  procedures:
+    description: Standard operating procedures and standard parameter sets (templates) that the plans of
+      runs are based_on.
+    slot_uri: dp_mse:procedures
+    range: Procedure
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  device_configurations:
+    description: Standard configurations of machines and tools that run-specific configurations are based_on.
+    slot_uri: dp_mse:device_configurations
+    range: DeviceConfiguration
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  workpieces:
+    description: Workpieces and their states (one IRI per material state) that process steps and datasets
+      refer to.
+    slot_uri: dp_mse:workpieces
+    range: Workpiece
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  specimens:
+    description: Specimens and sections taken from workpieces.
+    slot_uri: dp_mse:specimens
+    range: Specimen
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  process_steps:
+    description: Manufacturing steps that datasets refer to (is_about_activity) and that link the process
+      chain.
+    slot_uri: dp_mse:process_steps
+    range: ManufacturingProcess
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  experimental_designs:
+    description: Experimental designs that link runs.
+    slot_uri: dp_mse:experimental_designs
+    range: ExperimentalDesign
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+
+  # --- Derivation ------------------------------------------------------------
+  derivation_method:
+    description: Identifier of the formula, rule, model or simulation used, from a controlled list (e.g.
+      "line energy ηUI/v", "volume energy density P/(v·h·t)").
+    slot_uri: dp_mse:derivation_method
+    range: DefinedTerm
+    inlined: true
+    annotations:
+      catalogue_ids: D19, D95, O8, O25, O28
+      term_file: common
+  validation_reference:
+    description: Direct measurement against which a derived or estimated value was validated, with the deviation
+      found.
+    slot_uri: dp_mse:validation_reference
+    range: string
+    annotations:
+      catalogue_ids: O25, TC51, G23, TC52
+      term_file: common
+  derivation_input:
+    description: A value used as input of the derivation (e.g. the measured track width in an energy density).
+    slot_uri: dp_mse:derivation_input
+    range: Quantity
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    broad_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D19, D95
+      term_file: common
+  assumed_constant:
+    is_a: has_quantitative_attribute
+    description: A constant assumed in the derivation, such as an arc efficiency or an emissivity.
+    slot_uri: dp_mse:assumed_constant
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: D19, TC51
+      term_file: common
+  dataset_fusion:
+    description: How a measured dataset was fused from several measurements.
+    slot_uri: dp_mse:dataset_fusion
+    range: DatasetFusion
+    inlined: true
+
+  # --- ChemicalComposition ---------------------------------------------------
+  element:
+    description: The chemical element (or a named compound such as an oxide) the fraction refers to.
+    slot_uri: dp_mse:element
+    range: ChemicalElementEnum
+    broad_mappings:
+    - pmd:PMD_0020140
+    annotations:
+      catalogue_ids: D47, D88, SM8
+      term_file: common
+  fraction:
+    is_a: has_quantitative_attribute
+    description: The amount of the element as fraction of the whole, with unit (wt%, at%, vol%, ppm).
+    slot_uri: dp_mse:fraction
+    range: Quantity
+    inlined: true
+    close_mappings:
+    - pmd:PMD_0025997
+    annotations:
+      catalogue_ids: D47, SM8, SM9
+      term_file: common
+  composition_basis:
+    description: Whether the fraction is by mass, by atoms, by volume or by moles.
+    slot_uri: dp_mse:composition_basis
+    range: CompositionBasisEnum
+    related_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      catalogue_ids: SM9, SM11
+      term_file: common
+      mapping_note: PMDco has separate qualities for each basis — mass fraction (PMD_0020102), volume fraction
+        (PMD_0020104), molar ratio (PMD_0020103).
+  fraction_qualifier:
+    description: Qualifier of the stated value (exact, maximum, minimum, balance, range).
+    slot_uri: dp_mse:fraction_qualifier
+    range: FractionQualifierEnum
+    annotations:
+      catalogue_ids: D47
+      term_file: common
+  composition_source:
+    description: Where the composition comes from (certificate, specification, nominal, measured, designed).
+    slot_uri: dp_mse:composition_source
+    range: CompositionSourceEnum
+    annotations:
+      catalogue_ids: D48, SM43
+      term_file: common
+  compound_formula:
+    description: A named compound (e.g. an oxide such as Al2O3, or a carbide) that the fraction refers to,
+      instead of a single element. Give either element or compound_formula.
+    slot_uri: dp_mse:compound_formula
+    range: string
+
+  # --- ProcessEvent ----------------------------------------------------------
+  event_type:
+    description: Kind of event (abort, pause, parameter change, Z correction, operator decision, tool or
+      powder change, sensor failure, data excluded, monitoring alarm).
+    slot_uri: dp_mse:event_type
+    range: EventTypeEnum
+    annotations:
+      catalogue_ids: I19, I20, O14, O30
+      term_file: common
+  event_time:
+    description: When the event happened.
+    slot_uri: dp_mse:event_time
+    range: datetime
+    broad_mappings:
+    - obo:BFO_0000203
+    annotations:
+      catalogue_ids: I19
+      term_file: common
+  at_layer:
+    description: Layer number at which the event happened (e.g. the layer at which a build was halted).
+    slot_uri: dp_mse:at_layer
+    range: integer
+    broad_mappings:
+    - obo:BFO_0000024
+    annotations:
+      catalogue_ids: I19, D27, O30
+      term_file: common
+      pmdco_proposal: deposited layer
+      pmdco_proposal_definition: A fiat object part of a workpiece that was produced in one pass of a layer-wise
+        deposition process over the cross-section being built.
+  at_position:
+    is_a: has_quantitative_attribute
+    description: Position along the deposition path at which the event happened.
+    slot_uri: dp_mse:at_position
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: I19
+      term_file: common
+  affected_setting:
+    description: The setting or signal the event changed or invalidated (slot name).
+    slot_uri: dp_mse:affected_setting
+    range: string
+    annotations:
+      catalogue_ids: I19
+      term_file: common
+
+  # --- DEDProcedure ----------------------------------------------------------
+  fixturing:
+    description: How the substrate is clamped or fixed (clamps and their positions, jig, isolation, cooled
+      fixture).
+    slot_uri: dp_mse:fixturing
+    range: string
+    annotations:
+      catalogue_ids: D52
+      term_file: ded_procedure
+
+  # --- CellularArchitecture --------------------------------------------------
+  unit_cell_type:
+    description: Type of unit cell (BCC, FCC, dodecahedron, diamond, gyroid, Schwarz primitive, honeycomb-like),
+      with sheet or skeletal variant for TPMS.
+    slot_uri: dp_mse:unit_cell_type
+    range: UnitCellTypeEnum
+    annotations:
+      catalogue_ids: D112
+      term_file: cellular_structures
+  unit_cell_size:
+    is_a: has_quantitative_attribute
+    description: Edge length of the unit cell.
+    slot_uri: dp_mse:unit_cell_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      catalogue_ids: D112
+      term_file: cellular_structures
+  design_volume_fraction:
+    is_a: has_quantitative_attribute
+    description: Designed solid volume fraction (relative density); the designed porosity is its complement.
+    slot_uri: dp_mse:design_volume_fraction
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    close_mappings:
+    - pmd:PMD_0020104
+    annotations:
+      catalogue_ids: D112, O21
+      term_file: cellular_structures
+  nominal_strut_thickness:
+    is_a: has_quantitative_attribute
+    description: Designed strut diameter or sheet wall thickness.
+    slot_uri: dp_mse:nominal_strut_thickness
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      unit_text: µm
+      catalogue_ids: D112
+      term_file: cellular_structures
+  nominal_pore_size:
+    is_a: has_quantitative_attribute
+    description: Designed pore size (with its definition, e.g. largest inscribed sphere).
+    slot_uri: dp_mse:nominal_pore_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      unit_text: µm
+      catalogue_ids: D112
+      term_file: cellular_structures
+  cell_tessellation:
+    description: How cells fill the part (periodic, conformal to the outer geometry, stochastic such as
+      Voronoi).
+    slot_uri: dp_mse:cell_tessellation
+    range: TessellationEnum
+    annotations:
+      catalogue_ids: D112
+      term_file: cellular_structures
+  skin_thickness:
+    is_a: has_quantitative_attribute
+    description: Thickness of face sheets or a solid skin closing the lattice.
+    slot_uri: dp_mse:skin_thickness
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      catalogue_ids: D112
+      term_file: cellular_structures
+  relative_density_gradient:
+    description: How the design volume fraction varies (e.g. linear in height, per cell layer, radial zones,
+      dense-in / dense-out).
+    slot_uri: dp_mse:relative_density_gradient
+    range: Document
+    inlined: true
+    annotations:
+      catalogue_ids: D112, D109, O17
+      term_file: cellular_structures
+  architecture_design_software:
+    description: Software and method that generated the architecture (CAD, implicit TPMS functions, voxel
+      method), with version.
+    slot_uri: dp_mse:architecture_design_software
+    range: string
+    close_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: D112, D22
+      term_file: cellular_structures
+
+  # --- ElectronBeamSettingsMixin ---------------------------------------------
+  accelerating_voltage:
+    is_a: has_quantitative_attribute
+    description: Accelerating voltage of an electron beam.
+    slot_uri: dp_mse:accelerating_voltage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: kV
+    broad_mappings:
+    - pmd:PMD_0000619
+    annotations:
+      catalogue_ids: D72, TC6
+      term_file: energy_sources
+
+  # --- JoiningZone -----------------------------------------------------------
+  joined_materials:
+    description: The materials on both sides of the joining zone.
+    slot_uri: dp_mse:joined_materials
+    range: Material
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+    related_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D118, O22
+      term_file: hybrid_components
+  joining_method:
+    description: How the zone was formed (friction welding, plasma-transferred-arc deposition welding, laser
+      hot-wire cladding, co-extrusion, casting, joining during forging).
+    slot_uri: dp_mse:joining_method
+    range: JoiningMethodEnum
+    broad_mappings:
+    - pmd:PMD_0000806
+    annotations:
+      catalogue_ids: D117, O22
+      term_file: hybrid_components
+  bond_type:
+    description: Bonding mechanism found (metallurgical, form fit, force fit), with the evidence.
+    slot_uri: dp_mse:bond_type
+    range: BondTypeEnum
+    annotations:
+      catalogue_ids: SM63, O22
+      term_file: hybrid_components
+  zone_location:
+    description: Position and extent of the joining zone in the workpiece frame.
+    slot_uri: dp_mse:zone_location
+    range: LocationInPart
+    inlined: true
+    related_mappings:
+    - obo:RO_0001025
+    annotations:
+      catalogue_ids: D118, SM71
+      term_file: hybrid_components
+  functional_region_materials:
+    description: Which material forms which functional region of the part (e.g. tooth flank, raceway, core),
+      with layer thickness.
+    slot_uri: dp_mse:functional_region_materials
+    range: string
+    annotations:
+      catalogue_ids: D118
+      term_file: hybrid_components
+
+  # --- Lubricant -------------------------------------------------------------
+  lubricant_designation:
+    description: Product name or reference-oil name (e.g. FVA 2, FVA 3), with additives.
+    slot_uri: dp_mse:lubricant_designation
+    range: string
+    annotations:
+      catalogue_ids: TC42
+      term_file: tribology
+  viscosity_grade:
+    description: Viscosity class (ISO VG, SAE grade).
+    slot_uri: dp_mse:viscosity_grade
+    range: string
+    annotations:
+      catalogue_ids: TC42
+      term_file: tribology
+  base_oil:
+    description: Base oil (mineral, PAO, PAG, ester) and, for greases, the thickener.
+    slot_uri: dp_mse:base_oil
+    range: BaseOilEnum
+    annotations:
+      catalogue_ids: TC42
+      term_file: tribology
+  kinematic_viscosity:
+    is_a: has_quantitative_attribute
+    description: Kinematic viscosity at a stated temperature (usually 40 and 100 °C).
+    slot_uri: dp_mse:kinematic_viscosity
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm2/s
+    exact_mappings:
+    - pmd:PMD_0080177
+    annotations:
+      unit_text: mm²/s
+      catalogue_ids: TC42
+      term_file: tribology
+  lubricant_density:
+    is_a: has_quantitative_attribute
+    description: Density at a stated temperature (usually 15 °C).
+    slot_uri: dp_mse:lubricant_density
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: kg/m3
+    close_mappings:
+    - pmd:PMD_0000597
+    annotations:
+      unit_text: kg/m³
+      catalogue_ids: TC42
+      term_file: tribology
+
+  # --- WorkpieceFrame --------------------------------------------------------
+  build_direction:
+    description: Axis of the workpiece frame along which layers are stacked.
+    slot_uri: dp_mse:build_direction
+    range: AxisEnum
+    annotations:
+      catalogue_ids: D30
+      term_file: workpiece_specimen
+  travel_direction:
+    description: Axis along which the heat source travels (scan direction).
+    slot_uri: dp_mse:travel_direction
+    range: AxisEnum
+    annotations:
+      catalogue_ids: D30
+      term_file: workpiece_specimen
+  step_over_direction:
+    description: Axis perpendicular to build and travel direction (direction of hatch steps, wall thickness).
+    slot_uri: dp_mse:step_over_direction
+    range: AxisEnum
+    annotations:
+      catalogue_ids: D30
+      term_file: workpiece_specimen
+  frame_origin:
+    description: Where the origin lies (e.g. substrate surface at the path start).
+    slot_uri: dp_mse:frame_origin
+    range: string
+    annotations:
+      catalogue_ids: D30, SI2
+      term_file: workpiece_specimen
+  frame_definition_method:
+    description: How the frame was set (machine axes, fixture, measured base plane).
+    slot_uri: dp_mse:frame_definition_method
+    range: FrameMethodEnum
+    annotations:
+      catalogue_ids: O13, D30
+      term_file: workpiece_specimen
+
+  # --- IntegratedSensor ------------------------------------------------------
+  integration_route:
+    description: How the sensor got into or onto the part, from the list of integration routes (cast in,
+      inserted during the build, applied to the surface).
+    slot_uri: dp_mse:integration_route
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: IntegrationRouteEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    annotations:
+      catalogue_ids: SI19, D89
+      term_file: workpiece_specimen
+  integrated_during:
+    description: The manufacturing step during which the sensor was integrated (a casting, a build stage);
+      its record holds the conditions the sensor had to survive (melt and die temperature, pressure, heat
+      input).
+    slot_uri: dp_mse:integrated_during
+    range: Activity
+    inlined: false
+    broad_mappings:
+    - obo:RO_0000056
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+  sensor_location:
+    description: Where the sensor sits in the part, and its distance from the neutral plane or the load
+      path.
+    slot_uri: dp_mse:sensor_location
+    range: LocationInPart
+    inlined: true
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+  insulation_and_connection:
+    description: Electrical insulation of the sensor from the part (e.g. screen-printed thick-film layers)
+      and how the signal leaves the part (wires, contacts, wireless).
+    slot_uri: dp_mse:insulation_and_connection
+    range: string
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+  characteristics_before_integration:
+    is_a: has_quantitative_attribute
+    description: Sensor characteristics measured before integration (resistance, gauge factor, temperature
+      coefficient of resistance), to show how integration changed them.
+    slot_uri: dp_mse:characteristics_before_integration
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+  characteristics_after_integration:
+    is_a: has_quantitative_attribute
+    description: The same characteristics measured after integration; these hold for the data the sensor
+      records.
+    slot_uri: dp_mse:characteristics_after_integration
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+  settling_cycles:
+    description: Number of load cycles before the signal was stable and in phase with the load; data recorded
+      before are run-in.
+    slot_uri: dp_mse:settling_cycles
+    range: integer
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+
+  # --- ExperimentalDesign ----------------------------------------------------
+  design_type:
+    description: Type of design (full factorial, fractional factorial, Taguchi orthogonal array, central
+      composite, one factor at a time, screening).
+    slot_uri: dp_mse:design_type
+    range: DesignTypeEnum
+    annotations:
+      catalogue_ids: D92
+      term_file: manufacturing_process
+  design_factors:
+    description: The varied settings (slot names) with their levels.
+    slot_uri: dp_mse:design_factors
+    range: DesignFactor
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    broad_mappings:
+    - pmd:PMD_0000008
+    annotations:
+      catalogue_ids: D92
+      term_file: manufacturing_process
+  design_responses:
+    description: The properties evaluated for each run (e.g. track width, dilution, porosity).
+    slot_uri: dp_mse:design_responses
+    range: DefinedTerm
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    related_mappings:
+    - obo:RO_0009006
+    annotations:
+      catalogue_ids: D92
+      term_file: manufacturing_process
+  number_of_runs:
+    description: Number of runs of the design, including centre points and replicates.
+    slot_uri: dp_mse:number_of_runs
+    range: integer
+    annotations:
+      catalogue_ids: D92
+      term_file: manufacturing_process
+  number_of_replicates:
+    description: Number of repetitions per design point.
+    slot_uri: dp_mse:number_of_replicates
+    range: integer
+    annotations:
+      catalogue_ids: D92, SI12
+      term_file: manufacturing_process
+  acceptance_criterion:
+    description: Criterion a run must meet to be accepted (e.g. pore area < 0.1 %, relative density ≥ 99
+      %, no spatter).
+    slot_uri: dp_mse:acceptance_criterion
+    range: string
+    close_mappings:
+    - obo:IAO_0000005
+    annotations:
+      catalogue_ids: D93
+      term_file: manufacturing_process
+  process_window:
+    is_a: has_quantitative_attribute
+    description: Allowed or resulting ranges of settings, stating whether they are a constraint, a result
+      or a vendor envelope.
+    slot_uri: dp_mse:process_window
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: D94
+      term_file: manufacturing_process
+
+  # --- SensorConfiguration ---------------------------------------------------
+  emissivity:
+    is_a: has_quantitative_attribute
+    description: Emissivity assumed for temperature conversion (not needed for two-colour pyrometry).
+    slot_uri: dp_mse:emissivity
+    range: Quantity
+    inlined: true
+    close_mappings:
+    - pmd:PMD_0080071
+    annotations:
+      catalogue_ids: I7, TC13, TC48, SM70
+      term_file: process_monitoring
+
+  # --- CalibrationMixin ------------------------------------------------------
+  calibration_date:
+    description: When the calibration was done.
+    slot_uri: dp_mse:calibration_date
+    range: datetime
+    broad_mappings:
+    - obo:BFO_0000203
+    annotations:
+      catalogue_ids: TC1, G14, TC50
+      term_file: process_monitoring
+  calibration_method:
+    description: How the device was calibrated (black body, catch test, calibration sphere, reference block).
+    slot_uri: dp_mse:calibration_method
+    range: string
+    broad_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: TC1, TC12, TC13, D78, I23, TC48, TC49, TC50, SI19
+      term_file: process_monitoring
+  calibration_reference:
+    description: Calibration certificate, curve or data file.
+    slot_uri: dp_mse:calibration_reference
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: TC1, G14, TC49, TC50, SI19
+      term_file: process_monitoring
+  calibration_accuracy:
+    is_a: has_quantitative_attribute
+    description: Stated accuracy of the calibrated device or transformation.
+    slot_uri: dp_mse:calibration_accuracy
+    range: Quantity
+    inlined: true
+    close_mappings:
+    - pmd:PMD_0001036
+    annotations:
+      catalogue_ids: TC12, TC13, TC48
+      term_file: process_monitoring
+  topography_calibration:
+    description: Calibration record of an areal surface-topography instrument.
+    slot_uri: dp_mse:topography_calibration
+    range: TopographyCalibration
+    inlined: true
+
+  # --- TopographyCalibration -------------------------------------------------
+  material_measure:
+    description: Material measure used for calibration (type after ISO 25178-70, e.g. flat, star, cross
+      grating, irregular; or an Rk material measure after ISO 13565-2), with its identifier and calibration
+      certificate.
+    slot_uri: dp_mse:material_measure
+    range: string
+    related_mappings:
+    - pmd:PMD_0000543
+    annotations:
+      catalogue_ids: TC50
+      term_file: metrology
+  metrological_characteristics:
+    is_a: has_quantitative_attribute
+    description: Values of the metrological characteristics after ISO 25178-600 (measurement noise, flatness
+      deviation, amplification coefficients and linearity deviations of x, y and z, x–y mapping deviation,
+      topographic spatial resolution), each with its material measure.
+    slot_uri: dp_mse:metrological_characteristics
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: TC50
+      term_file: metrology
+
+  # --- DatasetFusion ---------------------------------------------------------
+  source_datasets:
+    description: Datasets merged into the result (single views, sensors, resolutions, a thermal image).
+    slot_uri: dp_mse:source_datasets
+    range: Dataset
+    multivalued: true
+    inlined: false
+    annotations:
+      catalogue_ids: O28
+      term_file: metrology
+  fusion_kind:
+    description: Kind of fusion (complementary for different regions or scales, competitive for repeated
+      data of one region, cooperative when only the combination gives the result, e.g. temperature on geometry).
+    slot_uri: dp_mse:fusion_kind
+    range: string
+    annotations:
+      catalogue_ids: O28
+      term_file: metrology
+  registration_procedure:
+    description: How the datasets were brought into one frame (global alignment from machine positions,
+      CAD or features; refinement such as ICP; kind of transformation).
+    slot_uri: dp_mse:registration_procedure
+    range: string
+    annotations:
+      catalogue_ids: O28, O3
+      term_file: metrology
+  registration_residual:
+    is_a: has_quantitative_attribute
+    description: Remaining deviation after registration (e.g. RMS distance in the overlaps).
+    slot_uri: dp_mse:registration_residual
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: um
+    related_mappings:
+    - pmd:PMD_0001036
+    annotations:
+      unit_text: µm
+      catalogue_ids: O28
+      term_file: metrology
+  overlap_rule:
+    description: Which data are kept, or how they are weighted, where datasets overlap (best modulation,
+      finer resolution, mean).
+    slot_uri: dp_mse:overlap_rule
+    range: string
+    annotations:
+      catalogue_ids: O28
+      term_file: metrology
+
+  # --- DesignFactor ----------------------------------------------------------
+  factor_setting:
+    description: The varied setting, as slot name or attribute type (e.g. "travel_speed", "dp_mse_vocab:line_energy").
+    slot_uri: dp_mse:factor_setting
+    range: string
+  factor_levels:
+    is_a: has_quantitative_attribute
+    description: Numeric levels of the factor, each with unit.
+    slot_uri: dp_mse:factor_levels
+    range: Quantity
+    inlined: true
+  factor_level_labels:
+    description: Levels of a categorical factor (e.g. "CMT", "CMT+P"), or labels of the numeric levels.
+    slot_uri: dp_mse:factor_level_labels
+    range: string
+    multivalued: true
+
+classes:
+
+  ProcessStepMixin:
+    mixin: true
+    description: 'The recurring description every activity in this profile shares, after the metadata4ing
+      processing-step pattern: what kind (rdf_type/type), when, with which machine, tools and configuration,
+      following which procedure, with which inputs and outputs, as part of and before which other steps.
+      Kind, plan, inputs, outputs and parts come from DCAT-AP+ Activity.'
+    slots:
+    - started_at_time
+    - ended_at_time
+    - precedes
+    - used_machine
+    - used_tool
+    - uses_configuration
+    - machine_condition
+    slot_usage:
+      used_machine:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      used_tool:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+    close_mappings:
+    - m4i:ProcessingStep
+    - obo:COB_0000082
+    annotations:
+      term_file: common
+
+  TemplateMixin:
+    mixin: true
+    description: 'Makes a plan reusable: it gets an IRI, a version and a status, and it can be based_on
+      another template. Templates live in the registry. A run always carries its own plan or configuration
+      node that is based_on a template and states only the settings that differ (none, if nothing changed).'
+    slots:
+    - id
+    - record_type
+    - template_version
+    - previous_version
+    - based_on
+    - template_status
+    - document_reference
+    - has_quantitative_attribute
+    - has_qualitative_attribute
+    slot_usage:
+      id:
+        required: true
+      has_quantitative_attribute:
+        range: Quantity
+    close_mappings:
+    - obo:IAO_0000104
+    annotations:
+      term_file: common
+
+  EquipmentMixin:
+    mixin: true
+    description: 'The identity and normal context of a machine or tool: who made it, which model and serial
+      number, where it stands, what it can do, and the configuration it is normally used with.'
+    comments:
+    - Only facts that stay true across runs. Never put run settings here (design note §4).
+    slots:
+    - manufacturer
+    - model_name
+    - serial_number
+    - located_in
+    - capable_of
+    - standard_configuration
+    - record_type
+
+  Quantity:
+    is_a: QuantitativeAttribute
+    class_uri: qudt:Quantity
+    description: A QuantitativeAttribute with an optional role and optional bounds (tolerance or window).
+      Absent role means specified.
+    slots:
+    - value_role
+    - lower_bound
+    - upper_bound
+    - reported_value
+    - uncertainty
+    - number_of_values
+    - statistic
+    - derivation
+    close_mappings:
+    - obo:OBI_0001931
+    annotations:
+      term_file: common
+
+  Machine:
+    is_a: Device
+    class_uri: prov:Agent
+    mixins:
+    - EquipmentMixin
+    description: 'An entry in the machine pool: a machine, instrument or sensor that is described once and
+      referenced by IRI. Holds only facts that stay true across runs; run-specific settings go into a DeviceConfiguration.'
+    slots:
+    - firmware_version
+    slot_usage:
+      id:
+        required: true
+      has_part:
+        range: Device
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      has_quantitative_attribute:
+        range: Quantity
+      type:
+        range: DefinedTerm
+        inlined: true
+        bindings:
+        - range: DeviceKindEnum
+          binds_value_of: id
+          obligation_level: RECOMMENDED
+    close_mappings:
+    - m4i:Tool
+    - pmd:PMD_0000602
+    annotations:
+      term_file: equipment
+
+  Tool:
+    is_a: Device
+    class_uri: prov:Agent
+    mixins:
+    - EquipmentMixin
+    description: An entry in the tool list (torch, nozzle, processing head, contact tip, indenter, extensometer,
+      grips). Can be mounted on a machine (part_of).
+    slots:
+    - is_consumable
+    slot_usage:
+      id:
+        required: true
+      part_of:
+        range: Device
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      has_quantitative_attribute:
+        range: Quantity
+      type:
+        range: DefinedTerm
+        inlined: true
+        bindings:
+        - range: DeviceKindEnum
+          binds_value_of: id
+          obligation_level: RECOMMENDED
+    exact_mappings:
+    - m4i:Tool
+    broad_mappings:
+    - pmd:PMD_0000602
+    annotations:
+      term_file: equipment
+
+  Procedure:
+    is_a: Plan
+    class_uri: prov:Plan
+    mixins:
+    - TemplateMixin
+    description: A standard operating procedure or standard parameter set (template, in the registry), or
+      the procedure as run (inlined in the run, based_on a template, holding only the deltas).
+    slots:
+    - parameter_source
+    - parameter_source_reference
+    slot_usage:
+      based_on:
+        range: Procedure
+      previous_version:
+        range: Procedure
+    close_mappings:
+    - m4i:Method
+    - obo:IAO_0000104
+    annotations:
+      term_file: common
+
+  DeviceConfiguration:
+    is_a: Plan
+    class_uri: prov:Plan
+    mixins:
+    - TemplateMixin
+    description: A set of settings for one machine or tool. Standard configurations live in the registry;
+      a run-specific configuration is based_on one and states only the changed settings.
+    slots:
+    - configures
+    - configuration_file
+    - sampling_rate
+    slot_usage:
+      based_on:
+        range: DeviceConfiguration
+      previous_version:
+        range: DeviceConfiguration
+    close_mappings:
+    - m4i:Configuration
+
+  Material:
+    is_a: Entity
+    class_uri: prov:Entity
+    description: A material input, described at lot level (wire lot, powder lot, substrate plate, strip
+      or insert). The form goes into feedstock_form, the certificate values into chemical_composition and
+      the attributes.
+    slots:
+    - id
+    - material_designation
+    - lot_number
+    - supplier
+    - certificate
+    - feedstock_form
+    - wire_diameter
+    - chemical_composition
+    - delivery_condition
+    - particle_size_range
+    - particle_size_d50
+    - particle_size_method
+    - particle_morphology
+    - production_route
+    - reuse_count
+    - virgin_fraction
+    - record_type
+    slot_usage:
+      id:
+        required: true
+      has_quantitative_attribute:
+        range: Quantity
+    close_mappings:
+    - pmd:PMD_0000000
+    annotations:
+      term_file: material
+
+  Workpiece:
+    is_a: EvaluatedEntity
+    class_uri: prov:Entity
+    description: 'A physical part: a wall or block produced by a manufacturing step, a purchased blank,
+      or a new state of an existing part after a step such as heat treatment.'
+    comments:
+    - 'Decided (manifest D13): a step that changes the material state produces a new Workpiece with its
+      own IRI, derived_from the previous state, and specimens point to the state they were cut from.'
+    - 'Rule of thumb for a new state: a later measurement would give a different result because of the step.
+      New IRI: heat treatment, machining, surface treatment (peening, coating), repair or further deposition.
+      Same IRI: non-destructive measurements (CT, scanning, visual inspection), storage, transport.'
+    slots:
+    - id
+    - derived_from
+    - made_of
+    - integrated_sensor
+    - workpiece_frame
+    - build_orientation_angle
+    - build_plate_position
+    - condition_designation
+    - material_origin
+    - joining_zones
+    - cellular_architecture
+    slot_usage:
+      id:
+        required: true
+      was_generated_by:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      has_quantitative_attribute:
+        range: Quantity
+    broad_mappings:
+    - obo:BFO_0000030
+    annotations:
+      term_file: workpiece_specimen
+
+  Specimen:
+    is_a: EvaluatedEntity
+    class_uri: prov:Entity
+    description: A specimen or section taken from a workpiece, with where and how it was taken.
+    slots:
+    - id
+    - derived_from
+    - extraction_location
+    - specimen_orientation
+    - surface_condition
+    - specimen_geometry
+    - orientation_angle
+    - section_plane
+    - specimen_size_class
+    - specimen_standard
+    - measured_cross_section
+    - condition_designation
+    - replicate_group
+    - selection_rule
+    slot_usage:
+      id:
+        required: true
+      derived_from:
+        recommended: true
+      was_generated_by:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      has_quantitative_attribute:
+        range: Quantity
+    related_mappings:
+    - pmd:PMD_0000919
+    annotations:
+      term_file: workpiece_specimen
+
+  LocationInPart:
+    class_uri: dp_mse:LocationInPart
+    description: Where in the workpiece a specimen or measurement was taken. The coordinate frame (build
+      direction, travel direction) is defined per workpiece; see the design note.
+    slots:
+    - region_label
+    - height_above_substrate
+    - position_along_path
+    - description
+    - distance_from_side
+    - layer_range
+    - zone_class
+    - material_zone_label
+    - microstructural_zone
+    annotations:
+      term_file: workpiece_specimen
+
+  ManufacturingProcess:
+    is_a: EvaluatedActivity
+    class_uri: prov:Activity
+    mixins:
+    - ProcessStepMixin
+    description: Any production or preparation step (deposition, machining, heat treatment, specimen cutting,
+      feedstock preparation). The kind goes into rdf_type/type; the settings into the realized Procedure.
+    comments:
+    - A step that changes an existing workpiece lists it in used_workpiece and the new state in generated_item
+      (manifest D13).
+    slots:
+    - id
+    - record_type
+    - used_material
+    - used_workpiece
+    - generated_item
+    - realized_plan
+    - part_of_design
+    - design_point
+    slot_usage:
+      id:
+        required: true
+      realized_plan:
+        range: Procedure
+        inlined: true
+      has_quantitative_attribute:
+        range: Quantity
+      used_material:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      used_workpiece:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      generated_item:
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+    close_mappings:
+    - m4i:ProcessingStep
+    - pmd:PMD_0000833
+    annotations:
+      term_file: manufacturing_process
+
+  Registry:
+    class_uri: dp_mse:Registry
+    description: 'Container for the shared records: machine pool, tool list, material lots, standard procedures,
+      standard configurations, and the workpieces and process steps that datasets refer to. Not a dcat:Dataset
+      (no generating activity); serialised as plain RDF.'
+    slots:
+    - machines
+    - tools
+    - materials
+    - procedures
+    - device_configurations
+    - workpieces
+    - specimens
+    - process_steps
+    - experimental_designs
+
+  Derivation:
+    class_uri: dp_mse:Derivation
+    description: Inlined record of how a derived value was obtained.
+    slots:
+    - derivation_method
+    - validation_reference
+    - derivation_input
+    - assumed_constant
+    - dataset_fusion
+    close_mappings:
+    - pmd:PMD_0025012
+    annotations:
+      term_file: common
+
+  ChemicalComposition:
+    class_uri: dp_mse:ChemicalComposition
+    description: One element and its fraction, with basis, qualifier and source. A list of these describes
+      a composition.
+    slots:
+    - element
+    - fraction
+    - composition_basis
+    - fraction_qualifier
+    - composition_source
+    - compound_formula
+    close_mappings:
+    - pmd:PMD_0025002
+    annotations:
+      term_file: common
+
+  ProcessEvent:
+    class_uri: dp_mse:ProcessEvent
+    description: An event, intervention or data-quality annotation during an activity, with time and/or
+      layer and position.
+    slots:
+    - event_type
+    - event_time
+    - at_layer
+    - at_position
+    - affected_setting
+    broad_mappings:
+    - obo:BFO_0000035
+    annotations:
+      term_file: common
+
+  CellularArchitecture:
+    class_uri: dp_mse:CellularArchitecture
+    description: The designed cellular architecture of a lattice workpiece or design (inlined); all values
+      are nominal (value role nominal or specified).
+    slots:
+    - unit_cell_type
+    - unit_cell_size
+    - design_volume_fraction
+    - nominal_strut_thickness
+    - nominal_pore_size
+    - cell_tessellation
+    - skin_thickness
+    - relative_density_gradient
+    - architecture_design_software
+    annotations:
+      term_file: cellular_structures
+      mapping_note: no PMDco class for lattice architectures
+
+  JoiningZone:
+    class_uri: dp_mse:JoiningZone
+    description: The joining zone of a hybrid workpiece as a region of its own, inlined in the Workpiece.
+    slots:
+    - joined_materials
+    - joining_method
+    - bond_type
+    - zone_location
+    - functional_region_materials
+    annotations:
+      catalogue_ids: O22
+      term_file: hybrid_components
+      mapping_note: no PMDco class for joining zones
+
+  Lubricant:
+    is_a: Material
+    class_uri: prov:Entity
+    description: A material in the lubricant role, used as an input of a test or of a machining step. Lot
+      number reuses lot_number.
+    slots:
+    - lubricant_designation
+    - viscosity_grade
+    - base_oil
+    - kinematic_viscosity
+    - lubricant_density
+    related_mappings:
+    - pmd:PMD_0025026
+    annotations:
+      catalogue_ids: TC42, G17
+      term_file: tribology
+      mapping_note: PMDco models the lubricant as a role borne by a material
+
+  WorkpieceFrame:
+    class_uri: dp_mse:WorkpieceFrame
+    description: Inlined coordinate frame of a workpiece.
+    slots:
+    - build_direction
+    - travel_direction
+    - step_over_direction
+    - frame_origin
+    - frame_definition_method
+    annotations:
+      term_file: workpiece_specimen
+
+  IntegratedSensor:
+    is_a: Device
+    class_uri: prov:Agent
+    mixins:
+    - CalibrationMixin
+    description: A sensor placed into a part during its manufacture (cast in, inserted during an AM build)
+      that stays part of it. Integration changes the sensor, so the calibration after integration is the
+      one that holds for its data.
+    slots:
+    - integration_route
+    - integrated_during
+    - sensor_location
+    - insulation_and_connection
+    - characteristics_before_integration
+    - characteristics_after_integration
+    - settling_cycles
+    slot_usage:
+      type:
+        range: DefinedTerm
+        inlined: true
+        bindings:
+        - range: DeviceKindEnum
+          binds_value_of: id
+          obligation_level: RECOMMENDED
+      id:
+        required: true
+      has_quantitative_attribute:
+        range: Quantity
+    broad_mappings:
+    - pmd:PMD_0000602
+    annotations:
+      catalogue_ids: SI19
+      term_file: workpiece_specimen
+
+  ExperimentalDesign:
+    is_a: Plan
+    class_uri: prov:Plan
+    description: An experimental design in the registry that links runs — design type, factors, levels,
+      responses and acceptance criterion.
+    slots:
+    - id
+    - design_type
+    - design_factors
+    - design_responses
+    - number_of_runs
+    - number_of_replicates
+    - acceptance_criterion
+    - process_window
+    slot_usage:
+      id:
+        required: true
+    broad_mappings:
+    - obo:IAO_0000104
+    annotations:
+      term_file: manufacturing_process
+
+  CalibrationMixin:
+    mixin: true
+    description: Calibration record of a device configuration (sensor, powder feeder, scanner).
+    slots:
+    - calibration_date
+    - calibration_method
+    - calibration_reference
+    - calibration_accuracy
+    - topography_calibration
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      term_file: process_monitoring
+
+  TopographyCalibration:
+    class_uri: dp_mse:TopographyCalibration
+    description: Inlined calibration record of an areal surface-topography instrument, held by CalibrationMixin.
+      Date, method and certificate reuse the CalibrationMixin terms.
+    slots:
+    - material_measure
+    - metrological_characteristics
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: TC50
+      term_file: metrology
+      mapping_note: PMDco calibration process
+
+  DatasetFusion:
+    class_uri: dp_mse:DatasetFusion
+    description: Inlined record of how a measured dataset was fused from several measurements, held by Derivation.
+      The method itself reuses derivation_method.
+    slots:
+    - source_datasets
+    - fusion_kind
+    - registration_procedure
+    - registration_residual
+    - overlap_rule
+    annotations:
+      catalogue_ids: O28
+      term_file: metrology
+      mapping_note: no PMDco class for data fusion
+
+  DesignFactor:
+    class_uri: dp_mse:DesignFactor
+    description: One varied setting of an experimental design, with its levels.
+    slots:
+    - factor_setting
+    - factor_levels
+    - factor_level_labels
+    annotations:
+      added_by: dp_mse extension 2026-12-09 [claude], see worklog E12
+
+enums:
+
+  AxisEnum:
+    description: Axis of the workpiece frame along which layers are stacked.
+    permissible_values:
+      x_axis:
+        description: Positive x axis of the workpiece or machine frame.
+      y_axis:
+        description: Positive y axis.
+      z_axis:
+        description: Positive z axis.
+      negative_x_axis:
+        description: Negative x axis.
+      negative_y_axis:
+        description: Negative y axis.
+      negative_z_axis:
+        description: Negative z axis.
+      other:
+        description: Another axis; describe it in frame_origin.
+
+  BaseOilEnum:
+    description: Base oil and, for greases, the thickener.
+    permissible_values:
+      mineral:
+        description: Mineral oil.
+      pao:
+        description: Polyalphaolefin.
+      pag:
+        description: Polyalkylene glycol.
+      ester:
+        description: Synthetic ester.
+      other:
+        description: Another base oil; name it in lubricant_designation.
+
+  BondTypeEnum:
+    description: Bonding mechanism found, with the evidence.
+    permissible_values:
+      metallurgical: {}
+      form_fit: {}
+      force_fit: {}
+
+  ChemicalElementEnum:
+    description: Chemical elements by symbol. Named compounds (e.g. oxides) go into compound_formula instead.
+    permissible_values:
+      H:
+        title: hydrogen
+      He:
+        title: helium
+      Li:
+        title: lithium
+      Be:
+        title: beryllium
+      B:
+        title: boron
+      C:
+        title: carbon
+      N:
+        title: nitrogen
+      O:
+        title: oxygen
+      F:
+        title: fluorine
+      Ne:
+        title: neon
+      Na:
+        title: sodium
+      Mg:
+        title: magnesium
+      Al:
+        title: aluminium
+      Si:
+        title: silicon
+      P:
+        title: phosphorus
+      S:
+        title: sulfur
+      Cl:
+        title: chlorine
+      Ar:
+        title: argon
+      K:
+        title: potassium
+      Ca:
+        title: calcium
+      Sc:
+        title: scandium
+      Ti:
+        title: titanium
+      V:
+        title: vanadium
+      Cr:
+        title: chromium
+      Mn:
+        title: manganese
+      Fe:
+        title: iron
+      Co:
+        title: cobalt
+      Ni:
+        title: nickel
+      Cu:
+        title: copper
+      Zn:
+        title: zinc
+      Ga:
+        title: gallium
+      Ge:
+        title: germanium
+      As:
+        title: arsenic
+      Se:
+        title: selenium
+      Br:
+        title: bromine
+      Kr:
+        title: krypton
+      Rb:
+        title: rubidium
+      Sr:
+        title: strontium
+      Y:
+        title: yttrium
+      Zr:
+        title: zirconium
+      Nb:
+        title: niobium
+      Mo:
+        title: molybdenum
+      Tc:
+        title: technetium
+      Ru:
+        title: ruthenium
+      Rh:
+        title: rhodium
+      Pd:
+        title: palladium
+      Ag:
+        title: silver
+      Cd:
+        title: cadmium
+      In:
+        title: indium
+      Sn:
+        title: tin
+      Sb:
+        title: antimony
+      Te:
+        title: tellurium
+      I:
+        title: iodine
+      Xe:
+        title: xenon
+      Cs:
+        title: caesium
+      Ba:
+        title: barium
+      La:
+        title: lanthanum
+      Ce:
+        title: cerium
+      Pr:
+        title: praseodymium
+      Nd:
+        title: neodymium
+      Pm:
+        title: promethium
+      Sm:
+        title: samarium
+      Eu:
+        title: europium
+      Gd:
+        title: gadolinium
+      Tb:
+        title: terbium
+      Dy:
+        title: dysprosium
+      Ho:
+        title: holmium
+      Er:
+        title: erbium
+      Tm:
+        title: thulium
+      Yb:
+        title: ytterbium
+      Lu:
+        title: lutetium
+      Hf:
+        title: hafnium
+      Ta:
+        title: tantalum
+      W:
+        title: tungsten
+      Re:
+        title: rhenium
+      Os:
+        title: osmium
+      Ir:
+        title: iridium
+      Pt:
+        title: platinum
+      Au:
+        title: gold
+      Hg:
+        title: mercury
+      Tl:
+        title: thallium
+      Pb:
+        title: lead
+      Bi:
+        title: bismuth
+      Po:
+        title: polonium
+      At:
+        title: astatine
+      Rn:
+        title: radon
+      Fr:
+        title: francium
+      Ra:
+        title: radium
+      Ac:
+        title: actinium
+      Th:
+        title: thorium
+      Pa:
+        title: protactinium
+      U:
+        title: uranium
+      Np:
+        title: neptunium
+      Pu:
+        title: plutonium
+      Am:
+        title: americium
+      Cm:
+        title: curium
+      Bk:
+        title: berkelium
+      Cf:
+        title: californium
+      Es:
+        title: einsteinium
+      Fm:
+        title: fermium
+      Md:
+        title: mendelevium
+      'No':
+        title: nobelium
+      Lr:
+        title: lawrencium
+      Rf:
+        title: rutherfordium
+      Db:
+        title: dubnium
+      Sg:
+        title: seaborgium
+      Bh:
+        title: bohrium
+      Hs:
+        title: hassium
+      Mt:
+        title: meitnerium
+      Ds:
+        title: darmstadtium
+      Rg:
+        title: roentgenium
+      Cn:
+        title: copernicium
+      Nh:
+        title: nihonium
+      Fl:
+        title: flerovium
+      Mc:
+        title: moscovium
+      Lv:
+        title: livermorium
+      Ts:
+        title: tennessine
+      Og:
+        title: oganesson
+
+  CompositionBasisEnum:
+    description: Whether the fraction is by mass, by atoms, by volume or by moles.
+    permissible_values:
+      mass_fraction:
+        description: By mass (wt%).
+      atomic_fraction:
+        description: By atoms (at%).
+      volume_fraction:
+        description: By volume (vol%).
+      molar_fraction:
+        description: By amount of substance (mol%).
+
+  CompositionSourceEnum:
+    description: Where the composition comes from.
+    permissible_values:
+      certificate:
+        description: From the inspection certificate of the lot.
+      specification:
+        description: From a standard or material specification.
+      nominal:
+        description: Nominal composition (e.g. catalogue value).
+      measured:
+        description: Measured on the lot or deposit.
+      designed:
+        description: Designed composition of a graded or mixed material.
+
+  DesignTypeEnum:
+    description: Type of design.
+    permissible_values:
+      full_factorial: {}
+      fractional_factorial: {}
+      taguchi_orthogonal_array: {}
+      central_composite: {}
+      one_factor_at_a_time: {}
+      screening: {}
+
+  DeviceKindEnum:
+    description: 'Kinds of machines, instruments, sensors and tools: values for the type of a Machine, Tool
+      or IntegratedSensor. The meaning of each value is a dp_MSE vocabulary IRI; the matching PMDco device
+      class is given as a mapping (manifest decision D7).'
+    permissible_values:
+      ded_machine:
+        description: A machine that carries out directed energy deposition (energy source, feedstock delivery
+          and motion system).
+        meaning: dp_mse_vocab:ded_machine
+        close_mappings:
+        - pmd:PMD_0000508
+        annotations:
+          catalogue_ids: D1
+          term_file: equipment
+          group: Device kinds
+      pbf_machine:
+        description: A machine for laser or electron-beam powder bed fusion (beam, scanner, build platform,
+          recoater, chamber).
+        meaning: dp_mse_vocab:pbf_machine
+        close_mappings:
+        - pmd:PMD_0000508
+        annotations:
+          catalogue_ids: D99
+          term_file: equipment
+          group: Device kinds
+      material_extrusion_printer:
+        description: FFF / FDM printer for polymer or metal-filled filament.
+        meaning: dp_mse_vocab:material_extrusion_printer
+        close_mappings:
+        - pmd:PMD_0000991
+        annotations:
+          catalogue_ids: D106
+          term_file: equipment
+          group: Device kinds
+      recoater:
+        description: Blade, brush, roller or rake that spreads each powder layer.
+        meaning: dp_mse_vocab:recoater
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D99, D100
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: recoater
+          pmdco_proposal_definition: A device that spreads a powder layer of defined thickness over the
+            build platform or the previously fused layer.
+      welding_power_source:
+        description: Power source that supplies and controls the arc of an arc process.
+        meaning: dp_mse_vocab:welding_power_source
+        broad_mappings:
+        - pmd:PMD_0001011
+        annotations:
+          catalogue_ids: D2
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: welding power source
+          pmdco_proposal_definition: A device that supplies the electrical energy for an arc welding or
+            arc deposition process and controls current and voltage of the arc.
+      laser_source:
+        description: Laser that delivers the beam for a laser process.
+        meaning: dp_mse_vocab:laser_source
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D58
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: laser source
+          pmdco_proposal_definition: A device that generates a laser beam and emits it through a fibre or
+            an optical path for use in a process.
+      laser_processing_head:
+        description: Optics that collimate and focus the beam onto the workpiece, often combined with the
+          powder or wire nozzle.
+        meaning: dp_mse_vocab:laser_processing_head
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D59
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: laser processing head
+          pmdco_proposal_definition: A device that collimates and focuses a laser beam onto a workpiece
+            and may carry a nozzle for powder, wire or gas.
+      wire_feeder:
+        description: Device that feeds the filler wire at a set speed.
+        meaning: dp_mse_vocab:wire_feeder
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D3
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: wire feeder
+          pmdco_proposal_definition: A device that feeds filler wire from a spool to the deposition zone
+            at a controlled speed.
+      welding_torch:
+        description: Torch of an arc process (GMAW, GTAW or plasma torch) with gas nozzle and contact tip
+          or electrode.
+        meaning: dp_mse_vocab:welding_torch
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D4
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: welding torch
+          pmdco_proposal_definition: A device that guides the electrode or filler wire and the shielding
+            gas to the arc and holds the arc at the workpiece; part of a welding device.
+      powder_feeder:
+        description: Device that meters powder into a carrier gas stream.
+        meaning: dp_mse_vocab:powder_feeder
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D60
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: powder feeder
+          pmdco_proposal_definition: A device that meters powder from a hopper into a carrier gas stream
+            at a controlled rate.
+      powder_nozzle:
+        description: Nozzle that delivers the powder stream (and gases) to the melt pool.
+        meaning: dp_mse_vocab:powder_nozzle
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D61
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: powder nozzle
+          pmdco_proposal_definition: A device that shapes and directs one or more powder streams, together
+            with gas, onto the deposition zone.
+      auxiliary_thermal_device:
+        description: Device that heats or cools the substrate or part during deposition (cooled plate, heater,
+          air nozzle, fins and fan).
+        meaning: dp_mse_vocab:auxiliary_thermal_device
+        broad_mappings:
+        - pmd:PMD_0000968
+        annotations:
+          catalogue_ids: D5
+          term_file: equipment
+          group: Device kinds
+      protective_enclosure:
+        description: Chamber, glove box or local shield that keeps the deposition zone under a controlled
+          atmosphere.
+        meaning: dp_mse_vocab:protective_enclosure
+        broad_mappings:
+        - pmd:PMD_0000633
+        annotations:
+          catalogue_ids: D6
+          term_file: equipment
+          group: Device kinds
+      thermocouple:
+        description: Thermocouple used to measure temperatures during the process or a test.
+        meaning: dp_mse_vocab:thermocouple
+        exact_mappings:
+        - pmd:PMD_0000983
+        annotations:
+          catalogue_ids: I8, TC14
+          term_file: equipment
+          group: Device kinds
+      pyrometer:
+        description: Non-contact temperature sensor measuring thermal radiation in one or two wavelength
+          bands.
+        meaning: dp_mse_vocab:pyrometer
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: I7, TC13
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: pyrometer
+          pmdco_proposal_definition: A device that determines the temperature of a surface from the thermal
+            radiation it emits in one or more wavelength bands.
+      thermographic_camera:
+        description: Camera that images thermal radiation for temperature fields (NIR, SWIR, MWIR).
+        meaning: dp_mse_vocab:thermographic_camera
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: I9, TC13, TC48, SM70
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: thermographic camera
+          pmdco_proposal_definition: A device that records spatially resolved thermal radiation from which
+            temperature fields can be derived after calibration.
+      process_camera:
+        description: Camera that images the melt pool, arc, droplets or plume (visible or near-infrared,
+          coaxial or paraxial).
+        meaning: dp_mse_vocab:process_camera
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: I12, I13, TC11
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: process camera
+          pmdco_proposal_definition: A device that records images of the process zone during a manufacturing
+            process.
+      profile_scanner:
+        description: Laser line scanner, structured-light or triangulation sensor for the geometry of layers
+          and parts.
+        meaning: dp_mse_vocab:profile_scanner
+        related_mappings:
+        - pmd:PMD_0000876
+        annotations:
+          catalogue_ids: I11, TC12
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: profile scanner
+          pmdco_proposal_definition: A device that measures surface profiles or point clouds of an object
+            by laser triangulation or structured light.
+      gas_analyser:
+        description: Analyser for O₂ or H₂O content of the build atmosphere.
+        meaning: dp_mse_vocab:gas_analyser
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: I15, TC16
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: gas analyser
+          pmdco_proposal_definition: A device that measures the content of a stated gas species, such as
+            oxygen or water vapour, in a gas atmosphere.
+      electrical_signal_acquisition_system:
+        description: Current and voltage sensors with oscilloscope or DAQ for arc signals.
+        meaning: dp_mse_vocab:electrical_signal_acquisition_system
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: I1, I2, TC15
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: electrical signal acquisition system
+          pmdco_proposal_definition: A device that converts electric current and voltage of a process into
+            sampled digital signals.
+      optical_emission_spectrometer:
+        description: Spectrometer recording the optical emission of the process zone or plume.
+        meaning: dp_mse_vocab:optical_emission_spectrometer
+        close_mappings:
+        - pmd:PMD_0000944
+        annotations:
+          catalogue_ids: I17
+          term_file: equipment
+          group: Device kinds
+      strain_gauge:
+        description: Strain gauge on, or embedded in, the substrate or part; also the rosettes of hole drilling
+          (glued foil or deposited thin film).
+        meaning: dp_mse_vocab:strain_gauge
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: I22, TC46, SI19
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: strain gauge
+          pmdco_proposal_definition: A device whose electrical resistance changes with the strain of the
+            surface it is bonded to or embedded in.
+      tensile_testing_machine:
+        description: Testing machine for tensile tests.
+        meaning: dp_mse_vocab:tensile_testing_machine
+        exact_mappings:
+        - pmd:PMD_0000973
+        annotations:
+          catalogue_ids: TC2
+          term_file: equipment
+          group: Device kinds
+      extensometer:
+        description: Device that measures the extension of a gauge length during a test.
+        meaning: dp_mse_vocab:extensometer
+        exact_mappings:
+        - pmd:PMD_0000636
+        annotations:
+          catalogue_ids: TC2
+          term_file: equipment
+          group: Device kinds
+      load_cell:
+        description: Force transducer of a testing machine.
+        meaning: dp_mse_vocab:load_cell
+        exact_mappings:
+        - pmd:PMD_0000820
+        annotations:
+          catalogue_ids: TC2
+          term_file: equipment
+          group: Device kinds
+      hardness_testing_machine:
+        description: Testing machine for indentation hardness.
+        meaning: dp_mse_vocab:hardness_testing_machine
+        exact_mappings:
+        - pmd:PMD_0000775
+        annotations:
+          catalogue_ids: TC3
+          term_file: equipment
+          group: Device kinds
+      fatigue_testing_machine:
+        description: Testing machine for cyclic loading (servo-hydraulic, resonant, electromechanical).
+        meaning: dp_mse_vocab:fatigue_testing_machine
+        exact_mappings:
+        - pmd:PMD_0000637
+        annotations:
+          catalogue_ids: TC4, TC22
+          term_file: equipment
+          group: Device kinds
+      dic_system:
+        description: Camera system and software for digital image correlation.
+        meaning: dp_mse_vocab:dic_system
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC25
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: digital image correlation system
+          pmdco_proposal_definition: A device that derives displacement and strain fields of a surface from
+            image sequences of a random speckle pattern.
+      scanning_electron_microscope:
+        description: Scanning electron microscope, with detectors for EDS or EBSD.
+        meaning: dp_mse_vocab:scanning_electron_microscope
+        exact_mappings:
+        - pmd:PMD_0000922
+        annotations:
+          catalogue_ids: TC6, TC7
+          term_file: equipment
+          group: Device kinds
+      optical_microscope:
+        description: Light microscope for metallography.
+        meaning: dp_mse_vocab:optical_microscope
+        exact_mappings:
+        - pmd:PMD_0000874
+        annotations:
+          catalogue_ids: TC5
+          term_file: equipment
+          group: Device kinds
+      x_ray_diffractometer:
+        description: Diffractometer for phase, texture or residual-stress analysis.
+        meaning: dp_mse_vocab:x_ray_diffractometer
+        exact_mappings:
+        - pmd:PMD_0001020
+        annotations:
+          catalogue_ids: TC8, TC18, TC45
+          term_file: equipment
+          group: Device kinds
+      ct_system:
+        description: X-ray computed tomography system.
+        meaning: dp_mse_vocab:ct_system
+        exact_mappings:
+        - pmd:PMD_0001022
+        annotations:
+          catalogue_ids: TC9, TC49
+          term_file: equipment
+          group: Device kinds
+      tribometer:
+        description: Wear and friction testing machine.
+        meaning: dp_mse_vocab:tribometer
+        close_mappings:
+        - pmd:PMD_0001009
+        annotations:
+          catalogue_ids: TC17
+          term_file: equipment
+          group: Device kinds
+      surface_profilometer:
+        description: Stylus or optical instrument for surface roughness.
+        meaning: dp_mse_vocab:surface_profilometer
+        exact_mappings:
+        - pmd:PMD_0000966
+        annotations:
+          catalogue_ids: TC21, TC49, TC50
+          term_file: equipment
+          group: Device kinds
+      caliper:
+        description: Hand-held instrument for specimen dimensions.
+        meaning: dp_mse_vocab:caliper
+        exact_mappings:
+        - pmd:PMD_0000544
+        annotations:
+          catalogue_ids: SM40
+          term_file: equipment
+          group: Device kinds
+      coordinate_measuring_machine:
+        description: Tactile or optical coordinate measuring machine.
+        meaning: dp_mse_vocab:coordinate_measuring_machine
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC19, TC49
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: coordinate measuring machine
+          pmdco_proposal_definition: A device that measures the coordinates of points on the surface of
+            an object with a probe moved in a defined reference frame.
+      composition_analyser:
+        description: Instrument for chemical composition (OES, ICP-OES, GDOES, XRF spectrometers; C/S and
+          O/N/H analysers).
+        meaning: dp_mse_vocab:composition_analyser
+        broad_mappings:
+        - pmd:PMD_0000944
+        annotations:
+          catalogue_ids: TC20
+          term_file: equipment
+          group: Device kinds
+      magnetometer:
+        description: Instrument for magnetic properties or ferromagnetic phase content (vibrating or spinner
+          magnetometer, Feritscope).
+        meaning: dp_mse_vocab:magnetometer
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC28, SM45
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: magnetometer
+          pmdco_proposal_definition: A device that measures the magnetic moment or the magnetic induction
+            of a sample.
+      potentiostat:
+        description: Instrument for electrochemical corrosion tests (polarisation, EIS).
+        meaning: dp_mse_vocab:potentiostat
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC24
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: potentiostat
+          pmdco_proposal_definition: A device that controls the potential of a working electrode against
+            a reference electrode and measures the resulting current.
+      differential_scanning_calorimeter:
+        description: Instrument for thermal analysis.
+        meaning: dp_mse_vocab:differential_scanning_calorimeter
+        exact_mappings:
+        - pmd:PMD_0000605
+        annotations:
+          catalogue_ids: TC29
+          term_file: equipment
+          group: Device kinds
+      furnace:
+        description: Furnace for heat treatment (tube, muffle, vacuum, resistance).
+        meaning: dp_mse_vocab:furnace
+        exact_mappings:
+        - pmd:PMD_0000655
+        annotations:
+          catalogue_ids: D96, D97, D107
+          term_file: equipment
+          group: Device kinds
+      cutting_device:
+        description: Device for specimen extraction (wire EDM, saw, water jet).
+        meaning: dp_mse_vocab:cutting_device
+        exact_mappings:
+        - pmd:PMD_0001998
+        annotations:
+          catalogue_ids: SI6
+          term_file: equipment
+          group: Device kinds
+      grinding_machine:
+        description: Grinding machine for specimen preparation.
+        meaning: dp_mse_vocab:grinding_machine
+        exact_mappings:
+        - pmd:PMD_0000667
+        annotations:
+          catalogue_ids: SI10
+          term_file: equipment
+          group: Device kinds
+      polishing_machine:
+        description: Polishing machine for specimen preparation.
+        meaning: dp_mse_vocab:polishing_machine
+        exact_mappings:
+        - pmd:PMD_0000886
+        annotations:
+          catalogue_ids: SI10
+          term_file: equipment
+          group: Device kinds
+      lathe:
+        description: Lathe for turning specimens or parts.
+        meaning: dp_mse_vocab:lathe
+        exact_mappings:
+        - pmd:PMD_0000818
+        annotations:
+          catalogue_ids: D98
+          term_file: equipment
+          group: Device kinds
+      milling_machine:
+        description: Milling machine for machining walls, specimens or substrates.
+        meaning: dp_mse_vocab:milling_machine
+        exact_mappings:
+        - pmd:PMD_0000859
+        annotations:
+          catalogue_ids: D98
+          term_file: equipment
+          group: Device kinds
+      powder_mixer:
+        description: Tumbler, mixer or ball mill for blending or milling powders.
+        meaning: dp_mse_vocab:powder_mixer
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D90
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: powder mixer
+          pmdco_proposal_definition: A device that blends or mills powders to a homogeneous mixture by rotating,
+            tumbling or impact.
+      sieve_shaker:
+        description: Device for sieving powder into size fractions.
+        meaning: dp_mse_vocab:sieve_shaker
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: D91
+          term_file: equipment
+          group: Device kinds
+          pmdco_proposal: sieve shaker
+          pmdco_proposal_definition: A device that separates a powder into size fractions by moving it over
+            a stack of sieves.
+      forming_press:
+        description: Extrusion or forging press.
+        meaning: dp_mse_vocab:forming_press
+        close_mappings:
+        - pmd:PMD_0000648
+        annotations:
+          catalogue_ids: D116, D117
+          term_file: hybrid_components
+          group: Hybrid process devices
+      induction_heater:
+        description: Induction heating unit for workpieces before forming or for hardening.
+        meaning: dp_mse_vocab:induction_heater
+        broad_mappings:
+        - pmd:PMD_0000968
+        annotations:
+          catalogue_ids: D117
+          term_file: hybrid_components
+          group: Hybrid process devices
+      component_test_rig:
+        description: Test rig for machine elements (bearing rig such as FE8, gear rig, radial-load rig).
+        meaning: dp_mse_vocab:component_test_rig
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC41, SM64
+          term_file: hybrid_components
+          group: Hybrid process devices
+      force_dynamometer:
+        description: Multi-component dynamometer under the workpiece or fixture, with its natural frequency
+          and threshold.
+        meaning: dp_mse_vocab:force_dynamometer
+        broad_mappings:
+        - pmd:PMD_0000820
+        annotations:
+          catalogue_ids: I25, TC36
+          term_file: machining
+          group: Machining devices
+          pmdco_proposal: force dynamometer
+          pmdco_proposal_definition: A load cell assembly that measures several force components acting
+            on a workpiece or fixture, usually with piezoelectric elements.
+      machine_integrated_force_sensor:
+        description: Strain gauges or piezo elements built into a machine component (spindle slide, fixture),
+          calibrated against a reference force sensor.
+        meaning: dp_mse_vocab:machine_integrated_force_sensor
+        broad_mappings:
+        - pmd:PMD_0000820
+        annotations:
+          catalogue_ids: I25
+          term_file: machining
+          group: Machining devices
+      tool_grinder:
+        description: CNC tool grinding machine.
+        meaning: dp_mse_vocab:tool_grinder
+        broad_mappings:
+        - pmd:PMD_0000667
+        annotations:
+          catalogue_ids: D123
+          term_file: machining
+          group: Machining devices
+      tool_measuring_machine:
+        description: Optical or tactile machine measuring the geometry of cutting edges.
+        meaning: dp_mse_vocab:tool_measuring_machine
+        annotations:
+          catalogue_ids: D124
+          term_file: machining
+          group: Machining devices
+      touch_probe:
+        description: Tactile probe in a machine tool, used to align parts and measure shape offsets.
+        meaning: dp_mse_vocab:touch_probe
+        annotations:
+          catalogue_ids: SM5, D52
+          term_file: machining
+          group: Machining devices
+      twin_disk_test_rig:
+        description: Twin-disk machine for rolling–sliding contacts (traction curves, scuffing, model of
+          gear contacts).
+        meaning: dp_mse_vocab:twin_disk_test_rig
+        related_mappings:
+        - pmd:PMD_0001009
+        annotations:
+          catalogue_ids: TC17
+          term_file: tribology
+          group: Tribology devices
+      optical_tribometer:
+        description: Ball- or disk-on-glass tribometer measuring film thickness by thin-film colorimetric
+          interferometry.
+        meaning: dp_mse_vocab:optical_tribometer
+        related_mappings:
+        - pmd:PMD_0001009
+        annotations:
+          catalogue_ids: TC17, SM66
+          term_file: tribology
+          group: Tribology devices
+      precision_balance:
+        description: Balance for gravimetric wear, with readability and repeatability.
+        meaning: dp_mse_vocab:precision_balance
+        annotations:
+          catalogue_ids: SM65, TC44
+          term_file: tribology
+          group: Tribology devices
+      scanning_acoustic_microscope:
+        description: Ultrasonic microscope (pulse-echo) for subsurface defects and bonds, with transducer
+          frequency, focal distance and detection limit.
+        meaning: dp_mse_vocab:scanning_acoustic_microscope
+        broad_mappings:
+        - pmd:PMD_0000855
+        annotations:
+          catalogue_ids: TC9, SM12
+          term_file: tribology
+          group: Tribology devices
+      fringe_projection_system:
+        description: Structured-light 3D sensor with a projector and one or more cameras.
+        meaning: dp_mse_vocab:fringe_projection_system
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC12, TC48
+          term_file: metrology
+          group: Metrology devices
+          pmdco_proposal: fringe projection system
+          pmdco_proposal_definition: A device that projects sequences of fringe patterns onto an object
+            and computes its surface coordinates by triangulation from camera images.
+      measuring_endoscope:
+        description: Rigid or fibre-optic endoscope with structured-light 3D measurement for confined spaces
+          (forming tools, turbine blades).
+        meaning: dp_mse_vocab:measuring_endoscope
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC12
+          term_file: metrology
+          group: Metrology devices
+          pmdco_proposal: measuring endoscope
+          pmdco_proposal_definition: A device with a slender probe that guides projected patterns and images
+            through optics or fibre bundles, so that inaccessible surfaces can be measured in three dimensions.
+      focus_variation_microscope:
+        description: Optical topography instrument that finds the height of each point from the sharpest
+          focus in a vertical scan.
+        meaning: dp_mse_vocab:focus_variation_microscope
+        broad_mappings:
+        - pmd:PMD_0000966
+        annotations:
+          catalogue_ids: TC21, TC50
+          term_file: metrology
+          group: Metrology devices
+      confocal_microscope:
+        description: Confocal (laser-scanning or spinning-disk) microscope used for areal topography.
+        meaning: dp_mse_vocab:confocal_microscope
+        broad_mappings:
+        - pmd:PMD_0000966
+        annotations:
+          catalogue_ids: TC21, TC50
+          term_file: metrology
+          group: Metrology devices
+      coherence_scanning_interferometer:
+        description: White-light interferometer that finds surface heights from the coherence peak during
+          a vertical scan.
+        meaning: dp_mse_vocab:coherence_scanning_interferometer
+        broad_mappings:
+        - pmd:PMD_0000876
+        annotations:
+          catalogue_ids: TC50
+          term_file: metrology
+          group: Metrology devices
+      atomic_force_microscope:
+        description: Atomic force microscope, here as reference instrument for topography calibration.
+        meaning: dp_mse_vocab:atomic_force_microscope
+        exact_mappings:
+        - pmd:PMD_0000525
+        annotations:
+          catalogue_ids: TC50
+          term_file: metrology
+          group: Metrology devices
+      energy_dispersive_detector:
+        description: Semiconductor detector resolving photon energy (e.g. LN₂-cooled Ge), with energy resolution
+          and dead time.
+        meaning: dp_mse_vocab:energy_dispersive_detector
+        broad_mappings:
+        - pmd:PMD_0000602
+        annotations:
+          catalogue_ids: TC45
+          term_file: residual_stress
+          group: Residual-stress devices
+          pmdco_proposal: energy-dispersive X-ray detector
+          pmdco_proposal_definition: A device that counts X-ray photons and measures the energy of each,
+            so that a whole diffraction or fluorescence spectrum is recorded at once.
+      hole_drilling_device:
+        description: Device for incremental hole drilling with a high-speed cutter and depth control.
+        meaning: dp_mse_vocab:hole_drilling_device
+        broad_mappings:
+        - pmd:PMD_0000615
+        annotations:
+          catalogue_ids: TC46
+          term_file: residual_stress
+          group: Residual-stress devices
+      fib_sem_dual_beam:
+        description: Scanning electron microscope with a focused ion beam column for milling.
+        meaning: dp_mse_vocab:fib_sem_dual_beam
+        broad_mappings:
+        - pmd:PMD_0000624
+        annotations:
+          catalogue_ids: TC47
+          term_file: residual_stress
+          group: Residual-stress devices
+          pmdco_proposal: focused ion beam microscope
+          pmdco_proposal_definition: An electron microscope with an additional focused ion beam column that
+            removes material at defined positions while the electron beam images the surface.
+      deep_rolling_tool:
+        description: Hydrostatic or mechanical rolling tool with balls or rollers, mounted on a lathe or
+          machining centre.
+        meaning: dp_mse_vocab:deep_rolling_tool
+        annotations:
+          catalogue_ids: D120
+          term_file: residual_stress
+          group: Residual-stress devices
+
+  EnclosureKindEnum:
+    description: Kind of protective enclosure.
+    permissible_values:
+      closed_chamber: {}
+      glove_box:
+        description: Glove box with gas purification.
+      local_shield: {}
+      vacuum_chamber: {}
+
+  EquipmentAttributeTypeEnum:
+    description: 'Types for the generic attributes of a Machine, Tool or IntegratedSensor and of their device
+      configurations: technical data and set-up values of the device, not settings of the process. A generic
+      attribute states its type as `type: {id: dp_mse_vocab:<value>}`.'
+    permissible_values:
+      number_of_axes:
+        description: Number of controlled motion axes of the deposition system, including positioner axes.
+        meaning: dp_mse_vocab:number_of_axes
+        annotations:
+          catalogue_ids: D1
+          term_file: equipment
+          group: Equipment technical data
+          value_range: integer
+      motion_system_kind:
+        description: Kind of motion system (articulated robot, gantry, CNC table, hybrid machine) and whether
+          the head or the table moves.
+        meaning: dp_mse_vocab:motion_system_kind
+        annotations:
+          catalogue_ids: D1
+          term_file: equipment
+          group: Equipment technical data
+          value_range: MotionSystemEnum
+          value_enum: MotionSystemEnum
+      positioning_accuracy:
+        description: Stated positioning accuracy or repeatability of the motion system.
+        meaning: dp_mse_vocab:positioning_accuracy
+        related_mappings:
+        - pmd:PMD_0001036
+        annotations:
+          catalogue_ids: D9
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      maximum_axis_acceleration:
+        description: Maximum acceleration of a motion axis, which limits the actual speed at corners and
+          path ends.
+        meaning: dp_mse_vocab:maximum_axis_acceleration
+        annotations:
+          catalogue_ids: D9
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: mm/s²
+          ucum_code: mm/s2
+      laser_source_type:
+        description: Kind of laser source (fibre, disc, diode, lamp- or diode-pumped Nd:YAG, CO₂).
+        meaning: dp_mse_vocab:laser_source_type
+        annotations:
+          catalogue_ids: D58
+          term_file: equipment
+          group: Equipment technical data
+          value_range: LaserSourceTypeEnum
+          value_enum: LaserSourceTypeEnum
+      laser_wavelength:
+        description: Emission wavelength of the laser source.
+        meaning: dp_mse_vocab:laser_wavelength
+        close_mappings:
+        - pmd:PMD_0080065
+        annotations:
+          catalogue_ids: D58
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: nm
+          ucum_code: nm
+      maximum_laser_power:
+        description: Maximum output power of the laser source.
+        meaning: dp_mse_vocab:maximum_laser_power
+        broad_mappings:
+        - pmd:PMD_0080016
+        annotations:
+          catalogue_ids: D58
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: W
+          ucum_code: W
+      laser_operation_mode:
+        description: Whether the source emits continuously (CW) or in pulses.
+        meaning: dp_mse_vocab:laser_operation_mode
+        annotations:
+          catalogue_ids: D58, D71
+          term_file: equipment
+          group: Equipment technical data
+          value_range: LaserOperationModeEnum
+          value_enum: LaserOperationModeEnum
+      fibre_core_diameter:
+        description: Core diameter of the transport fibre of the laser.
+        meaning: dp_mse_vocab:fibre_core_diameter
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D58, D59
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      beam_parameter_product:
+        description: Beam quality of the laser as beam parameter product (or M²).
+        meaning: dp_mse_vocab:beam_parameter_product
+        broad_mappings:
+        - pmd:PMD_0000877
+        annotations:
+          catalogue_ids: D58
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: mm·mrad
+          ucum_code: mm.mrad
+          pmdco_proposal: beam parameter product
+          pmdco_proposal_definition: An optical property of a laser beam that is the product of its waist
+            radius and its far-field half divergence angle and characterises how well the beam can be focused.
+      focal_length:
+        description: Focal length of the focusing optics of the processing head.
+        meaning: dp_mse_vocab:focal_length
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: D59
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+          pmdco_proposal: focal length
+          pmdco_proposal_definition: A length of an optical system between its principal plane and the focal
+            point for a collimated incident beam.
+      collimator_focal_length:
+        description: Focal length of the collimating optics; with the fibre core and the focal length it
+          sets the spot size at focus.
+        meaning: dp_mse_vocab:collimator_focal_length
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: D59
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      powder_feeder_principle:
+        description: Feeding principle of the powder feeder (rotating disc, scraper, vibrating, fluidised
+          bed, impeller, screw, multi-cylinder).
+        meaning: dp_mse_vocab:powder_feeder_principle
+        annotations:
+          catalogue_ids: D60
+          term_file: equipment
+          group: Equipment technical data
+          value_range: FeederPrincipleEnum
+          value_enum: FeederPrincipleEnum
+      number_of_hoppers:
+        description: Number of independent powder hoppers or feeders that can be used in one build.
+        meaning: dp_mse_vocab:number_of_hoppers
+        annotations:
+          catalogue_ids: D60
+          term_file: equipment
+          group: Equipment technical data
+          value_range: integer
+      feeder_resolution:
+        description: Smallest settable step of the feeder setpoint, in device units (e.g. 0.01 r/min).
+        meaning: dp_mse_vocab:feeder_resolution
+        annotations:
+          catalogue_ids: D60
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+      nozzle_type:
+        description: Kind of powder nozzle (lateral, continuous coaxial, discrete coaxial).
+        meaning: dp_mse_vocab:nozzle_type
+        annotations:
+          catalogue_ids: D61
+          term_file: equipment
+          group: Equipment technical data
+          value_range: NozzleTypeEnum
+          value_enum: NozzleTypeEnum
+      number_of_powder_jets:
+        description: Number of powder jets of a discrete coaxial nozzle (3, 4, 6).
+        meaning: dp_mse_vocab:number_of_powder_jets
+        annotations:
+          catalogue_ids: D61
+          term_file: equipment
+          group: Equipment technical data
+          value_range: integer
+      nozzle_orifice_diameter:
+        description: Inner diameter of the gas nozzle or of a powder jet.
+        meaning: dp_mse_vocab:nozzle_orifice_diameter
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D4, D61, D108
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      jet_angle:
+        description: Angle of the powder jets (or of a lateral nozzle) to the beam axis.
+        meaning: dp_mse_vocab:jet_angle
+        broad_mappings:
+        - pmd:PMD_0001035
+        annotations:
+          catalogue_ids: D61
+          term_file: equipment
+          group: Equipment technical data
+          value_range: Quantity
+          typical_unit: °
+          ucum_code: deg
+      nozzle_material:
+        description: Material of the nozzle or its tips (copper, ceramic).
+        meaning: dp_mse_vocab:nozzle_material
+        related_mappings:
+        - pmd:PMD_0000000
+        annotations:
+          catalogue_ids: D61
+          term_file: equipment
+          group: Equipment technical data
+          value_range: string
+      power_source_characteristic:
+        description: Static characteristic and control of the welding power source (constant voltage, constant
+          current, digitally controlled).
+        meaning: dp_mse_vocab:power_source_characteristic
+        annotations:
+          catalogue_ids: D65
+          term_file: equipment
+          group: Equipment technical data
+          value_range: PowerSourceCharacteristicEnum
+          value_enum: PowerSourceCharacteristicEnum
+      enclosure_kind:
+        description: Kind of protective enclosure (closed chamber, glove box with gas purification, local
+          shield, vacuum chamber).
+        meaning: dp_mse_vocab:enclosure_kind
+        broad_mappings:
+        - pmd:PMD_0000633
+        annotations:
+          catalogue_ids: D6
+          term_file: equipment
+          group: Equipment technical data
+          value_range: EnclosureKindEnum
+          value_enum: EnclosureKindEnum
+      build_volume:
+        description: Usable build volume or platform size.
+        meaning: dp_mse_vocab:build_volume
+        broad_mappings:
+        - pmd:PMD_0020150
+        annotations:
+          catalogue_ids: D99
+          term_file: pbf_procedure
+          group: PBF equipment data
+          value_range: Quantity
+          typical_unit: mm³ (or L × W × H)
+          ucum_code: mm3
+      number_of_energy_beams:
+        description: Number of lasers or beams that can expose simultaneously.
+        meaning: dp_mse_vocab:number_of_energy_beams
+        annotations:
+          catalogue_ids: D99
+          term_file: pbf_procedure
+          group: PBF equipment data
+          value_range: integer
+      minimum_platform_step:
+        description: Smallest step of the build platform (and positioning resolution of the beam).
+        meaning: dp_mse_vocab:minimum_platform_step
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: D99, D9
+          term_file: pbf_procedure
+          group: PBF equipment data
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      recoater_kind:
+        description: Kind of recoater (hard blade, soft blade, brush, roller, rake) and powder supply (dosing
+          piston, hopper).
+        meaning: dp_mse_vocab:recoater_kind
+        annotations:
+          catalogue_ids: D99
+          term_file: pbf_procedure
+          group: PBF equipment data
+          value_range: RecoaterKindEnum
+          value_enum: RecoaterKindEnum
+      gauge_factor:
+        description: Relative change of the electrical resistance of a strain gauge per unit strain.
+        meaning: dp_mse_vocab:gauge_factor
+        annotations:
+          catalogue_ids: SI19
+          term_file: workpiece_specimen
+          group: Integrated sensor characteristics
+          value_range: Quantity
+      temperature_coefficient_of_resistance:
+        description: Relative change of electrical resistance per kelvin at a stated reference temperature.
+        meaning: dp_mse_vocab:temperature_coefficient_of_resistance
+        annotations:
+          catalogue_ids: SI19
+          term_file: workpiece_specimen
+          group: Integrated sensor characteristics
+          value_range: Quantity
+          typical_unit: 1/K
+          ucum_code: /K
+
+      tool_overhang_length:
+        description: Length by which a tool, such as a boring bar, projects from its clamping. It governs the
+          stiffness of the set-up, and with it vibration and chatter.
+        meaning: dp_mse_vocab:tool_overhang_length
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          group: DeviceConfiguration
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+  EventTypeEnum:
+    description: Kind of event.
+    permissible_values:
+      abort: {}
+      pause: {}
+      parameter_change: {}
+      z_correction: {}
+      operator_decision: {}
+      tool_change: {}
+      powder_change: {}
+      sensor_failure: {}
+      data_excluded:
+        description: A segment of the recorded data is excluded from evaluation.
+      monitoring_alarm:
+        description: An alarm raised by statistical monitoring.
+
+  FeederPrincipleEnum:
+    description: Feeding principle of the powder feeder.
+    permissible_values:
+      rotating_disc: {}
+      scraper: {}
+      vibrating: {}
+      fluidised_bed: {}
+      impeller: {}
+      screw: {}
+      multi_cylinder: {}
+
+  FeedstockFormEnum:
+    description: Physical form of the lot.
+    permissible_values:
+      wire: {}
+      powder: {}
+      strip: {}
+      sheet: {}
+      plate: {}
+      bar: {}
+      insert: {}
+
+  FractionQualifierEnum:
+    description: Qualifier of the stated value.
+    permissible_values:
+      exact:
+        description: The stated value itself.
+      maximum:
+        description: Upper limit (e.g. "max. 0.03").
+      minimum:
+        description: Lower limit.
+      balance:
+        description: Remainder ("Bal.").
+      range:
+        description: A range; give lower_bound and upper_bound in the fraction.
+
+  FrameMethodEnum:
+    description: How the frame was set.
+    permissible_values:
+      machine_axes: {}
+      fixture: {}
+      measured_base_plane: {}
+
+  IntegrationRouteEnum:
+    description: Ways a sensor gets into or onto a part during its manufacture.
+    permissible_values:
+      cast_in:
+        description: Sensor placed in the mould and enclosed by the melt (gravity or high-pressure die casting).
+        meaning: dp_mse_vocab:cast_in
+        annotations:
+          catalogue_ids: SI19
+          term_file: workpiece_specimen
+          group: Integration routes
+      inserted_during_build:
+        description: Build interrupted, sensor placed into a pocket or onto the last layer, then built over.
+        meaning: dp_mse_vocab:inserted_during_build
+        annotations:
+          catalogue_ids: SI19, D89
+          term_file: workpiece_specimen
+          group: Integration routes
+      applied_to_surface:
+        description: Sensor bonded or deposited onto a surface of the part (e.g. a glued foil strain gauge),
+          possibly under a protective layer; exposed to the surroundings.
+        meaning: dp_mse_vocab:applied_to_surface
+        annotations:
+          catalogue_ids: SI19
+          term_file: workpiece_specimen
+          group: Integration routes
+
+  InvestigatedPropertyEnum:
+    description: 'Properties whose values a dataset contains: values for investigated_property of a ProcessMonitoring,
+      Characterization or Simulation. They name the property only; the values themselves are the data. The
+      annotation "group" names the topic of each value.'
+    permissible_values:
+      measured_strut_thickness:
+        description: Measured strut or wall thickness (mean and distribution, method).
+        meaning: dp_mse_vocab:measured_strut_thickness
+        broad_mappings:
+        - pmd:PMD_0050153
+        annotations:
+          catalogue_ids: SM59
+          term_file: cellular_structures
+          group: Cellular properties
+      measured_pore_size:
+        description: Measured pore size (mean and distribution, method).
+        meaning: dp_mse_vocab:measured_pore_size
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: SM59
+          term_file: cellular_structures
+          group: Cellular properties
+      cell_anisotropy_ratio:
+        description: Ratio of cell dimensions in the principal directions.
+        meaning: dp_mse_vocab:cell_anisotropy_ratio
+        annotations:
+          catalogue_ids: SM59
+          term_file: cellular_structures
+          group: Cellular properties
+      first_maximum_compressive_strength:
+        description: First local maximum of the compressive stress–strain curve.
+        meaning: dp_mse_vocab:first_maximum_compressive_strength
+        close_mappings:
+        - mech:MECH_0000067
+        annotations:
+          catalogue_ids: SM60
+          term_file: cellular_structures
+          group: Cellular properties
+      plateau_stress:
+        description: Mean compressive stress over the plateau strain window (e.g. 20–40 %).
+        meaning: dp_mse_vocab:plateau_stress
+        broad_mappings:
+        - pmd:PMD_0080108
+        annotations:
+          catalogue_ids: SM60
+          term_file: cellular_structures
+          group: Cellular properties
+      densification_strain:
+        description: Strain at the onset of densification.
+        meaning: dp_mse_vocab:densification_strain
+        broad_mappings:
+        - pmd:PMD_0080029
+        annotations:
+          catalogue_ids: SM60
+          term_file: cellular_structures
+          group: Cellular properties
+      energy_absorption:
+        description: Energy absorbed per volume up to a stated strain.
+        meaning: dp_mse_vocab:energy_absorption
+        broad_mappings:
+        - pmd:PMD_0020142
+        annotations:
+          catalogue_ids: SM60
+          term_file: cellular_structures
+          group: Cellular properties
+      elastic_gradient:
+        description: Slope of the stress–strain curve between two stated stress levels (e.g. σ20 and σ70),
+          the quasi-elastic modulus of a cellular material.
+        meaning: dp_mse_vocab:elastic_gradient
+        broad_mappings:
+        - pmd:PMD_0000618
+        annotations:
+          catalogue_ids: SM60
+          term_file: cellular_structures
+          group: Cellular properties
+      sound_absorption_coefficient:
+        description: Sound absorption coefficient over frequency.
+        meaning: dp_mse_vocab:sound_absorption_coefficient
+        close_mappings:
+        - pmd:PMD_0000505
+        annotations:
+          catalogue_ids: SM61
+          term_file: cellular_structures
+          group: Cellular properties
+      static_flow_resistivity:
+        description: Resistance of the porous material to a steady air flow per thickness.
+        meaning: dp_mse_vocab:static_flow_resistivity
+        annotations:
+          catalogue_ids: SM61
+          term_file: cellular_structures
+          group: Cellular properties
+      strut_tensile_strength:
+        description: Tensile strength of individual struts extracted from a foam or lattice.
+        meaning: dp_mse_vocab:strut_tensile_strength
+        broad_mappings:
+        - tto:TTO_0000053
+        annotations:
+          catalogue_ids: SM62
+          term_file: cellular_structures
+          group: Cellular properties
+      push_out_bond_strength:
+        description: Bond strength from a push-out test over the whole cross-section.
+        meaning: dp_mse_vocab:push_out_bond_strength
+        broad_mappings:
+        - pmd:PMD_0000952
+        annotations:
+          catalogue_ids: SM63
+          term_file: hybrid_components
+          group: Joining-zone and component properties
+      interface_shear_strength:
+        description: Shear strength of the interface from a shear-compression test on segments.
+        meaning: dp_mse_vocab:interface_shear_strength
+        broad_mappings:
+        - pmd:PMD_0000952
+        annotations:
+          catalogue_ids: SM63
+          term_file: hybrid_components
+          group: Joining-zone and component properties
+      intermetallic_layer_thickness:
+        description: Thickness of intermetallic phases in the joining zone, with the phases identified.
+        meaning: dp_mse_vocab:intermetallic_layer_thickness
+        broad_mappings:
+        - pmd:PMD_0050153
+        annotations:
+          catalogue_ids: SM63
+          term_file: hybrid_components
+          group: Joining-zone and component properties
+      bearing_fatigue_life:
+        description: Number of cycles or hours to failure of a bearing in a component test.
+        meaning: dp_mse_vocab:bearing_fatigue_life
+        broad_mappings:
+        - mech:MECH_0000049
+        annotations:
+          catalogue_ids: SM64
+          term_file: hybrid_components
+          group: Joining-zone and component properties
+      fixture_force:
+        description: Force measured between fixture and machine table during machining.
+        meaning: dp_mse_vocab:fixture_force
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: I25
+          term_file: machining
+          group: Machining signals and machinability quantities
+      spindle_power:
+        description: Spindle or cutting power, measured or derived from force and cutting speed.
+        meaning: dp_mse_vocab:spindle_power
+        annotations:
+          catalogue_ids: I25
+          term_file: machining
+          group: Machining signals and machinability quantities
+      tool_deflection:
+        description: Deflection of the tool under the process forces, measured or derived from force and
+          tool stiffness (value role derived).
+        meaning: dp_mse_vocab:tool_deflection
+        annotations:
+          catalogue_ids: I25, O25
+          term_file: machining
+          group: Machining signals and machinability quantities
+      heat_partition:
+        description: Share of the dissipated power that enters the workpiece (rather than chip and tool),
+          from the temperature rise and mass of the part.
+        meaning: dp_mse_vocab:heat_partition
+        annotations:
+          catalogue_ids: I25, O26
+          term_file: machining
+          group: Machining signals and machinability quantities
+      specific_grinding_force:
+        description: Normal and tangential grinding force per unit width of contact (N/mm).
+        meaning: dp_mse_vocab:specific_grinding_force
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: SM57
+          term_file: machining
+          group: Machining signals and machinability quantities
+      burr_formation:
+        description: Burr type, size or class along a machined edge, with the classification method.
+        meaning: dp_mse_vocab:burr_formation
+        annotations:
+          catalogue_ids: SM57
+          term_file: machining
+          group: Machining signals and machinability quantities
+      tool_wear:
+        description: Wear of the cutting tool (flank wear width, edge rounding, built-up edge; images before
+          and after), with the cleaning before imaging.
+        meaning: dp_mse_vocab:tool_wear
+        related_mappings:
+        - pmd:PMD_0080134
+        annotations:
+          catalogue_ids: SM57
+          term_file: machining
+          group: Machining signals and machinability quantities
+      mass_loss:
+        description: Net mass change of a part by weighing before and after the test.
+        meaning: dp_mse_vocab:mass_loss
+        broad_mappings:
+        - pmd:PMD_0020133
+        annotations:
+          catalogue_ids: SM65
+          term_file: tribology
+          group: Tribological and sealing quantities
+      planimetric_wear:
+        description: Area between the new and the worn profile of a part.
+        meaning: dp_mse_vocab:planimetric_wear
+        broad_mappings:
+        - pmd:PMD_0080019
+        annotations:
+          catalogue_ids: SM65
+          term_file: tribology
+          group: Tribological and sealing quantities
+      wear_volume:
+        description: Volume of removed material, from scar diameter, profiles or a CAD reconstruction.
+        meaning: dp_mse_vocab:wear_volume
+        broad_mappings:
+        - pmd:PMD_0020150
+        annotations:
+          catalogue_ids: SM65
+          term_file: tribology
+          group: Tribological and sealing quantities
+      wear_depth:
+        description: Depth of the wear track or step.
+        meaning: dp_mse_vocab:wear_depth
+        broad_mappings:
+        - pmd:PMD_0001046
+        annotations:
+          catalogue_ids: SM65
+          term_file: tribology
+          group: Tribological and sealing quantities
+      specific_wear_coefficient:
+        description: Wear volume per normal load and sliding distance (Archard), in mm³/(N·m).
+        meaning: dp_mse_vocab:specific_wear_coefficient
+        related_mappings:
+        - pmd:PMD_0080134
+        annotations:
+          catalogue_ids: SM65
+          term_file: tribology
+          group: Tribological and sealing quantities
+      friction_torque:
+        description: Friction torque of a bearing, seal or gear stage.
+        meaning: dp_mse_vocab:friction_torque
+        annotations:
+          catalogue_ids: SM66
+          term_file: tribology
+          group: Tribological and sealing quantities
+      lubricant_film_thickness:
+        description: Thickness of the lubricant film in the contact (central or minimum), measured by interferometry
+          or calculated.
+        meaning: dp_mse_vocab:lubricant_film_thickness
+        broad_mappings:
+        - pmd:PMD_0050153
+        annotations:
+          catalogue_ids: SM66
+          term_file: tribology
+          group: Tribological and sealing quantities
+      film_parameter:
+        description: Ratio of film thickness to composite roughness (λ); value role derived, with the inputs.
+        meaning: dp_mse_vocab:film_parameter
+        annotations:
+          catalogue_ids: SM66, O24
+          term_file: tribology
+          group: Tribological and sealing quantities
+      viscosity_ratio:
+        description: Ratio of actual to reference kinematic viscosity (κ) in rolling bearings; value role
+          derived.
+        meaning: dp_mse_vocab:viscosity_ratio
+        annotations:
+          catalogue_ids: SM66, O24
+          term_file: tribology
+          group: Tribological and sealing quantities
+      bulk_temperature:
+        description: Temperature of a test part below its running surface (e.g. 5 mm by Pt100).
+        meaning: dp_mse_vocab:bulk_temperature
+        broad_mappings:
+        - pmd:PMD_0000967
+        annotations:
+          catalogue_ids: SM66
+          term_file: tribology
+          group: Tribological and sealing quantities
+      leakage_mass:
+        description: Mass of lubricant leaked through a seal during a test, collected and weighed.
+        meaning: dp_mse_vocab:leakage_mass
+        broad_mappings:
+        - pmd:PMD_0020133
+        annotations:
+          catalogue_ids: SM67
+          term_file: tribology
+          group: Tribological and sealing quantities
+      reverse_pumping_rate:
+        description: Rate at which a seal pumps lubricant back to the oil side; value role derived from
+          the pressure gradient.
+        meaning: dp_mse_vocab:reverse_pumping_rate
+        annotations:
+          catalogue_ids: SM67
+          term_file: tribology
+          group: Tribological and sealing quantities
+      seal_radial_force:
+        description: Radial force of a seal lip on the shaft.
+        meaning: dp_mse_vocab:seal_radial_force
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: SM67
+          term_file: tribology
+          group: Tribological and sealing quantities
+      seal_contact_width:
+        description: Axial width of the contact between sealing lip and shaft.
+        meaning: dp_mse_vocab:seal_contact_width
+        broad_mappings:
+        - pmd:PMD_0050154
+        annotations:
+          catalogue_ids: SM67
+          term_file: tribology
+          group: Tribological and sealing quantities
+      sealing_edge_angle:
+        description: Contact angle of the sealing lip on the air or oil side.
+        meaning: dp_mse_vocab:sealing_edge_angle
+        related_mappings:
+        - pmd:PMD_0080095
+        annotations:
+          catalogue_ids: SM67
+          term_file: tribology
+          group: Tribological and sealing quantities
+      arc_current_actual:
+        description: Measured arc current (signal and its summaries).
+        meaning: dp_mse_vocab:arc_current_actual
+        close_mappings:
+        - pmd:PMD_0080012
+        annotations:
+          catalogue_ids: I1
+          term_file: process_monitoring
+          group: Monitored properties
+      arc_voltage_actual:
+        description: Measured arc voltage at stated measuring points.
+        meaning: dp_mse_vocab:arc_voltage_actual
+        close_mappings:
+        - pmd:PMD_0000619
+        annotations:
+          catalogue_ids: I2
+          term_file: process_monitoring
+          group: Monitored properties
+      process_stability_indicator:
+        description: Indicators of arc or process stability (short circuits, extinctions, voltage peaks,
+          droplet frequency, probability densities).
+        meaning: dp_mse_vocab:process_stability_indicator
+        annotations:
+          catalogue_ids: I3
+          term_file: process_monitoring
+          group: Monitored properties
+      wire_feed_speed_actual:
+        description: Measured wire feed speed.
+        meaning: dp_mse_vocab:wire_feed_speed_actual
+        broad_mappings:
+        - pmd:PMD_0080011
+        annotations:
+          catalogue_ids: I4
+          term_file: process_monitoring
+          group: Monitored properties
+      machine_position:
+        description: Axis or robot positions (and orientation) over time.
+        meaning: dp_mse_vocab:machine_position
+        related_mappings:
+        - obo:BFO_0000006
+        annotations:
+          catalogue_ids: I5
+          term_file: process_monitoring
+          group: Monitored properties
+      travel_speed_actual:
+        description: Measured travel or beam speed.
+        meaning: dp_mse_vocab:travel_speed_actual
+        broad_mappings:
+        - pmd:PMD_0080011
+        annotations:
+          catalogue_ids: I6
+          term_file: process_monitoring
+          group: Monitored properties
+      surface_temperature:
+        description: Temperature of the deposit or melt-pool surface by pyrometer, IR thermometer or contact
+          thermometer.
+        meaning: dp_mse_vocab:surface_temperature
+        close_mappings:
+        - pmd:PMD_0000967
+        annotations:
+          catalogue_ids: I7
+          term_file: process_monitoring
+          group: Monitored properties
+      thermocouple_temperature:
+        description: Temperature at a thermocouple position on the substrate or inside the part.
+        meaning: dp_mse_vocab:thermocouple_temperature
+        close_mappings:
+        - pmd:PMD_0000967
+        annotations:
+          catalogue_ids: I8
+          term_file: process_monitoring
+          group: Monitored properties
+      temperature_field:
+        description: Spatially resolved temperature from thermography.
+        meaning: dp_mse_vocab:temperature_field
+        close_mappings:
+        - pmd:PMD_0080017
+        annotations:
+          catalogue_ids: I9
+          term_file: process_monitoring
+          group: Monitored properties
+      interlayer_cooling_time:
+        description: Time actually waited between layers.
+        meaning: dp_mse_vocab:interlayer_cooling_time
+        close_mappings:
+        - pmd:PMD_0000143
+        annotations:
+          catalogue_ids: I10
+          term_file: process_monitoring
+          group: Monitored properties
+      layer_geometry_in_situ:
+        description: Layer or bead height, width and profiles measured during the build.
+        meaning: dp_mse_vocab:layer_geometry_in_situ
+        broad_mappings:
+        - pmd:PMD_0020132
+        annotations:
+          catalogue_ids: I11
+          term_file: process_monitoring
+          group: Monitored properties
+      melt_pool_geometry:
+        description: Melt-pool width, length, diameter or area from images.
+        meaning: dp_mse_vocab:melt_pool_geometry
+        broad_mappings:
+        - pmd:PMD_0020132
+        annotations:
+          catalogue_ids: I12
+          term_file: process_monitoring
+          group: Monitored properties
+      process_image:
+        description: Images of melt pool, droplets, spatter or plume.
+        meaning: dp_mse_vocab:process_image
+        close_mappings:
+        - obo:IAO_0000101
+        annotations:
+          catalogue_ids: I13
+          term_file: process_monitoring
+          group: Monitored properties
+      ctwd_actual:
+        description: Measured or estimated contact-tip-to-work distance or torch height.
+        meaning: dp_mse_vocab:ctwd_actual
+        broad_mappings:
+        - pmd:PMD_0000141
+        annotations:
+          catalogue_ids: I14
+          term_file: process_monitoring
+          group: Monitored properties
+      atmosphere_gas_content:
+        description: O₂ and H₂O content of the build atmosphere.
+        meaning: dp_mse_vocab:atmosphere_gas_content
+        broad_mappings:
+        - pmd:PMD_0020104
+        annotations:
+          catalogue_ids: I15
+          term_file: process_monitoring
+          group: Monitored properties
+      shielding_gas_flow_actual:
+        description: Measured shielding gas flow.
+        meaning: dp_mse_vocab:shielding_gas_flow_actual
+        broad_mappings:
+        - pmd:PMD_0020226
+        annotations:
+          catalogue_ids: I16
+          term_file: process_monitoring
+          group: Monitored properties
+      optical_emission_signal:
+        description: Optical emission spectra or line-to-continuum ratios; acoustic or vibration signals.
+        meaning: dp_mse_vocab:optical_emission_signal
+        annotations:
+          catalogue_ids: I17
+          term_file: process_monitoring
+          group: Monitored properties
+      process_duration:
+        description: Measured deposition, cooling and total build times.
+        meaning: dp_mse_vocab:process_duration
+        close_mappings:
+        - pmd:PMD_0000143
+        annotations:
+          catalogue_ids: I18
+          term_file: process_monitoring
+          group: Monitored properties
+      cooling_rate_in_situ:
+        description: Cooling rate derived from a thermal signal during deposition.
+        meaning: dp_mse_vocab:cooling_rate_in_situ
+        exact_mappings:
+        - pmd:PMD_0025022
+        annotations:
+          catalogue_ids: I21
+          term_file: process_monitoring
+          group: Monitored properties
+      in_situ_deformation:
+        description: Substrate or part deformation and strain during deposition (slope fields, strain gauges,
+          embedded sensors).
+        meaning: dp_mse_vocab:in_situ_deformation
+        broad_mappings:
+        - pmd:PMD_0080029
+        annotations:
+          catalogue_ids: I22
+          term_file: process_monitoring
+          group: Monitored properties
+      powder_bed_image:
+        description: Image or 3D topography of the powder bed after recoating or after exposure, one per
+          layer.
+        meaning: dp_mse_vocab:powder_bed_image
+        close_mappings:
+        - obo:IAO_0000101
+        annotations:
+          catalogue_ids: I24
+          term_file: process_monitoring
+          group: Monitored properties
+      powder_bed_anomaly:
+        description: Spreading or build anomaly class per layer (recoater hopping, recoater streaking, debris,
+          super-elevation, part failure, incomplete spreading), with the smallest detectable size.
+        meaning: dp_mse_vocab:powder_bed_anomaly
+        annotations:
+          catalogue_ids: I24, SM15
+          term_file: process_monitoring
+          group: Monitored properties
+      powder_mass_flow_actual:
+        description: Measured powder mass flow (catch test or flow sensor).
+        meaning: dp_mse_vocab:powder_mass_flow_actual
+        close_mappings:
+        - pmd:PMD_0080014
+        annotations:
+          catalogue_ids: I23
+          term_file: process_monitoring
+          group: Monitored properties
+      hardness:
+        description: Hardness with its scale (Vickers, Rockwell, Knoop, Brinell).
+        meaning: dp_mse_vocab:hardness
+        exact_mappings:
+        - pmd:PMD_0000773
+        annotations:
+          catalogue_ids: SM26
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      vickers_hardness:
+        description: Vickers hardness.
+        meaning: dp_mse_vocab:vickers_hardness
+        exact_mappings:
+        - vto:VTO_0000001
+        annotations:
+          catalogue_ids: SM26
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      instrumented_indentation_hardness:
+        description: Martens or indentation hardness and modulus from instrumented, nano- or cyclic indentation.
+        meaning: dp_mse_vocab:instrumented_indentation_hardness
+        broad_mappings:
+        - pmd:PMD_0000789
+        annotations:
+          catalogue_ids: SM47, TC47
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      tensile_strength:
+        description: Ultimate tensile strength.
+        meaning: dp_mse_vocab:tensile_strength
+        exact_mappings:
+        - tto:TTO_0000053
+        annotations:
+          catalogue_ids: SM27
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      yield_strength:
+        description: Yield strength (upper or lower yield strength for discontinuous yielding).
+        meaning: dp_mse_vocab:yield_strength
+        exact_mappings:
+        - tto:TTO_0000009
+        annotations:
+          catalogue_ids: SM27
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      proof_strength_rp02:
+        description: 0.2 % proof strength (plastic extension).
+        meaning: dp_mse_vocab:proof_strength_rp02
+        exact_mappings:
+        - tto:TTO_0000047
+        annotations:
+          catalogue_ids: SM27
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      elongation_after_fracture:
+        description: Percentage elongation after fracture, with the original gauge length.
+        meaning: dp_mse_vocab:elongation_after_fracture
+        exact_mappings:
+        - tto:TTO_0000033
+        annotations:
+          catalogue_ids: SM27
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      reduction_of_area:
+        description: Percentage reduction of area.
+        meaning: dp_mse_vocab:reduction_of_area
+        exact_mappings:
+        - pmd:PMD_0060018
+        annotations:
+          catalogue_ids: SM27
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      stress_strain_curve:
+        description: Engineering stress–strain curve (raw data file).
+        meaning: dp_mse_vocab:stress_strain_curve
+        close_mappings:
+        - mech:MECH_0000060
+        annotations:
+          catalogue_ids: SM28
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      strain_field:
+        description: Full-field strain from DIC or optical flow.
+        meaning: dp_mse_vocab:strain_field
+        broad_mappings:
+        - pmd:PMD_0080029
+        annotations:
+          catalogue_ids: SM28
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      elastic_modulus:
+        description: Young's modulus, with the method of determination.
+        meaning: dp_mse_vocab:elastic_modulus
+        exact_mappings:
+        - pmd:PMD_0000618
+        annotations:
+          catalogue_ids: SM29
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      fracture_location:
+        description: Fracture location (zone, material region) and fracture mode.
+        meaning: dp_mse_vocab:fracture_location
+        annotations:
+          catalogue_ids: SM30
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      cycles_to_failure:
+        description: Number of cycles to failure or run-out, per specimen.
+        meaning: dp_mse_vocab:cycles_to_failure
+        close_mappings:
+        - mech:MECH_0000049
+        annotations:
+          catalogue_ids: SM32
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      strain_amplitude:
+        description: Measured total or plastic strain amplitude (hysteresis).
+        meaning: dp_mse_vocab:strain_amplitude
+        close_mappings:
+        - mech:MECH_0000025
+        annotations:
+          catalogue_ids: SM33
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      crack_initiation_site:
+        description: Crack initiation site and fracture-surface features.
+        meaning: dp_mse_vocab:crack_initiation_site
+        related_mappings:
+        - pmd:PMD_0020202
+        annotations:
+          catalogue_ids: SM34
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      fatigue_strength:
+        description: Fatigue limit at a cycle limit, and S–N fit parameters.
+        meaning: dp_mse_vocab:fatigue_strength
+        close_mappings:
+        - mech:MECH_0000031
+        annotations:
+          catalogue_ids: SM35
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      s_n_curve:
+        description: S–N curve of a test series.
+        meaning: dp_mse_vocab:s_n_curve
+        exact_mappings:
+        - mech:MECH_0000038
+        annotations:
+          catalogue_ids: SM35
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      crack_growth_rate:
+        description: Fatigue crack growth rate da/dN versus ΔK; Paris constants and threshold.
+        meaning: dp_mse_vocab:crack_growth_rate
+        exact_mappings:
+        - mech:MECH_0000087
+        annotations:
+          catalogue_ids: SM48
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      impact_energy:
+        description: Absorbed energy of a Charpy impact test.
+        meaning: dp_mse_vocab:impact_energy
+        exact_mappings:
+        - pmd:PMD_0080139
+        annotations:
+          catalogue_ids: SM39
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      compressive_strength:
+        description: Ultimate compressive strength and compressive strain.
+        meaning: dp_mse_vocab:compressive_strength
+        close_mappings:
+        - mech:MECH_0000067
+        annotations:
+          catalogue_ids: SM49
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      fracture_toughness:
+        description: Fracture toughness (also from miniature specimens).
+        meaning: dp_mse_vocab:fracture_toughness
+        exact_mappings:
+        - pmd:PMD_0080151
+        annotations:
+          catalogue_ids: SM50
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      flexural_strength:
+        description: Flexural (bending) strength, e.g. of ceramics.
+        meaning: dp_mse_vocab:flexural_strength
+        close_mappings:
+        - pmd:PMD_0080156
+        annotations:
+          catalogue_ids: SM50
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      stress_relaxation:
+        description: Stress decay at constant strain.
+        meaning: dp_mse_vocab:stress_relaxation
+        close_mappings:
+        - pmd:PMD_0080094
+        annotations:
+          catalogue_ids: SM51
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      hot_cracking_susceptibility:
+        description: Critical strain or strain rate for hot cracking (CTW test).
+        meaning: dp_mse_vocab:hot_cracking_susceptibility
+        annotations:
+          catalogue_ids: SM52
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      creep_rupture_time:
+        description: Time to rupture in a creep test.
+        meaning: dp_mse_vocab:creep_rupture_time
+        related_mappings:
+        - pmd:PMD_0000589
+        annotations:
+          catalogue_ids: SM56
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      minimum_creep_rate:
+        description: Minimum (secondary) creep strain rate.
+        meaning: dp_mse_vocab:minimum_creep_rate
+        broad_mappings:
+        - tto:TTO_0000051
+        annotations:
+          catalogue_ids: SM56
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      cutting_force:
+        description: Cutting force components in a machining test, by feed direction relative to the build-up
+          direction.
+        meaning: dp_mse_vocab:cutting_force
+        broad_mappings:
+        - pmd:PMD_0020200
+        annotations:
+          catalogue_ids: SM57, I25
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      leak_tightness:
+        description: Result of a component leak test (tight / leak rate).
+        meaning: dp_mse_vocab:leak_tightness
+        annotations:
+          catalogue_ids: SM58
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      heat_transfer_coefficient:
+        description: Heat transfer coefficient measured on a component (e.g. a heat exchanger).
+        meaning: dp_mse_vocab:heat_transfer_coefficient
+        exact_mappings:
+        - pmd:PMD_0080119
+        annotations:
+          catalogue_ids: SM58
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      pressure_drop:
+        description: Pressure drop of a flow through a component.
+        meaning: dp_mse_vocab:pressure_drop
+        broad_mappings:
+        - pmd:PMD_0000896
+        annotations:
+          catalogue_ids: SM58
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      specific_mechanical_energy:
+        description: Energy per extruded mass in a paste extrusion test (derived indicator of printability).
+        meaning: dp_mse_vocab:specific_mechanical_energy
+        broad_mappings:
+        - pmd:PMD_0020142
+        annotations:
+          catalogue_ids: TC38
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      wear_rate:
+        description: Wear rate or wear volume.
+        meaning: dp_mse_vocab:wear_rate
+        broad_mappings:
+        - pmd:PMD_0080134
+        annotations:
+          catalogue_ids: SM36, SM65
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      friction_coefficient:
+        description: Coefficient of friction.
+        meaning: dp_mse_vocab:friction_coefficient
+        exact_mappings:
+        - pmd:PMD_0080082
+        annotations:
+          catalogue_ids: SM36, SM66
+          term_file: characterization_mechanical
+          group: Mechanical properties
+      track_cross_section_geometry:
+        description: Width, height, penetration and areas of a track or bead cross-section.
+        meaning: dp_mse_vocab:track_cross_section_geometry
+        broad_mappings:
+        - pmd:PMD_0020132
+        annotations:
+          catalogue_ids: SM1
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      layer_height_measured:
+        description: Measured layer height (state the definition used).
+        meaning: dp_mse_vocab:layer_height_measured
+        close_mappings:
+        - pmd:PMD_0080066
+        annotations:
+          catalogue_ids: SM2
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      effective_wall_width:
+        description: Wall width after machining to a flat wall; waviness.
+        meaning: dp_mse_vocab:effective_wall_width
+        close_mappings:
+        - pmd:PMD_0050154
+        annotations:
+          catalogue_ids: SM3
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      part_dimensions:
+        description: As-built dimensions of the part.
+        meaning: dp_mse_vocab:part_dimensions
+        broad_mappings:
+        - pmd:PMD_0020132
+        annotations:
+          catalogue_ids: SM4
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      geometric_deviation:
+        description: Deviation of the part from its CAD model.
+        meaning: dp_mse_vocab:geometric_deviation
+        related_mappings:
+        - pmd:PMD_0000141
+        annotations:
+          catalogue_ids: SM5
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      distortion:
+        description: Distortion of substrate and part after the build.
+        meaning: dp_mse_vocab:distortion
+        related_mappings:
+        - pmd:PMD_0080029
+        annotations:
+          catalogue_ids: SM6
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      surface_roughness:
+        description: Roughness parameters (Ra, Rz) with measuring direction and filter.
+        meaning: dp_mse_vocab:surface_roughness
+        broad_mappings:
+        - pmd:PMD_0020308
+        annotations:
+          catalogue_ids: SM7
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+          pmdco_proposal: surface roughness
+          pmdco_proposal_definition: A surface property that quantifies the small-scale height deviations
+            of a real surface from its nominal form, expressed by a stated parameter under stated filter
+            conditions.
+      dilution:
+        description: Dilution of a track by substrate or previous material, geometric or chemical (state
+          which).
+        meaning: dp_mse_vocab:dilution
+        broad_mappings:
+        - pmd:PMD_0020101
+        annotations:
+          catalogue_ids: SM41
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+          pmdco_proposal: dilution
+          pmdco_proposal_definition: A fraction property of a deposited track that expresses the share of
+            melted substrate or previously deposited material in it, determined from cross-section areas
+            or from composition.
+      bulk_composition:
+        description: Bulk chemical composition of deposit or feedstock.
+        meaning: dp_mse_vocab:bulk_composition
+        exact_mappings:
+        - pmd:PMD_0000551
+        annotations:
+          catalogue_ids: SM8
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      local_composition:
+        description: Local composition from EDS, EPMA-WDS points, lines or maps.
+        meaning: dp_mse_vocab:local_composition
+        close_mappings:
+        - pmd:PMD_0000551
+        annotations:
+          catalogue_ids: SM9
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      inclusion_composition:
+        description: Type and composition of inclusions.
+        meaning: dp_mse_vocab:inclusion_composition
+        broad_mappings:
+        - pmd:PMD_0000551
+        annotations:
+          catalogue_ids: SM10
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      interstitial_content:
+        description: O, N and H content.
+        meaning: dp_mse_vocab:interstitial_content
+        broad_mappings:
+        - pmd:PMD_0020102
+        annotations:
+          catalogue_ids: SM11
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      internal_defects:
+        description: Defects found by volumetric inspection (presence, count, size, location).
+        meaning: dp_mse_vocab:internal_defects
+        broad_mappings:
+        - pmd:PMD_0020204
+        annotations:
+          catalogue_ids: SM12
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      porosity:
+        description: Porosity as area or volume fraction, with detection limit.
+        meaning: dp_mse_vocab:porosity
+        exact_mappings:
+        - pmd:PMD_0020005
+        annotations:
+          catalogue_ids: SM13, SM59, O21
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      pore_statistics:
+        description: Pore count, size distribution, equivalent diameter, sphericity, number density; lack-of-fusion
+          length.
+        meaning: dp_mse_vocab:pore_statistics
+        broad_mappings:
+        - pmd:PMD_0000595
+        annotations:
+          catalogue_ids: SM14
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      deposition_quality_class:
+        description: Visual acceptance class and process stability outcome (collapse, humping, unmelted
+          particles).
+        meaning: dp_mse_vocab:deposition_quality_class
+        annotations:
+          catalogue_ids: SM15
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      cracking:
+        description: Cracks, delamination and lack of fusion — presence, location, density, mechanism.
+        meaning: dp_mse_vocab:cracking
+        broad_mappings:
+        - pmd:PMD_0020202
+        annotations:
+          catalogue_ids: SM16
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      relative_density:
+        description: Measured density relative to the fully dense material.
+        meaning: dp_mse_vocab:relative_density
+        broad_mappings:
+        - pmd:PMD_0000597
+        annotations:
+          catalogue_ids: SM44, SM59, O21
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+          pmdco_proposal: relative density
+          pmdco_proposal_definition: A ratio of the measured mass density of a material entity to the mass
+            density of the same material without pores.
+      phase_constitution:
+        description: Phases identified (XRD, EBSD), lattice parameters.
+        meaning: dp_mse_vocab:phase_constitution
+        related_mappings:
+        - pmd:PMD_0000857
+        annotations:
+          catalogue_ids: SM17
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      phase_fraction:
+        description: Fraction of a phase (retained austenite, δ-ferrite, σ, martensite), with method.
+        meaning: dp_mse_vocab:phase_fraction
+        broad_mappings:
+        - pmd:PMD_0020104
+        annotations:
+          catalogue_ids: SM18, SM45
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      grain_size:
+        description: Grain or feature size with definition (EBSD statistics, ASTM number, line intersection).
+        meaning: dp_mse_vocab:grain_size
+        exact_mappings:
+        - pmd:PMD_0000142
+        annotations:
+          catalogue_ids: SM19
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      crystallographic_texture:
+        description: Crystal orientation distribution (IPF maps, pole figures, ODF).
+        meaning: dp_mse_vocab:crystallographic_texture
+        exact_mappings:
+        - pmd:PMD_0000853
+        annotations:
+          catalogue_ids: SM20
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      dendrite_arm_spacing:
+        description: Primary or secondary dendrite arm spacing; solidification morphology.
+        meaning: dp_mse_vocab:dendrite_arm_spacing
+        broad_mappings:
+        - pmd:PMD_0040001
+        annotations:
+          catalogue_ids: SM21
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      solidification_time:
+        description: Local solidification time derived from dendrite arm spacing with a material constant
+          (value role derived).
+        meaning: dp_mse_vocab:solidification_time
+        annotations:
+          catalogue_ids: SM21
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      micrograph:
+        description: Optical or electron micrograph with magnification and location.
+        meaning: dp_mse_vocab:micrograph
+        close_mappings:
+        - obo:IAO_0000101
+        annotations:
+          catalogue_ids: SM22
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      local_misorientation:
+        description: Kernel average misorientation and Schmid factor maps.
+        meaning: dp_mse_vocab:local_misorientation
+        broad_mappings:
+        - pmd:PMD_0001035
+        annotations:
+          catalogue_ids: SM23
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      heat_affected_band_width:
+        description: Width of heat-affected or interlayer bands.
+        meaning: dp_mse_vocab:heat_affected_band_width
+        broad_mappings:
+        - pmd:PMD_0050154
+        annotations:
+          catalogue_ids: SM24
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      precipitation_state:
+        description: Type, size and distribution of precipitates and nanoscale segregation (SEM, STEM, APT,
+          SANS).
+        meaning: dp_mse_vocab:precipitation_state
+        related_mappings:
+        - pmd:PMD_0060023
+        annotations:
+          catalogue_ids: SM25, SM46
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      residual_stress:
+        description: Residual stress with method, location, direction and depth; each value carries a ResidualStressResult
+          (kind, component, information depth).
+        meaning: dp_mse_vocab:residual_stress
+        broad_mappings:
+        - pmd:PMD_0080108
+        annotations:
+          catalogue_ids: SM37, O27
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+          pmdco_proposal: residual stress
+          pmdco_proposal_definition: A stress that remains in a material entity when no external load acts
+            on it and its temperature is uniform.
+      corrosion_behaviour:
+        description: Open-circuit potential, polarisation curves, pitting and passivation potentials, impedance
+          fit parameters, corrosion rate.
+        meaning: dp_mse_vocab:corrosion_behaviour
+        broad_mappings:
+        - pmd:PMD_0010000
+        annotations:
+          catalogue_ids: SM38
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      oxide_layer_thickness:
+        description: Thickness of the surface oxide layer.
+        meaning: dp_mse_vocab:oxide_layer_thickness
+        broad_mappings:
+        - pmd:PMD_0050153
+        annotations:
+          catalogue_ids: SM55
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      magnetic_susceptibility:
+        description: Initial magnetic susceptibility.
+        meaning: dp_mse_vocab:magnetic_susceptibility
+        exact_mappings:
+        - pmd:PMD_0080120
+        annotations:
+          catalogue_ids: SM53
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      coercivity_and_remanence:
+        description: Coercive force, remanent coercive force and saturation remanence.
+        meaning: dp_mse_vocab:coercivity_and_remanence
+        broad_mappings:
+        - pmd:PMD_0020312
+        annotations:
+          catalogue_ids: SM53
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      thermal_conductivity:
+        description: Thermal conductivity.
+        meaning: dp_mse_vocab:thermal_conductivity
+        exact_mappings:
+        - pmd:PMD_0000978
+        annotations:
+          catalogue_ids: SM54
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      phase_transition_temperature:
+        description: Phase transition temperatures from thermal analysis (DSC).
+        meaning: dp_mse_vocab:phase_transition_temperature
+        broad_mappings:
+        - pmd:PMD_0000967
+        annotations:
+          catalogue_ids: SM54
+          term_file: characterization_structure
+          group: Structural, chemical and physical properties
+      temperature_annotated_geometry:
+        description: Point cloud or mesh of a hot workpiece with a temperature for each point (thermal image
+          mapped onto the 3D data).
+        meaning: dp_mse_vocab:temperature_annotated_geometry
+        related_mappings:
+        - pmd:PMD_0000967
+        annotations:
+          catalogue_ids: SM70
+          term_file: metrology
+          group: Metrology quantities
+      fitted_form_elements:
+        description: Form elements fitted to measured geometry (cylinder diameters and axes, sphere radius),
+          with the residuals of the fit.
+        meaning: dp_mse_vocab:fitted_form_elements
+        broad_mappings:
+        - pmd:PMD_0020132
+        annotations:
+          catalogue_ids: SM70, SM5
+          term_file: metrology
+          group: Metrology quantities
+      surface_material_zones:
+        description: Map of the material per point on a measured surface of a multi-material part, and the
+          line of the joining zone, with the detection method.
+        meaning: dp_mse_vocab:surface_material_zones
+        related_mappings:
+        - pmd:PMD_0020309
+        annotations:
+          catalogue_ids: SM71
+          term_file: metrology
+          group: Metrology quantities
+      diffraction_line_broadening:
+        description: Width of a diffraction line (FWHM or integral breadth) as a measure of micro residual
+          stresses and cold work, with the fit function and instrument broadening.
+        meaning: dp_mse_vocab:diffraction_line_broadening
+        annotations:
+          catalogue_ids: SM68
+          term_file: residual_stress
+          group: Residual-stress quantities
+      residual_stress_relaxation:
+        description: Change of residual stress after cyclic or thermal loading, measured on the same specimen.
+        meaning: dp_mse_vocab:residual_stress_relaxation
+        related_mappings:
+        - pmd:PMD_0080094
+        annotations:
+          catalogue_ids: SM69
+          term_file: residual_stress
+          group: Residual-stress quantities
+
+  JoiningMethodEnum:
+    description: How the zone was formed.
+    permissible_values:
+      friction_welding: {}
+      pta_deposition_welding:
+        description: Plasma-transferred-arc deposition welding.
+      laser_hot_wire_cladding: {}
+      co_extrusion: {}
+      casting: {}
+      joining_during_forging: {}
+
+  LaserOperationModeEnum:
+    description: Whether the source emits continuously or in pulses.
+    permissible_values:
+      continuous_wave: {}
+      pulsed: {}
+
+  LaserSourceTypeEnum:
+    description: Kind of laser source.
+    permissible_values:
+      fibre: {}
+      disc: {}
+      diode: {}
+      lamp_pumped_nd_yag: {}
+      diode_pumped_nd_yag: {}
+      co2:
+        description: CO2 laser.
+
+  MaterialAttributeTypeEnum:
+    description: Types for the generic attributes of a Material lot or a Specimen (powder properties, substrate
+      data, specimen features).
+    permissible_values:
+      particle_size_d10:
+        description: Tenth percentile of the particle size distribution.
+        meaning: dp_mse_vocab:particle_size_d10
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D84
+          term_file: material
+          group: Material
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      particle_size_d90:
+        description: Ninetieth percentile of the particle size distribution.
+        meaning: dp_mse_vocab:particle_size_d90
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D84
+          term_file: material
+          group: Material
+          value_range: Quantity
+          typical_unit: µm
+          ucum_code: um
+      particle_internal_porosity:
+        description: Porosity inside powder particles.
+        meaning: dp_mse_vocab:particle_internal_porosity
+        close_mappings:
+        - pmd:PMD_0020005
+        annotations:
+          catalogue_ids: D86
+          term_file: material
+          group: Material
+          value_range: Quantity
+          typical_unit: '%'
+          ucum_code: '%'
+      flowability:
+        description: Flowability of a powder (e.g. Hall flow time), with the method.
+        meaning: dp_mse_vocab:flowability
+        broad_mappings:
+        - pmd:PMD_0020335
+        annotations:
+          catalogue_ids: D86
+          term_file: material
+          group: Material
+          value_range: Quantity
+          typical_unit: s/50 g
+          pmdco_proposal: powder flowability
+          pmdco_proposal_definition: A characteristic material property of a powder that describes how easily
+            it flows under stated conditions, measured for example as the time a defined mass needs to pass
+            a standard funnel.
+      apparent_density:
+        description: Apparent (bulk) density of a loose powder.
+        meaning: dp_mse_vocab:apparent_density
+        broad_mappings:
+        - pmd:PMD_0000597
+        annotations:
+          catalogue_ids: D86
+          term_file: material
+          group: Material
+          value_range: Quantity
+          typical_unit: g/cm³
+          ucum_code: g/cm3
+      substrate_thickness:
+        description: Thickness of a substrate plate lot.
+        meaning: dp_mse_vocab:substrate_thickness
+        broad_mappings:
+        - pmd:PMD_0050153
+        annotations:
+          catalogue_ids: D50
+          term_file: material
+          group: Material
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      number_of_material_interfaces:
+        description: Number of material interfaces within the gauge section of a multi-material specimen.
+        meaning: dp_mse_vocab:number_of_material_interfaces
+        annotations:
+          catalogue_ids: SI11
+          term_file: workpiece_specimen
+          group: Specimen
+          value_range: integer
+
+  MaterialOriginEnum:
+    description: How the material of the workpiece was made; marks reference material tested alongside AM
+      parts.
+    permissible_values:
+      additive: {}
+      wrought: {}
+      cast: {}
+      other: {}
+
+  MicrostructuralZoneEnum:
+    description: Microstructural zone of a measurement point.
+    permissible_values:
+      layer_centre: {}
+      heat_affected_band: {}
+      interface: {}
+      overlap_zone: {}
+
+  MotionSystemEnum:
+    description: Kind of motion system and whether the head or the table moves.
+    permissible_values:
+      articulated_robot: {}
+      gantry: {}
+      cnc_table: {}
+      hybrid_machine:
+        description: Machine tool combining deposition and machining.
+
+  NozzleTypeEnum:
+    description: Kind of powder nozzle.
+    permissible_values:
+      lateral: {}
+      continuous_coaxial: {}
+      discrete_coaxial: {}
+
+  ParameterSourceEnum:
+    description: Where the settings of this procedure came from.
+    permissible_values:
+      previous_study: {}
+      screening: {}
+      design_of_experiments: {}
+      model:
+        description: Settings computed by a model.
+      vendor:
+        description: Settings recommended by the machine or feedstock vendor.
+      proprietary_data: {}
+      trial_and_error: {}
+
+  ParticleMorphologyEnum:
+    description: Particle shape class of a powder.
+    permissible_values:
+      spherical: {}
+      spherical_with_satellites: {}
+      irregular: {}
+      angular: {}
+
+  ParticleSizeMethodEnum:
+    description: Method of the size data.
+    permissible_values:
+      sieve_specification:
+        description: Size range as specified by sieving (nominal).
+      sieve_analysis: {}
+      laser_diffraction: {}
+      image_analysis: {}
+
+  PowerSourceCharacteristicEnum:
+    description: Static characteristic and control of the welding power source.
+    permissible_values:
+      constant_voltage: {}
+      constant_current: {}
+      digitally_controlled: {}
+
+  ProductionRouteEnum:
+    description: How the feedstock was produced.
+    permissible_values:
+      gas_atomisation:
+        description: Gas atomisation (argon or nitrogen).
+      water_atomisation: {}
+      plasma_rotating_electrode: {}
+      drawing: {}
+      rolling: {}
+
+  RecoaterKindEnum:
+    description: Kind of recoater and powder supply.
+    permissible_values:
+      hard_blade: {}
+      soft_blade: {}
+      brush: {}
+      roller: {}
+      rake: {}
+
+  SectionPlaneEnum:
+    description: Plane of a section or specimen face in the workpiece frame.
+    permissible_values:
+      xy: {}
+      yz: {}
+      xz: {}
+      bd_td:
+        description: Plane spanned by build direction and travel direction.
+      bd_sd:
+        description: Plane spanned by build direction and step-over direction.
+      td_sd:
+        description: Plane spanned by travel direction and step-over direction.
+      other: {}
+
+  SpecimenOrientationEnum:
+    description: Specimen axis relative to the workpiece frame.
+    permissible_values:
+      along_build_direction:
+        description: Often called "vertical".
+      along_travel_direction:
+        description: Often called "horizontal" or "longitudinal".
+      transverse:
+        description: Perpendicular to both.
+      other:
+        description: Use orientation_angle.
+
+  SpecimenSizeClassEnum:
+    description: Size class of the specimen.
+    permissible_values:
+      standard: {}
+      sub_size: {}
+      miniature: {}
+      micro: {}
+
+  StatisticEnum:
+    description: Which statistic the value is.
+    permissible_values:
+      mean: {}
+      rms:
+        description: Root mean square.
+      median: {}
+      minimum: {}
+      maximum: {}
+      single_value:
+        description: A single measured or stated value.
+
+  SurfaceConditionEnum:
+    description: Surface condition at test.
+    permissible_values:
+      as_built: {}
+      machined: {}
+      ground: {}
+      polished: {}
+
+  TemplateStatusEnum:
+    description: Life-cycle status of a template.
+    permissible_values:
+      draft: {}
+      active: {}
+      retired: {}
+
+  TessellationEnum:
+    description: How cells fill the part.
+    permissible_values:
+      periodic: {}
+      conformal:
+        description: Conformal to the outer geometry.
+      stochastic:
+        description: Stochastic, such as Voronoi.
+
+  UnitCellTypeEnum:
+    description: Type of unit cell, with sheet or skeletal variant for TPMS.
+    permissible_values:
+      bcc:
+        description: Body-centred cubic strut cell.
+      fcc:
+        description: Face-centred cubic strut cell.
+      dodecahedron: {}
+      diamond: {}
+      gyroid:
+        description: Gyroid TPMS (state sheet or skeletal variant in the description).
+      schwarz_primitive:
+        description: Schwarz primitive TPMS (state sheet or skeletal variant in the description).
+      honeycomb_like: {}
+      other: {}
+
+  ValueRoleEnum:
+    description: Whether the value was specified, is nominal, was measured, or was derived.
+    permissible_values:
+      specified:
+        description: Setpoint or prescribed value.
+      nominal:
+        description: Datasheet, certificate or design value.
+      measured:
+        description: Measured value copied into the metadata (e.g. mean current from the machine log).
+      derived:
+        description: Calculated from other values; state how in derivation.
+
+  ZoneClassEnum:
+    description: Position relative to transient zones.
+    permissible_values:
+      start_transient: {}
+      steady_state: {}
+      end_transient: {}
+      first_layers: {}
+

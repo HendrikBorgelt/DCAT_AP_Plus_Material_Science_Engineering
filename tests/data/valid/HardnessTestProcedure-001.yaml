@@ -1,0 +1,21 @@
+# validate-as: HardnessTestProcedure
+# A hardness profile as a named procedure. Version 1 of this SOP was a generic Procedure with
+# the indent spacing as a generic attribute (see CharacterizationDataset-uc1-hardness-M1.yaml);
+# with the extension the settings have their own slots.
+id: ex:sop/hv05-profile-v2
+title: "Vickers HV0.5 profile along the build direction"
+template_version: "2"
+previous_version: ex:sop/hv05-profile-v1
+template_status: active
+document_reference:
+  - {id: ex:docs/sop-hv05-profile-v2.pdf, title: "SOP document"}
+hardness_scale: hv
+indenter_type: vickers
+test_force:
+  - {value: 4.903, unit: unit:N, has_quantity_type: quantitykind:Force}
+dwell_time:
+  - {value: 15, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+indentation_pattern: line_profile
+indent_spacing:
+  - {value: 1.0, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+number_of_indents: 40

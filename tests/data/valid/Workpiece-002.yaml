@@ -1,0 +1,40 @@
+# validate-as: Workpiece
+# A hybrid workpiece: a forged shaft with a bearing seat deposited by plasma-transferred-arc
+# (PTA) deposition welding. It carries its own coordinate frame, the joining zone as a region
+# of its own, and a sensor that was placed into the part during the deposition and stays
+# part of it.
+id: ex:workpiece/hybrid-shaft-2026-07
+title: ["Hybrid shaft 2026-07, as built"]
+type: {id: ex:vocab/hybrid-shaft, title: "hybrid shaft"}
+made_of: [ex:material/bar-20mncr5-lot-0815, ex:material/powder-stellite6-lot-2026-02]
+was_generated_by: [ex:run/pta-2026-007]
+condition_designation: {id: ex:vocab/as-built, title: "as built"}
+workpiece_frame:
+  build_direction: z_axis
+  travel_direction: x_axis
+  frame_origin: "centre of the shaft end face on the forged side"
+  frame_definition_method: fixture
+joining_zones:
+  - joined_materials: [ex:material/bar-20mncr5-lot-0815, ex:material/powder-stellite6-lot-2026-02]
+    joining_method: pta_deposition_welding
+    bond_type: metallurgical
+    zone_location:
+      region_label: "interface forged core / deposited seat"
+      height_above_substrate:
+        - {value: 0, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+integrated_sensor:
+  id: ex:sensor/hybrid-shaft-2026-07-tc1
+  title: "Thermocouple in bearing seat"
+  type: {id: dp_mse_vocab:thermocouple, title: "thermocouple"}
+  integration_route: {id: dp_mse_vocab:inserted_during_build, title: "inserted during build"}
+  integrated_during: ex:run/pta-2026-007
+  sensor_location:
+    region_label: "bearing seat, 2 mm below the running surface"
+  calibration_date: "2026-11-20T10:00:00+01:00"
+  calibration_method: "comparison in a calibration furnace after integration"
+  characteristics_after_integration:
+    - title: "offset at 200 °C"
+      value: 1.8
+      unit: unit:DEG_C
+      has_quantity_type: quantitykind:Temperature
+      value_role: measured

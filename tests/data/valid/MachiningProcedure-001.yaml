@@ -1,0 +1,31 @@
+# validate-as: MachiningProcedure
+# Face milling of a deposited wall to its final height. The cutting parameters have no named
+# slots: they are generic attributes typed from the processing vocabulary (dp_mse_vocab). The
+# cutting tool is referenced by the machining step (used_tool), not by the procedure.
+id: ex:sop/face-milling-wall-v1
+title: "Face milling of deposited walls to final height"
+template_version: "1"
+template_status: active
+machining_kind: face_milling
+fixturing: "substrate plate clamped in a vice, wall vertical"
+relocation_method: "touch probe on two reference faces of the substrate plate"
+has_quantitative_attribute:
+  - title: "cutting speed"
+    type: {id: dp_mse_vocab:cutting_speed, title: "cutting speed"}
+    value: 180
+    unit: unit:M-PER-MIN
+    has_quantity_type: quantitykind:Speed
+  - title: "feed per tooth"
+    type: {id: dp_mse_vocab:feed_per_tooth, title: "feed per tooth"}
+    value: 0.08
+    unit: unit:MilliM
+    has_quantity_type: quantitykind:Length
+  - title: "depth of cut"
+    type: {id: dp_mse_vocab:depth_of_cut, title: "depth of cut"}
+    value: 0.5
+    unit: unit:MilliM
+    has_quantity_type: quantitykind:Length
+has_qualitative_attribute:
+  - title: "coolant"
+    type: {id: dp_mse_vocab:coolant_type, title: "coolant type"}
+    value: "minimum quantity lubrication"

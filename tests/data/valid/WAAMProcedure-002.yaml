@@ -4,7 +4,7 @@ id: ex:sop/waam-er70s6-pulse-v2
 title: "SOP WAAM thin wall, ER70S-6, synergic pulse"
 template_version: "2"
 previous_version: ex:sop/waam-er70s6-pulse-v1
-template_status: ACTIVE
+template_status: active
 arc_process_variant:
   - value: "synergic pulsed GMAW (EWM MAG-PULS)"
 wire_feed_speed:
@@ -17,10 +17,10 @@ shielding_gas:
   - value: "Ar + 20 % CO2"
 shielding_gas_flow_rate:
   - {value: 17, unit: unit:L-PER-MIN, has_quantity_type: quantitykind:VolumeFlowRate}
-interlayer_dwell_logic: TEMPERATURE_TRIGGERED
+interlayer_dwell_logic: temperature_triggered
 interpass_temperature:
   - {value: 400, upper_bound: 400, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
-deposition_strategy: OSCILLATION
+deposition_strategy: oscillation
 programmed_layer_height:
   - {value: 1.7, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
 number_of_layers: 40

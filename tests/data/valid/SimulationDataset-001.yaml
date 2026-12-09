@@ -1,0 +1,34 @@
+# validate-as: SimulationDataset
+# A thermomechanical finite-element simulation of a WAAM wall. The plan is a
+# SimulationProcedure (run node based_on a template). A coupling names the upstream thermal
+# result it uses, and the heat-source parameters come from a calibration record in the
+# registry (ModelCalibration-001.yaml), referenced by IRI.
+id: ex:dataset/wall-2026-002-distortion-sim
+title: ["Simulated distortion of wall 2026-002"]
+description: ["Thermomechanical finite-element simulation of the deposition of wall 2026-002."]
+is_about_activity: [ex:run/waam-2026-002]
+was_generated_by:
+  - id: ex:dataset/wall-2026-002-distortion-sim/simulation
+    title: ["Thermomechanical simulation of wall 2026-002"]
+    started_at_time: "2026-12-05T14:00:00+01:00"
+    ended_at_time: "2026-12-05T21:20:00+01:00"
+    realized_plan:
+      id: ex:dataset/wall-2026-002-distortion-sim/simulation/plan
+      title: "Thermomechanical FE model, as run"
+      based_on: ex:sop/waam-wall-tm-fe-v1
+      model_kind: {id: dp_mse_vocab:thermomechanical_fe_simulation, title: "thermomechanical FE simulation"}
+      simulation_software: "PLACEHOLDER FE code 2025.1"
+      heat_source_model: {id: dp_mse_vocab:double_ellipsoid_heat_source, title: "double-ellipsoid heat source"}
+      discretisation: "hexahedral elements, 0.5 mm in the deposit; element activation per bead segment"
+      time_step:
+        - {value: 0.1, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+      boundary_conditions: "substrate clamped at both ends; convection and radiation on free surfaces"
+      model_calibrations: [ex:calibration/waam-heat-source-er70s6-v1]
+      simulation_couplings:
+        - upstream_result: ex:dataset/wall-2026-002-thermal-sim
+          transferred_quantity:
+            - {id: dp_mse_vocab:temperature_field, title: "temperature field"}
+          transfer_method: "nodal temperatures mapped per time step"
+    investigated_property:
+      - {id: dp_mse_vocab:distortion, title: "distortion"}
+      - {id: dp_mse_vocab:residual_stress, title: "residual stress"}

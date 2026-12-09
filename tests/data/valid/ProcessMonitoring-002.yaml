@@ -1,0 +1,31 @@
+# validate-as: ProcessMonitoring
+# Monitoring of a laser powder bed fusion build: the machine log as exported (with the list of
+# its variables), a statistical monitor that raised one alarm, and a data-quality annotation.
+# The signal values themselves are the data of the dataset this activity generated.
+id: ex:dataset/lpbf-2026-12-monitoring/recording
+title: ["Monitoring of L-PBF build 2026-12"]
+evaluated_activity: [ex:run/lpbf-2026-12]
+started_at_time: "2026-12-02T07:00:00+01:00"
+ended_at_time: "2026-12-03T01:30:00+01:00"
+used_machine: [ex:machine/lpbf-01]
+investigated_property:
+  - {id: dp_mse_vocab:powder_bed_image, title: "powder bed image"}
+  - {id: dp_mse_vocab:optical_emission_signal, title: "optical emission signal"}
+machine_logs:
+  - log_source: "machine control, build processor 2.4"
+    logged_variable:
+      - "O2_ppm: chamber oxygen content, ppm, every 1 s"
+      - "T_plate: platform temperature, °C, every 1 s"
+    log_index: "time stamp of the machine clock and layer number"
+    log_file: {id: ex:files/lpbf-2026-12-machine-log.csv, title: "Machine log export"}
+statistical_monitoring:
+  - monitored_signals: ["layer-wise mean of the optical emission signal"]
+    monitoring_method: {id: dp_mse_vocab:one_class_classifier, title: "one-class classifier"}
+    reference_runs: [ex:dataset/lpbf-2026-08-monitoring, ex:dataset/lpbf-2026-09-monitoring]
+    raised_alarms:
+      - event_type: monitoring_alarm
+        at_layer: 412
+data_quality_annotations:
+  - event_type: data_excluded
+    at_layer: 101
+    affected_setting: "camera frames of layers 101 to 103 lost (buffer overflow)"

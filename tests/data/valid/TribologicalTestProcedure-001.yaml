@@ -1,0 +1,27 @@
+# validate-as: TribologicalTestProcedure
+# A twin-disc rolling-sliding test (specimens under component-like stressing, DIN 50322
+# category V) with a running-in stage and a test stage. The lubricant is a Material lot in the
+# registry, referenced by IRI.
+id: ex:sop/twin-disc-rolling-sliding-v1
+title: "Twin-disc rolling-sliding test"
+template_version: "1"
+template_status: active
+test_level: category_v
+represented_component: "gear tooth flank contact"
+lubricant: ex:material/lubricant-fva3-lot-2026-01
+lubrication_method: injection
+load_stages:
+  - is_running_in: true
+    stage_load:
+      - {value: 500, unit: unit:N, has_quantity_type: quantitykind:Force}
+    stage_duration:
+      - {value: 30, unit: unit:MIN, has_quantity_type: quantitykind:Time}
+  - is_running_in: false
+    stage_load:
+      - {value: 2000, unit: unit:N, has_quantity_type: quantitykind:Force}
+    stage_duration:
+      - {value: 10, unit: unit:HR, has_quantity_type: quantitykind:Time}
+    evaluation_window: "last 2 h of the stage"
+stop_criterion: "pitting area above 4 % of the running track"
+test_atmosphere:
+  - value: "laboratory air"

@@ -3,10 +3,10 @@
 id: ex:sop/tensile-iso6892-rt-v1
 title: "SOP tensile test at room temperature"
 template_version: "1"
-template_status: ACTIVE
+template_status: active
 test_standard:
   - title: "ISO 6892-1"
-test_rate_control: CROSSHEAD_SPEED
+test_rate_control: crosshead_speed
 test_rate:
   - {value: 2, unit: unit:MilliM-PER-MIN, has_quantity_type: quantitykind:Speed}
 test_temperature:

@@ -1,0 +1,20 @@
+# validate-as: SensorConfiguration
+# The standard configuration of a two-colour pyrometer, kept in the registry. A run states
+# only what it changes (based_on this record), e.g. a different sampling rate.
+id: ex:config/pyrometer-2c-std
+title: "Two-colour pyrometer, standard set-up"
+template_version: "1"
+template_status: active
+configures: ex:machine/pyrometer-2c-01
+sensor_mounting: paraxial_trailing
+pyrometer_mode: two_colour
+viewing_angle:
+  - {value: 45, unit: unit:DEG, has_quantity_type: quantitykind:Angle}
+sensor_distance:
+  - {value: 300, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+sampling_rate:
+  - {value: 1000, unit: unit:HZ, has_quantity_type: quantitykind:Frequency}
+signal_filter: "moving average over 5 samples"
+calibration_date: "2026-09-01T09:00:00+02:00"
+calibration_method: "black-body source at three temperatures"
+calibration_reference: {id: ex:docs/pyrometer-2c-01-calibration-2026.pdf, title: "Calibration certificate 2026"}

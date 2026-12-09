@@ -8,4 +8,4 @@ lot_number: "4711"
 supplier: "PLACEHOLDER"
 certificate: {id: ex:docs/cert-4711.pdf, title: "Inspection certificate 3.1"}
 has_quantitative_attribute:
-  - {title: "nominal wire diameter", value: 1.2, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter, value_role: NOMINAL}
+  - {title: "nominal wire diameter", value: 1.2, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter, value_role: nominal}

@@ -1,0 +1,8 @@
+# validate-as: Quantity
+# Counter-example: since the extension, enumeration values are lower case (SPECIFIED became
+# specified). Old records must be migrated.
+title: "interpass temperature"
+value: 100
+unit: unit:DEG_C
+has_quantity_type: quantitykind:Temperature
+value_role: SPECIFIED

@@ -1,5 +1,5 @@
 # UC1 - WAAM process chain: build -> stress relief -> specimen extraction -> CT, tensile, hardness.
-# Adds to examples/Registry-001.yaml (machine pool, wire lot, institute SOP), which it references by IRI.
+# Adds to Registry-001.yaml (machine pool, wire lot, institute SOP), which it references by IRI.
 # Illustrative values; IRIs, times and lot numbers are invented.
 
 machines:
@@ -21,7 +21,7 @@ device_configurations:
     title: "Standard synergic set-up, steel 1.2 mm, Ar + 20 % CO2 (firmware update)"
     template_version: "2"
     previous_version: ex:config/titan-xq-400-std
-    template_status: ACTIVE
+    template_status: active
     configures: ex:machine/ewm-titan-xq-400
     has_qualitative_attribute:
       - {title: "synergic line", value: "steel / 1.2 mm / Ar + 20 % CO2 / pulse"}
@@ -33,18 +33,18 @@ procedures:
     record_type: WAAMProcedure
     title: "Group B variant: bidirectional, fixed dwell"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     based_on: ex:sop/waam-er70s6-pulse-v2
     travel_speed:
       - {value: 0.5, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
-    deposition_strategy: BIDIRECTIONAL
-    interlayer_dwell_logic: FIXED_TIME
+    deposition_strategy: bidirectional
+    interlayer_dwell_logic: fixed_time
     interlayer_dwell_time:
       - {value: 120, unit: unit:SEC, has_quantity_type: quantitykind:Time}
   - id: ex:sop/stress-relief-600c-v1
     title: "SOP stress relief 600 °C"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
     has_quantitative_attribute:
       - {title: "holding temperature", value: 600, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
@@ -55,14 +55,14 @@ procedures:
   - id: ex:sop/ct-wall-v1
     title: "SOP CT of WAAM walls"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     has_quantitative_attribute:
       - {title: "voxel size", value: 50, unit: unit:MicroM, has_quantity_type: quantitykind:Length}
       - {title: "tube voltage", value: 200, unit: unit:KiloV, has_quantity_type: quantitykind:Voltage}
   - id: ex:sop/hv05-profile-v1
     title: "SOP Vickers HV0.5 profile along build direction"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     has_quantitative_attribute:
       - {title: "test force", value: 4.903, unit: unit:N, has_quantity_type: quantitykind:Force}
       - {title: "dwell time", value: 10, unit: unit:SEC, has_quantity_type: quantitykind:Time}
@@ -91,8 +91,8 @@ specimens:
       region_label: "middle"
       height_above_substrate:
         - {value: 35, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
-    specimen_orientation: ALONG_BUILD_DIRECTION
-    surface_condition: MACHINED
+    specimen_orientation: along_build_direction
+    surface_condition: machined
     specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
   - id: ex:specimen/wall-2026-002-H1
     title: ["Tensile specimen H1"]
@@ -105,8 +105,8 @@ specimens:
         - {value: 60, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
       position_along_path:
         - {value: 110, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
-    specimen_orientation: ALONG_TRAVEL_DIRECTION
-    surface_condition: MACHINED
+    specimen_orientation: along_travel_direction
+    surface_condition: machined
     specimen_geometry: "round, neck diameter 4 mm, length 22 mm"
   - id: ex:specimen/wall-2026-002-M1
     title: ["Metallographic cross-section M1"]
@@ -116,13 +116,13 @@ specimens:
     extraction_location:
       region_label: "middle, full height"
       description: "Section plane normal to the travel direction, from substrate to top."
-    specimen_orientation: TRANSVERSE
-    surface_condition: POLISHED
+    specimen_orientation: transverse
+    surface_condition: polished
 
 process_steps:
   # Level 3 of the chain: the run, based on the group variant.
   - id: ex:run/waam-2026-002
-    record_type: WAAMDeposition
+    record_type: DEDDeposition
     title: ["Deposition of wall 2026-002"]
     type: {id: ex:vocab/gmaw-waam, title: "GMAW-based wire arc additive manufacturing"}
     started_at_time: "2026-11-04T08:40:00+01:00"
@@ -159,6 +159,8 @@ process_steps:
   - id: ex:run/cutting-2026-002
     title: ["Specimen extraction from wall 2026-002"]
     type: {id: ex:vocab/wire-edm-cutting, title: "wire EDM cutting"}
+    started_at_time: "2026-11-09T08:30:00+01:00"
+    ended_at_time: "2026-11-09T11:45:00+01:00"
     used_machine: [ex:machine/wire-edm-01]
     used_workpiece: [ex:workpiece/wall-2026-002-sr]
     generated_item: [ex:specimen/wall-2026-002-V2, ex:specimen/wall-2026-002-H1, ex:specimen/wall-2026-002-M1]

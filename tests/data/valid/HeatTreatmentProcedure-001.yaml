@@ -1,0 +1,32 @@
+# validate-as: HeatTreatmentProcedure
+# Solution annealing and ageing of 17-4PH (condition H900) as an ordered list of segments.
+# The order of the list is the order of the treatment.
+id: ex:sop/ht-17-4ph-h900-v1
+title: "17-4PH solution annealing and ageing, H900"
+template_version: "1"
+template_status: active
+treatment_designation: {id: ex:vocab/h900, title: "H900"}
+treatment_load: whole_part
+furnace_atmosphere:
+  - value: "argon"
+treatment_segments:
+  - segment_kind: heating
+    target_temperature:
+      - {value: 1040, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+  - segment_kind: holding
+    target_temperature:
+      - {value: 1040, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+    holding_time:
+      - {value: 0.5, unit: unit:HR, has_quantity_type: quantitykind:Time}
+  - segment_kind: quenching
+    cooling_medium: air
+  - segment_kind: heating
+    target_temperature:
+      - {value: 482, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+  - segment_kind: holding
+    target_temperature:
+      - {value: 482, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+    holding_time:
+      - {value: 1, unit: unit:HR, has_quantity_type: quantitykind:Time}
+  - segment_kind: cooling
+    cooling_medium: air

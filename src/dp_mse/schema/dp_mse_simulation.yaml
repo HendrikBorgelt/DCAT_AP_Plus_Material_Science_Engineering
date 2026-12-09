@@ -1,0 +1,605 @@
+# ---------------------------------------------------------------------------
+# dp_MSE simulation
+# Bootstrapped on 2026-12-09 by crc_data_modeling/scripts/terms_to_schema.py from the term
+# sources (catalogue v0.15) and the skeleton; maintained by hand from here on.
+# Decisions: crc_data_modeling/docs/dp_mse_extension/worklog.md
+# ---------------------------------------------------------------------------
+id: https://w3id.org/HendrikBorgelt/dp_MSE/simulation
+name: dp_mse_simulation
+title: dp_MSE simulation
+description: 'Process and material simulation and model identification: the simulation activity and its
+  dataset, simulation procedures and chains of models, model calibration and system identification.'
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp_mse: https://w3id.org/HendrikBorgelt/dp_MSE/
+  dp_mse_vocab: https://w3id.org/HendrikBorgelt/dp_MSE/vocab/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  prov: http://www.w3.org/ns/prov#
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  schema: http://schema.org/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  quantitykind: http://qudt.org/vocab/quantitykind/
+  m4i: http://w3id.org/nfdi4ing/metadata4ing#
+  obo: http://purl.obolibrary.org/obo/
+  pmd: https://w3id.org/pmd/co/
+  tto: https://w3id.org/pmd/tto/
+  mech: https://w3id.org/pmd/mech/
+  hto: https://w3id.org/pmd/hto/
+  vto: https://w3id.org/pmd/vto/
+  asmo: http://purls.helmholtz-metadaten.de/asmo/
+  time: http://www.w3.org/2006/time#
+  ex: http://example.org/
+default_prefix: dp_mse
+default_range: string
+imports:
+- dp_mse_core
+
+slots:
+
+  # --- ModelCalibration ------------------------------------------------------
+  calibrated_model:
+    description: The model that is calibrated (e.g. mechanistic cutting-force model, heat partition function,
+      grinding wheel model), with software and version.
+    slot_uri: dp_mse:calibrated_model
+    range: string
+    related_mappings:
+    - pmd:PMD_0000931
+    annotations:
+      catalogue_ids: O26, TC52
+      term_file: machining
+  calibrated_parameters:
+    is_a: has_quantitative_attribute
+    description: Model parameters obtained, with values and units (e.g. specific cutting-force coefficients,
+      heat partition as a function of cutting speed and chip thickness).
+    slot_uri: dp_mse:calibrated_parameters
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: O26, TC52
+      term_file: machining
+  calibration_experiment:
+    description: Test or dataset from which the parameters were fitted (e.g. slot-milling test, calorimetric
+      test, laser scans of dressed wheels).
+    slot_uri: dp_mse:calibration_experiment
+    range: Dataset
+    multivalued: true
+    inlined: false
+    annotations:
+      catalogue_ids: O26, TC52
+      term_file: machining
+  fitting_method:
+    description: How the parameters were fitted (linear regression, curve fitting, inverse simulation).
+    slot_uri: dp_mse:fitting_method
+    range: string
+    annotations:
+      catalogue_ids: O26, TC52
+      term_file: machining
+  uncertainty_method:
+    description: How the uncertainty of the simulation results was quantified (Monte Carlo, emulator, sensitivity
+      study), with the inputs varied.
+    slot_uri: dp_mse:uncertainty_method
+    range: string
+    annotations:
+      catalogue_ids: O26
+      term_file: machining
+
+  # --- SimulationProcedure ---------------------------------------------------
+  model_kind:
+    description: Kind of model, from the list of simulation model kinds (e.g. thermal FE with an equivalent
+      heat source, melt-pool flow, discrete elements, cellular automaton, phase field).
+    slot_uri: dp_mse:model_kind
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: ModelKindEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    related_mappings:
+    - pmd:PMD_0000931
+    annotations:
+      catalogue_ids: TC51, O8
+      term_file: process_simulation
+  simulation_software:
+    description: Software with version, add-on modules and own code (e.g. OpenFOAM with the laserConvBC
+      module, LIGGGHTS-PUBLIC 3.0.1, FEAP with pre-processing in Matlab).
+    slot_uri: dp_mse:simulation_software
+    range: string
+    broad_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: TC51, O8
+      term_file: process_simulation
+  discretisation:
+    description: Numerical method and discretisation (finite elements, finite volumes, finite differences,
+      particles, cell grid), element or cell type and size, number of cells, adaptive refinement, and the
+      size of the domain.
+    slot_uri: dp_mse:discretisation
+    range: string
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  time_step:
+    is_a: has_quantitative_attribute
+    description: Time increment of a transient simulation, or the rule that sets it (e.g. 20 % of the Rayleigh
+      time in DEM).
+    slot_uri: dp_mse:time_step
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - asmo:TimeStep
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  heat_source_model:
+    description: Model of the energy input, from the list of heat-source models (Gaussian surface flux,
+      double ellipsoid, ray tracing, prescribed melt-pool region).
+    slot_uri: dp_mse:heat_source_model
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: HeatSourceModelEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  heat_source_parameters:
+    is_a: has_quantitative_attribute
+    description: Parameters of the heat-source model with units (e.g. semi-axes and front and rear fractions
+      of a double ellipsoid, beam diameter with its definition, absorbed fraction of the power).
+    slot_uri: dp_mse:heat_source_parameters
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000013
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  modelled_effects:
+    description: Physical effects included and those neglected (e.g. Marangoni flow, recoil pressure, evaporation,
+      latent heat, plasticity, phase transformations, thermal expansion, temperature dependence of the material
+      data).
+    slot_uri: dp_mse:modelled_effects
+    range: string
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  boundary_conditions:
+    description: Thermal and mechanical boundary conditions (e.g. heat transfer coefficient and ambient
+      temperature per surface, radiation, clamping, symmetry).
+    slot_uri: dp_mse:boundary_conditions
+    range: string
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  initial_state:
+    description: Initial temperature, geometry and material state (e.g. preheating, powder packing density
+      and size distribution with the packing generator, synthetic initial grain structure).
+    slot_uri: dp_mse:initial_state
+    range: string
+    annotations:
+      catalogue_ids: TC51
+      term_file: process_simulation
+  input_data_source:
+    description: Source of each material and model input — own test (named), literature or database (reference
+      and version), fitted (see ModelCalibration) or assumed.
+    slot_uri: dp_mse:input_data_source
+    range: string
+    annotations:
+      catalogue_ids: TC51, O26
+      term_file: process_simulation
+  validation_kind:
+    description: What the results were compared with (own measurement, literature data, result of another
+      code, analytical solution, none).
+    slot_uri: dp_mse:validation_kind
+    range: DefinedTerm
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    annotations:
+      catalogue_ids: TC51, G23
+      term_file: process_simulation
+  validated_quantities:
+    description: Quantities compared with the reference and the deviation found (e.g. torque within 3.2
+      %, melt-pool length 15 % off).
+    slot_uri: dp_mse:validated_quantities
+    range: string
+    annotations:
+      catalogue_ids: TC51, G23
+      term_file: process_simulation
+  simulation_couplings:
+    description: Links to preceding models whose results this simulation uses (chain of models).
+    slot_uri: dp_mse:simulation_couplings
+    range: SimulationCoupling
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  model_calibrations:
+    description: Calibrations whose fitted parameters this simulation uses. Calibrations are registry records
+      (procedures with an IRI), referenced here.
+    slot_uri: dp_mse:model_calibrations
+    range: ModelCalibration
+    multivalued: true
+    inlined: false
+    inlined_as_list: false
+
+  # --- SimulationCoupling ----------------------------------------------------
+  upstream_result:
+    description: Result of the preceding simulation, or a generated input such as a synthetic microstructure,
+      that this simulation uses.
+    slot_uri: dp_mse:upstream_result
+    range: Dataset
+    inlined: false
+    broad_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: O29
+      term_file: process_simulation
+  transferred_quantity:
+    description: Quantity handed over (e.g. temperature field, cooling rate, melt-pool shape, grain structure,
+      inherent strain).
+    slot_uri: dp_mse:transferred_quantity
+    range: DefinedTerm
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    annotations:
+      catalogue_ids: O29
+      term_file: process_simulation
+  transfer_method:
+    description: How the quantity was handed over (interpolation between meshes, averaging, idealisation
+      such as a constant cooling rate instead of the computed history; one-way or two-way coupling).
+    slot_uri: dp_mse:transfer_method
+    range: string
+    annotations:
+      catalogue_ids: O29
+      term_file: process_simulation
+
+  # --- SystemIdentification --------------------------------------------------
+  excitation_signal:
+    description: Input signal used to excite the process (step, pseudo-random binary sequence, chirp, normal
+      operation), with amplitude and duration.
+    slot_uri: dp_mse:excitation_signal
+    range: string
+    annotations:
+      catalogue_ids: TC52
+      term_file: process_control
+  operating_point:
+    description: Settings and process state around which the model is valid (e.g. the power, speed and layer
+      around which the steps were applied).
+    slot_uri: dp_mse:operating_point
+    range: string
+    annotations:
+      catalogue_ids: TC52
+      term_file: process_control
+  model_structure:
+    description: Structure of the identified model, from the list of model structures, and whether it is
+      continuous or discrete in time.
+    slot_uri: dp_mse:model_structure
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: ModelStructureEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    annotations:
+      catalogue_ids: TC52, D56
+      term_file: process_control
+  model_order:
+    description: Order of the identified model (number of poles, or of past inputs and outputs), with how
+      it was chosen.
+    slot_uri: dp_mse:model_order
+    range: integer
+    annotations:
+      catalogue_ids: TC52, D56
+      term_file: process_control
+  identification_mode:
+    description: Offline or online (recursive) identification, and in open or closed loop.
+    slot_uri: dp_mse:identification_mode
+    range: string
+    annotations:
+      catalogue_ids: TC52
+      term_file: process_control
+
+classes:
+
+  ModelCalibration:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: Record of how parameters of a process model were obtained from experiments, and how the
+      uncertainty of its results was assessed. Links calibration data to the model parameters.
+    slots:
+    - calibrated_model
+    - calibrated_parameters
+    - calibration_experiment
+    - fitting_method
+    - uncertainty_method
+    slot_usage:
+      based_on:
+        range: ModelCalibration
+      previous_version:
+        range: ModelCalibration
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: O26
+      term_file: machining
+      mapping_note: PMDco calibration process compares instrument readings with reference standards; here
+        a model is fitted to measurements
+
+  SimulationProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    description: A simulation of a manufacturing process or of the material response, described like a test
+      procedure. Fitted parameters are recorded with ModelCalibration.
+    slots:
+    - model_kind
+    - simulation_software
+    - discretisation
+    - time_step
+    - heat_source_model
+    - heat_source_parameters
+    - modelled_effects
+    - boundary_conditions
+    - initial_state
+    - input_data_source
+    - validation_kind
+    - validated_quantities
+    - simulation_couplings
+    - model_calibrations
+    slot_usage:
+      based_on:
+        range: SimulationProcedure
+      previous_version:
+        range: SimulationProcedure
+    close_mappings:
+    - pmd:PMD_0000933
+    annotations:
+      catalogue_ids: TC51, O8, G23
+      term_file: process_simulation
+
+  SimulationCoupling:
+    class_uri: dp_mse:SimulationCoupling
+    description: Inlined record of one link in a chain of models, held by the receiving SimulationProcedure.
+    slots:
+    - upstream_result
+    - transferred_quantity
+    - transfer_method
+    related_mappings:
+    - pmd:PMD_0000866
+    annotations:
+      catalogue_ids: O29
+      term_file: process_simulation
+      mapping_note: PMDco multiscale simulation, the process that such links make up
+
+  SystemIdentification:
+    is_a: ModelCalibration
+    class_uri: prov:Plan
+    description: Record of how a dynamic process model was identified from measured data for control, an
+      observer or a simulation. A kind of ModelCalibration.
+    slots:
+    - excitation_signal
+    - operating_point
+    - model_structure
+    - model_order
+    - identification_mode
+    slot_usage:
+      based_on:
+        range: SystemIdentification
+      previous_version:
+        range: SystemIdentification
+    annotations:
+      catalogue_ids: TC52
+      term_file: process_control
+      mapping_note: no PMDco class for system identification
+
+  Simulation:
+    is_a: DataGeneratingActivity
+    class_uri: prov:Activity
+    mixins:
+    - ProcessStepMixin
+    description: A simulation run that produces data about a manufacturing process, a workpiece or a material.
+      It realizes a SimulationProcedure and is carried out by software.
+    slots:
+    - id
+    - record_type
+    - investigated_property
+    slot_usage:
+      realized_plan:
+        range: SimulationProcedure
+        inlined: true
+      has_quantitative_attribute:
+        range: Quantity
+    close_mappings:
+    - m4i:ProcessingStep
+    annotations:
+      added_by: dp_mse extension 2026-12-09 [claude], see worklog E12
+
+  SimulationDataset:
+    is_a: Dataset
+    class_uri: dcat:Dataset
+    description: A dcat:Dataset produced by a Simulation, about the manufacturing process, workpiece or
+      material that was simulated.
+    slot_usage:
+      was_generated_by:
+        range: Simulation
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      is_about_activity:
+        range: ManufacturingProcess
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      is_about_entity:
+        range: EvaluatedEntity
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+    annotations:
+      added_by: dp_mse extension 2026-12-09 [claude], see worklog E12
+
+enums:
+
+  HeatSourceModelEnum:
+    description: Models of the energy input in welding and AM simulations.
+    permissible_values:
+      gaussian_surface_flux:
+        description: Heat flux on the surface with a Gaussian distribution around the beam axis.
+        meaning: dp_mse_vocab:gaussian_surface_flux
+        annotations:
+          catalogue_ids: TC51
+          term_file: process_simulation
+          group: Heat-source models
+      double_ellipsoid_heat_source:
+        description: Volumetric Gaussian heat source after Goldak, made of a front and a rear quarter ellipsoid
+          with semi-axes a, b, c_f, c_r and fractions f_f + f_r = 2.
+        meaning: dp_mse_vocab:double_ellipsoid_heat_source
+        annotations:
+          catalogue_ids: TC51
+          term_file: process_simulation
+          group: Heat-source models
+      ray_tracing_heat_source:
+        description: Energy deposited by traced rays, with absorption at each reflection on a resolved or
+          tracked surface.
+        meaning: dp_mse_vocab:ray_tracing_heat_source
+        annotations:
+          catalogue_ids: TC51
+          term_file: process_simulation
+          group: Heat-source models
+      prescribed_melt_pool_region:
+        description: Region of the melt-pool shape (e.g. from a prior flow simulation) held at the melting
+          temperature as a Dirichlet condition.
+        meaning: dp_mse_vocab:prescribed_melt_pool_region
+        annotations:
+          catalogue_ids: TC51, O29
+          term_file: process_simulation
+          group: Heat-source models
+
+  ModelKindEnum:
+    description: Kinds of process and material simulation.
+    permissible_values:
+      thermal_fe_simulation:
+        description: Transient heat conduction by finite elements with an equivalent heat source; melt flow
+          neglected.
+        meaning: dp_mse_vocab:thermal_fe_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51
+          term_file: process_simulation
+          group: Simulation model kinds
+      thermomechanical_fe_simulation:
+        description: Temperatures, stresses and distortion by finite elements, possibly with phase transformations.
+        meaning: dp_mse_vocab:thermomechanical_fe_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51
+          term_file: process_simulation
+          group: Simulation model kinds
+      melt_pool_flow_simulation:
+        description: Heat transfer and melt flow with a tracked free surface (ALE, volume of fluid or level
+          set).
+        meaning: dp_mse_vocab:melt_pool_flow_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51
+          term_file: process_simulation
+          group: Simulation model kinds
+      discrete_element_simulation:
+        description: Motion of individual particles with contact models (e.g. powder spreading, bulk flow).
+        meaning: dp_mse_vocab:discrete_element_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51, O26
+          term_file: process_simulation
+          group: Simulation model kinds
+      cellular_automaton_simulation:
+        description: Nucleation and growth of grains on a cell grid, driven by a temperature field.
+        meaning: dp_mse_vocab:cellular_automaton_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51, O29
+          term_file: process_simulation
+          group: Simulation model kinds
+      phase_field_simulation:
+        description: Evolution of phases and precipitates from free-energy and mobility data.
+        meaning: dp_mse_vocab:phase_field_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51, O29
+          term_file: process_simulation
+          group: Simulation model kinds
+      fft_micromechanics_simulation:
+        description: Full-field elastic or elasto-plastic response of a microstructure, computed with an
+          FFT-based solver.
+        meaning: dp_mse_vocab:fft_micromechanics_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51, O29
+          term_file: process_simulation
+          group: Simulation model kinds
+      inherent_strain_simulation:
+        description: Part distortion and residual stress from layer-wise inherent strains obtained from
+          detailed simulations.
+        meaning: dp_mse_vocab:inherent_strain_simulation
+        broad_mappings:
+        - pmd:PMD_0000933
+        annotations:
+          catalogue_ids: TC51, O29
+          term_file: process_simulation
+          group: Simulation model kinds
+
+  ModelStructureEnum:
+    description: Structures of identified process models.
+    permissible_values:
+      fir_model:
+        description: Finite impulse response model; the output depends on past inputs only.
+        meaning: dp_mse_vocab:fir_model
+        annotations:
+          catalogue_ids: TC52
+          term_file: process_control
+          group: Model structures
+      arx_model:
+        description: Autoregressive model with exogenous input; the equation error is assumed to be white
+          noise.
+        meaning: dp_mse_vocab:arx_model
+        annotations:
+          catalogue_ids: TC52
+          term_file: process_control
+          group: Model structures
+      output_error_model:
+        description: Model whose disturbance acts only on the measured output; includes adaptive IIR filters
+          in output-error form.
+        meaning: dp_mse_vocab:output_error_model
+        annotations:
+          catalogue_ids: TC52
+          term_file: process_control
+          group: Model structures
+      hammerstein_model:
+        description: Static nonlinearity followed by a linear dynamic model.
+        meaning: dp_mse_vocab:hammerstein_model
+        annotations:
+          catalogue_ids: TC52
+          term_file: process_control
+          group: Model structures
+      state_space_model:
+        description: Model in state-space form, continuous or discrete in time.
+        meaning: dp_mse_vocab:state_space_model
+        annotations:
+          catalogue_ids: TC52
+          term_file: process_control
+          group: Model structures
+

@@ -1,7 +1,8 @@
 # UC3 - Tandem WAAM of a graded wall, ER70S-6 and 308LSi (after Martina et al. 2019 and Ayan &
 # Kahraman 2022b). A stress test: two power sources, two wires, material changing per layer.
-# Shows what works (device composition, one configuration per power source) and what does not yet
-# (per-wire settings in the procedure, per-layer material). Illustrative values; IRIs invented.
+# Version 2, with the dp_MSE extension: each wire is a MaterialFeed of the procedure (which lot,
+# through which power source, at which speed), and the material per layer is a layer schedule.
+# Version 1 needed generic attributes and free text for both. Illustrative values; IRIs invented.
 
 machines:
   - id: ex:machine/tandem-cell-01
@@ -36,24 +37,20 @@ materials:
     lot_number: "5120"
 
 device_configurations:
-  # Per-wire settings live in the configuration of each power source. There is no named slot for
-  # them here, so they use generic attributes and cannot be overridden reliably (design note 5.4).
+  # The configuration of each power source holds its set-up (synergic line). The wire feed of each
+  # wire is part of the procedure (material_feeds), not of the configuration.
   - id: ex:config/ps-lead-std
     title: "Lead power source, standard pulse set-up"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     configures: ex:machine/power-source-lead-01
-    has_quantitative_attribute:
-      - {title: "wire feed speed", value: 9, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
     has_qualitative_attribute:
       - {title: "synergic line", value: "pulse, 1.2 mm, Ar + 2.5 % CO2"}
   - id: ex:config/ps-trail-std
     title: "Trail power source, standard pulse set-up"
     template_version: "1"
-    template_status: ACTIVE
+    template_status: active
     configures: ex:machine/power-source-trail-01
-    has_quantitative_attribute:
-      - {title: "wire feed speed", value: 9, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
     has_qualitative_attribute:
       - {title: "synergic line", value: "pulse, 1.2 mm, Ar + 2.5 % CO2"}
 
@@ -62,26 +59,66 @@ procedures:
     record_type: WAAMProcedure
     title: "SOP tandem WAAM, graded wall ER70S-6 / 308LSi"
     template_version: "1"
-    template_status: DRAFT
+    template_status: draft
     arc_process_variant:
       - value: "tandem pulsed GMAW, lead and trail"
     travel_speed:
       - {value: 1.2, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
     contact_tip_to_work_distance:
       - {value: 20, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+    torch_angle:
+      - {value: 84, unit: unit:DEG, has_quantity_type: quantitykind:Angle}
     shielding_gas:
       - value: "Ar + 2.5 % CO2"
     shielding_gas_flow_rate:
       - {value: 25, unit: unit:L-PER-MIN, has_quantity_type: quantitykind:VolumeFlowRate}
-    interlayer_dwell_logic: TEMPERATURE_TRIGGERED
+    interlayer_dwell_logic: temperature_triggered
     interpass_temperature:
       - {value: 100, lower_bound: 90, upper_bound: 100, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
-    deposition_strategy: BIDIRECTIONAL
+    deposition_strategy: bidirectional
     number_of_layers: 38
-    # Not expressible as structure yet: which layers use which wire. Kept as text and in the program.
-    has_qualitative_attribute:
-      - {title: "layer material sequence", value: "1-3 ER70S-6; 4 308LSi; 5-9 ER70S-6; 10-15 308LSi; then alternating as in the CNC program"}
-      - {title: "torch angle", value: "84°"}
+    # One feed per wire: which lot, through which power source, at which wire speed.
+    material_feeds:
+      - fed_material: ex:material/wire-er70s6-lot-4711
+        feeding_device: ex:machine/power-source-lead-01
+        feed_role: lead_wire
+        feed_rate:
+          - {value: 9, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+      - fed_material: ex:material/wire-308lsi-lot-5120
+        feeding_device: ex:machine/power-source-trail-01
+        feed_role: trail_wire
+        feed_rate:
+          - {value: 9, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+    gradient_direction: along_build_direction
+    gradient_profile: direct_switch
+    gradient_representation: layer_block_table
+    # Which wire runs in which layers. A block states only what differs from the procedure, here
+    # the feed that runs. The draft SOP fixes layers 1 to 15; later layers follow the robot program.
+    layer_schedule:
+      - first_layer: 1
+        last_layer: 3
+        material_feeds:
+          - fed_material: ex:material/wire-er70s6-lot-4711
+            designed_fraction:
+              - {value: 100, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+      - first_layer: 4
+        last_layer: 4
+        material_feeds:
+          - fed_material: ex:material/wire-308lsi-lot-5120
+            designed_fraction:
+              - {value: 100, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+      - first_layer: 5
+        last_layer: 9
+        material_feeds:
+          - fed_material: ex:material/wire-er70s6-lot-4711
+            designed_fraction:
+              - {value: 100, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+      - first_layer: 10
+        last_layer: 15
+        material_feeds:
+          - fed_material: ex:material/wire-308lsi-lot-5120
+            designed_fraction:
+              - {value: 100, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
 
 workpieces:
   - id: ex:workpiece/fgm-wall-2026-003
@@ -91,7 +128,7 @@ workpieces:
 
 process_steps:
   - id: ex:run/tandem-2026-003
-    record_type: WAAMDeposition
+    record_type: DEDDeposition
     title: ["Tandem deposition of graded wall 2026-003"]
     type: {id: ex:vocab/tandem-gmaw-waam, title: "tandem GMAW-based WAAM"}
     started_at_time: "2026-11-08T09:00:00+01:00"
@@ -103,13 +140,24 @@ process_steps:
       title: "Procedure as run for tandem-2026-003"
       based_on: ex:sop/waam-tandem-fgm-v1
       toolpath_program: {id: ex:files/fgm_wall_tandem.src, title: "Robot program with wire switching"}
+      # The lead wire runs faster in this run. A list is one setting: the run node restates both
+      # feeds, and its list replaces the list of the SOP.
+      material_feeds:
+        - fed_material: ex:material/wire-er70s6-lot-4711
+          feeding_device: ex:machine/power-source-lead-01
+          feed_role: lead_wire
+          feed_rate:
+            - {value: 10, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
+        - fed_material: ex:material/wire-308lsi-lot-5120
+          feeding_device: ex:machine/power-source-trail-01
+          feed_role: trail_wire
+          feed_rate:
+            - {value: 9, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
     uses_configuration:
       - id: ex:run/tandem-2026-003/lead-config
-        title: "Lead power source for run tandem-2026-003"
+        title: "Lead power source for run tandem-2026-003 (unchanged)"
         based_on: ex:config/ps-lead-std
         configures: ex:machine/power-source-lead-01
-        has_quantitative_attribute:
-          - {title: "wire feed speed", value: 10, unit: unit:M-PER-MIN, has_quantity_type: quantitykind:Speed}
       - id: ex:run/tandem-2026-003/trail-config
         title: "Trail power source for run tandem-2026-003 (unchanged)"
         based_on: ex:config/ps-trail-std

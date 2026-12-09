@@ -1,0 +1,16 @@
+# validate-as: ModelCalibration
+# A calibration record in the registry: the fitted parameters of a heat-source model, the
+# experiments they were fitted to, and how the uncertainty was assessed. Simulations that use
+# these parameters reference this record (model_calibrations).
+id: ex:calibration/waam-heat-source-er70s6-v1
+title: "Double-ellipsoid heat source for WAAM with ER70S-6, calibrated"
+template_version: "1"
+template_status: active
+calibrated_model: "double-ellipsoid heat source (Goldak)"
+calibrated_parameters:
+  - {title: "front semi-axis length", value: 4, unit: unit:MilliM, has_quantity_type: quantitykind:Length, value_role: derived}
+  - {title: "rear semi-axis length", value: 12, unit: unit:MilliM, has_quantity_type: quantitykind:Length, value_role: derived}
+  - {title: "arc efficiency", value: 0.8, unit: unit:UNITLESS, has_quantity_type: quantitykind:Dimensionless, value_role: derived}
+calibration_experiment: [ex:dataset/wall-2026-001-thermocouples]
+fitting_method: "least squares on the temperature histories of four thermocouples"
+uncertainty_method: "leave-one-out over the four thermocouples"

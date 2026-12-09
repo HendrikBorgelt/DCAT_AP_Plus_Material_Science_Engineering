@@ -3,7 +3,7 @@
 id: ex:sop/stress-relief-600c-v1
 title: "SOP stress relief 600 °C"
 template_version: "1"
-template_status: ACTIVE
+template_status: active
 type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
 has_quantitative_attribute:
   - {title: "holding temperature", value: 600, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}

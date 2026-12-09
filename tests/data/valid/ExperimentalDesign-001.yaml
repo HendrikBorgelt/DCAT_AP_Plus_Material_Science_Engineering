@@ -1,0 +1,21 @@
+# validate-as: ExperimentalDesign
+# A registry record that links the runs of a parameter study. Each run points to it with
+# part_of_design and names its design point; the factors use slot names of the procedure.
+id: ex:doe/ldded-316l-power-speed
+title: "Laser power and travel speed screening, 316L walls"
+design_type: full_factorial
+design_factors:
+  - factor_setting: laser_power
+    factor_levels:
+      - {value: 1400, unit: unit:W, has_quantity_type: quantitykind:Power}
+      - {value: 1800, unit: unit:W, has_quantity_type: quantitykind:Power}
+  - factor_setting: travel_speed
+    factor_levels:
+      - {value: 8, unit: unit:MilliM-PER-SEC, has_quantity_type: quantitykind:Speed}
+      - {value: 12, unit: unit:MilliM-PER-SEC, has_quantity_type: quantitykind:Speed}
+design_responses:
+  - {id: dp_mse_vocab:relative_density, title: "relative density"}
+  - {id: dp_mse_vocab:track_cross_section_geometry, title: "track cross-section geometry"}
+number_of_runs: 4
+number_of_replicates: 2
+acceptance_criterion: "relative density of at least 99.5 % in all replicates"

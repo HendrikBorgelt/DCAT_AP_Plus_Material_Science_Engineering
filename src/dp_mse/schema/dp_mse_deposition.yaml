@@ -1,0 +1,2668 @@
+# ---------------------------------------------------------------------------
+# dp_MSE deposition
+# Bootstrapped on 2026-12-09 by crc_data_modeling/scripts/terms_to_schema.py from the term
+# sources (catalogue v0.15) and the skeleton; maintained by hand from here on.
+# Decisions: crc_data_modeling/docs/dp_mse_extension/worklog.md
+# ---------------------------------------------------------------------------
+id: https://w3id.org/HendrikBorgelt/dp_MSE/deposition
+name: dp_mse_deposition
+title: dp_MSE deposition
+description: 'Plans and runs of additive deposition: directed energy deposition (arc, laser and electron
+  beam; wire and powder), powder bed fusion and material extrusion. It holds the settings for path, atmosphere,
+  thermal management, energy source, feedstock delivery and multi-material design as mixins, and the inlined
+  records for layer blocks, material feeds, exposure parameter sets, supports and hybrid build schedules.'
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp_mse: https://w3id.org/HendrikBorgelt/dp_MSE/
+  dp_mse_vocab: https://w3id.org/HendrikBorgelt/dp_MSE/vocab/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  prov: http://www.w3.org/ns/prov#
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  schema: http://schema.org/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  quantitykind: http://qudt.org/vocab/quantitykind/
+  m4i: http://w3id.org/nfdi4ing/metadata4ing#
+  obo: http://purl.obolibrary.org/obo/
+  pmd: https://w3id.org/pmd/co/
+  tto: https://w3id.org/pmd/tto/
+  mech: https://w3id.org/pmd/mech/
+  hto: https://w3id.org/pmd/hto/
+  vto: https://w3id.org/pmd/vto/
+  asmo: http://purls.helmholtz-metadaten.de/asmo/
+  time: http://www.w3.org/2006/time#
+  ex: http://example.org/
+default_prefix: dp_mse
+default_range: string
+imports:
+- dp_mse_core
+
+slots:
+
+  # --- DEDDeposition ---------------------------------------------------------
+  build_job_layout:
+    description: How several parts share the build (single part, in series, in parallel with interleaved
+      layers).
+    slot_uri: dp_mse:build_job_layout
+    range: BuildJobLayoutEnum
+    annotations:
+      catalogue_ids: D80
+      term_file: manufacturing_process
+  deposition_time:
+    is_a: has_quantitative_attribute
+    description: Time the heat source was on (arc-on or beam-on time).
+    slot_uri: dp_mse:deposition_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - pmd:PMD_0000143
+    annotations:
+      catalogue_ids: I18
+      term_file: manufacturing_process
+  total_build_time:
+    is_a: has_quantitative_attribute
+    description: Time from the first ignition to the end of the last layer, including dwell times.
+    slot_uri: dp_mse:total_build_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: min
+    close_mappings:
+    - pmd:PMD_0000143
+    annotations:
+      catalogue_ids: I18, O12
+      term_file: manufacturing_process
+  process_events:
+    description: Events, interventions and aborts during the run, with time, layer or position.
+    slot_uri: dp_mse:process_events
+    range: ProcessEvent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    broad_mappings:
+    - obo:BFO_0000117
+    annotations:
+      catalogue_ids: I19, I20, O14
+      term_file: manufacturing_process
+  deposition_efficiency:
+    is_a: has_quantitative_attribute
+    description: Share of the delivered feedstock mass that ends up in the deposit (value role derived).
+    slot_uri: dp_mse:deposition_efficiency
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0000008
+    annotations:
+      catalogue_ids: SM42
+      term_file: manufacturing_process
+      pmdco_proposal: deposition efficiency
+      pmdco_proposal_definition: A process attribute of a deposition process that is the ratio of the feedstock
+        mass incorporated into the deposit to the feedstock mass delivered to the deposition zone.
+  ambient_temperature:
+    is_a: has_quantitative_attribute
+    description: Air temperature at the machine during the run.
+    slot_uri: dp_mse:ambient_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    broad_mappings:
+    - pmd:PMD_0000967
+    annotations:
+      unit_text: °C
+      catalogue_ids: G8
+      term_file: manufacturing_process
+  ambient_humidity:
+    is_a: has_quantitative_attribute
+    description: Relative humidity at the machine or test rig during the run.
+    slot_uri: dp_mse:ambient_humidity
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0080079
+    annotations:
+      catalogue_ids: G8, TC44
+      term_file: manufacturing_process
+
+  # --- DEDProcedure ----------------------------------------------------------
+  deposition_process_type:
+    description: Vendor-neutral process type — energy source (arc, laser, electron beam, plasma) × feedstock
+      form (wire, powder) × atmosphere — with trade names as alternative labels.
+    slot_uri: dp_mse:deposition_process_type
+    range: DefinedTerm
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000900
+    annotations:
+      catalogue_ids: D10, O16
+      term_file: ded_procedure
+      pmdco_proposal: directed energy deposition
+      pmdco_proposal_definition: A primary shaping by additive manufacturing in which a focused heat source
+        (arc, laser or electron beam) melts feedstock (wire or powder) while it is being delivered to the
+        deposition zone.
+  material_feeds:
+    description: The feedstock streams of the deposition — one entry per wire or powder feeder.
+    slot_uri: dp_mse:material_feeds
+    range: MaterialFeed
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    close_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D12, D18, D53, D74
+      term_file: ded_procedure
+  layer_schedule:
+    description: Layer ranges whose settings differ from the procedure-level settings.
+    slot_uri: dp_mse:layer_schedule
+    range: LayerBlock
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    list_elements_ordered: true
+    related_mappings:
+    - obo:BFO_0000117
+    annotations:
+      catalogue_ids: D79, O4
+      term_file: ded_procedure
+      mapping_note: Each layer block plans a temporal part of the deposition.
+  control_mode:
+    description: Whether the deposition runs open loop or closed loop.
+    slot_uri: dp_mse:control_mode
+    range: ControlModeEnum
+    annotations:
+      catalogue_ids: D55
+      term_file: ded_procedure
+  controlled_variable:
+    description: The process output a closed-loop controller keeps at its reference (e.g. layer height,
+      melt-pool width, cooling rate).
+    slot_uri: dp_mse:controlled_variable
+    range: DefinedTerm
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000008
+    annotations:
+      catalogue_ids: D55
+      term_file: ded_procedure
+  manipulated_variable:
+    description: The setting a closed-loop controller adjusts (e.g. travel speed, laser power, wire feed
+      speed).
+    slot_uri: dp_mse:manipulated_variable
+    range: DefinedTerm
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000008
+    annotations:
+      catalogue_ids: D55
+      term_file: ded_procedure
+  controller_parameters:
+    description: Controller and process-model parameters with model identity and version (gains, model coefficients,
+      horizons).
+    slot_uri: dp_mse:controller_parameters
+    range: Document
+    inlined: true
+    related_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: D56
+      term_file: ded_procedure
+  controller_structure:
+    description: Structure of the controller, from the list of controller structures (PID, state feedback,
+      model-predictive, backstepping).
+    slot_uri: dp_mse:controller_structure
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: ControllerStructureEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    annotations:
+      catalogue_ids: D56
+      term_file: ded_procedure
+  control_sampling_time:
+    is_a: has_quantitative_attribute
+    description: Sampling time of the digital controller, and whether it was designed in continuous or discrete
+      time.
+    slot_uri: dp_mse:control_sampling_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    broad_mappings:
+    - pmd:PMD_0000143
+    annotations:
+      catalogue_ids: D56
+      term_file: ded_procedure
+  substrate_preparation:
+    description: Preparation of the substrate before deposition, in order (milling, grinding, sandblasting,
+      brushing, solvent cleaning, drying).
+    slot_uri: dp_mse:substrate_preparation
+    range: string
+    multivalued: true
+    list_elements_ordered: true
+    broad_mappings:
+    - pmd:PMD_0000560
+    annotations:
+      catalogue_ids: D51
+      term_file: ded_procedure
+  reference_trajectory:
+    description: The reference profile a controlled output must follow (e.g. bead width or layer height
+      along the path).
+    slot_uri: dp_mse:reference_trajectory
+    range: Document
+    inlined: true
+    close_mappings:
+    - obo:IAO_0000005
+    annotations:
+      catalogue_ids: D32
+      term_file: ded_procedure
+  hybrid_build_schedule:
+    description: How deposition and machining steps alternate in one build (hybrid additive-subtractive
+      manufacturing).
+    slot_uri: dp_mse:hybrid_build_schedule
+    range: HybridBuildSchedule
+    inlined: true
+
+  # --- DepositionPathSettingsMixin -------------------------------------------
+  travel_speed:
+    is_a: has_quantitative_attribute
+    description: Travel (scanning) speed setpoint of the heat source relative to the substrate.
+    slot_uri: dp_mse:travel_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D21, D106, D108
+      term_file: ded_procedure
+      pmdco_proposal: travel speed
+      pmdco_proposal_definition: A speed of the relative motion between the heat source and the substrate
+        along the deposition path during a deposition process.
+      mapping_note: Constant, per layer block, or along the path; as controller output it becomes a time
+        series.
+  deposition_strategy:
+    description: Deposition pattern or scan strategy (unidirectional, bidirectional, zigzag, contour plus
+      infill, cross-hatch, spiral, oscillation).
+    slot_uri: dp_mse:deposition_strategy
+    range: DepositionStrategyEnum
+    broad_mappings:
+    - obo:IAO_0000007
+    annotations:
+      catalogue_ids: D23
+      term_file: ded_procedure
+      pmdco_proposal: deposition path pattern
+      pmdco_proposal_definition: An action specification that prescribes the geometric pattern and order
+        in which deposition tracks are laid down within a layer.
+      mapping_note: The enumeration of the skeleton needs contour/infill, cross-hatch and rotation values
+        (catalogue D23).
+  programmed_layer_height:
+    is_a: has_quantitative_attribute
+    description: Programmed z-increment per layer, and how it is adapted (fixed, calibrated, controlled).
+    slot_uri: dp_mse:programmed_layer_height
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0080066
+    annotations:
+      catalogue_ids: D26, D106, D125
+      term_file: ded_procedure
+      pmdco_proposal: layer height increment
+      pmdco_proposal_definition: A height by which the heat source is raised between two consecutive layers,
+        as prescribed in a deposition plan.
+  number_of_layers:
+    description: Planned number of layers.
+    slot_uri: dp_mse:number_of_layers
+    range: integer
+    annotations:
+      catalogue_ids: D27
+      term_file: ded_procedure
+  toolpath_program:
+    description: The machine or robot program that holds positions, speeds and per-segment changes, with
+      generating software and version.
+    slot_uri: dp_mse:toolpath_program
+    range: Document
+    inlined: true
+    close_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: D22, D122
+      term_file: ded_procedure
+  layer_rotation_angle:
+    is_a: has_quantitative_attribute
+    description: Angle by which the track direction is rotated from one layer to the next (e.g. 90°).
+    slot_uri: dp_mse:layer_rotation_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: D23
+      term_file: ded_procedure
+  start_point_rule:
+    description: How the start point of a layer or contour is chosen (fixed, alternating, random).
+    slot_uri: dp_mse:start_point_rule
+    range: string
+    annotations:
+      catalogue_ids: D23
+      term_file: ded_procedure
+  oscillation_amplitude:
+    is_a: has_quantitative_attribute
+    description: Amplitude (or width) of a weaving motion across the travel direction.
+    slot_uri: dp_mse:oscillation_amplitude
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      catalogue_ids: D24
+      term_file: ded_procedure
+  oscillation_frequency:
+    is_a: has_quantitative_attribute
+    description: Frequency of a weaving motion.
+    slot_uri: dp_mse:oscillation_frequency
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Hz
+    close_mappings:
+    - pmd:PMD_0025007
+    annotations:
+      catalogue_ids: D24
+      term_file: ded_procedure
+  hatch_distance:
+    is_a: has_quantitative_attribute
+    description: Distance between the centre lines of adjacent tracks within a layer (step-over).
+    slot_uri: dp_mse:hatch_distance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D25
+      term_file: ded_procedure
+      pmdco_proposal: hatch distance
+      pmdco_proposal_definition: A distance between the centre lines of two adjacent deposition tracks of
+        the same layer.
+  track_overlap:
+    is_a: has_quantitative_attribute
+    description: Overlap of adjacent tracks as share of the track width; convertible to hatch_distance only
+      with the track width.
+    slot_uri: dp_mse:track_overlap
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    annotations:
+      catalogue_ids: D25
+      term_file: ded_procedure
+  slicing_method:
+    description: How the part was divided into layers, from the list of slicing methods (planar, adaptive,
+      multi-direction, curved layers); with curved layers the layer height is measured along the normal
+      of the layer surface.
+    slot_uri: dp_mse:slicing_method
+    range: DefinedTerm
+    inlined: true
+    bindings:
+    - range: SlicingMethodEnum
+      binds_value_of: id
+      obligation_level: RECOMMENDED
+    annotations:
+      catalogue_ids: D125
+      term_file: ded_procedure
+  torch_angle:
+    is_a: has_quantitative_attribute
+    description: Work and travel angle of the torch or processing head relative to the surface normal.
+    slot_uri: dp_mse:torch_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: D28, D108, D125
+      term_file: ded_procedure
+  deposition_orientation:
+    description: Orientation of the deposition relative to gravity (welding positions PA–PE per ISO 6947,
+      or reoriented by a positioner).
+    slot_uri: dp_mse:deposition_orientation
+    range: DepositionOrientationEnum
+    annotations:
+      catalogue_ids: D66
+      term_file: ded_procedure
+  target_geometry:
+    description: The CAD model or drawing of the intended part, with nominal dimensions.
+    slot_uri: dp_mse:target_geometry
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: D31
+      term_file: ded_procedure
+  bead_sequence:
+    description: Order in which beads and layers are deposited, when not given by the toolpath program.
+    slot_uri: dp_mse:bead_sequence
+    range: string
+    broad_mappings:
+    - obo:IAO_0000007
+    annotations:
+      catalogue_ids: D33
+      term_file: ded_procedure
+
+  # --- MultiMaterialDesignMixin ----------------------------------------------
+  gradient_direction:
+    description: Direction in which the composition changes (along the build direction, along the scan direction,
+      radial).
+    slot_uri: dp_mse:gradient_direction
+    range: GradientDirectionEnum
+    annotations:
+      catalogue_ids: D81
+      term_file: ded_procedure
+  gradient_profile:
+    description: How the composition changes (direct switch, steps, linear, non-linear, via interlayer).
+    slot_uri: dp_mse:gradient_profile
+    range: GradientProfileEnum
+    annotations:
+      catalogue_ids: D81
+      term_file: ded_procedure
+  composition_step:
+    is_a: has_quantitative_attribute
+    description: Change of the designed composition from one layer block to the next.
+    slot_uri: dp_mse:composition_step
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      unit_text: wt%
+      catalogue_ids: D81
+      term_file: ded_procedure
+  layers_per_composition:
+    description: Number of layers deposited with each designed composition.
+    slot_uri: dp_mse:layers_per_composition
+    range: integer
+    annotations:
+      catalogue_ids: D81
+      term_file: ded_procedure
+  interlayer_material:
+    description: A material inserted between two materials to avoid brittle phases (powder layers, sheet).
+    slot_uri: dp_mse:interlayer_material
+    range: Material
+    inlined: false
+    broad_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D81, D89
+      term_file: ded_procedure
+  designed_composition_profile:
+    description: The intended composition per layer block; the setpoint against which measured profiles
+      are compared.
+    slot_uri: dp_mse:designed_composition_profile
+    range: Document
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000551
+    annotations:
+      catalogue_ids: D81, SM43, O17
+      term_file: ded_procedure
+  gradient_representation:
+    description: How the designed material distribution is represented (table of layer blocks, gradation
+      law, voxel model, function of position).
+    slot_uri: dp_mse:gradient_representation
+    range: GradientRepresentationEnum
+    annotations:
+      catalogue_ids: D109
+      term_file: ded_procedure
+  gradation_law:
+    description: Mathematical law of a continuous gradient (linear, power law, exponential, sigmoid), with
+      its parameters in gradation_exponent.
+    slot_uri: dp_mse:gradation_law
+    range: GradationLawEnum
+    annotations:
+      catalogue_ids: D109
+      term_file: ded_procedure
+  gradation_exponent:
+    is_a: has_quantitative_attribute
+    description: Parameter of the gradation law (e.g. the exponent of a power-law gradient).
+    slot_uri: dp_mse:gradation_exponent
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: D109
+      term_file: ded_procedure
+  designed_distribution_file:
+    description: File holding a voxel or function representation of the designed material distribution,
+      with its resolution.
+    slot_uri: dp_mse:designed_distribution_file
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: D109
+      term_file: ded_procedure
+  gradient_design_basis:
+    description: How the composition path was chosen (e.g. CALPHAD calculation with software and database,
+      phase fields avoided, intermediate compositions or interlayers).
+    slot_uri: dp_mse:gradient_design_basis
+    range: Derivation
+    inlined: true
+    related_mappings:
+    - pmd:PMD_0000933
+    annotations:
+      catalogue_ids: D109, O8
+      term_file: ded_procedure
+
+  # --- LayerBlock ------------------------------------------------------------
+  first_layer:
+    description: Number of the first layer of the block (counting from 1 at the substrate).
+    slot_uri: dp_mse:first_layer
+    range: integer
+    broad_mappings:
+    - obo:BFO_0000024
+    annotations:
+      catalogue_ids: D79
+      term_file: ded_procedure
+      pmdco_proposal: deposited layer
+      pmdco_proposal_definition: A fiat object part of a workpiece that was produced in one pass of a layer-wise
+        deposition process over the cross-section being built.
+  last_layer:
+    description: Number of the last layer of the block.
+    slot_uri: dp_mse:last_layer
+    range: integer
+    broad_mappings:
+    - obo:BFO_0000024
+    annotations:
+      catalogue_ids: D79
+      term_file: ded_procedure
+
+  # --- MaterialFeed ----------------------------------------------------------
+  fed_material:
+    description: The material lot delivered by this stream.
+    slot_uri: dp_mse:fed_material
+    range: Material
+    inlined: false
+    close_mappings:
+    - obo:OBI_0000293
+    annotations:
+      catalogue_ids: D12, D53, D74
+      term_file: ded_procedure
+  feeding_device:
+    description: The wire feeder, powder feeder or hopper that delivers this stream.
+    slot_uri: dp_mse:feeding_device
+    range: Device
+    inlined: false
+    broad_mappings:
+    - obo:RO_0000057
+    annotations:
+      catalogue_ids: D3, D60
+      term_file: ded_procedure
+  feed_rate:
+    is_a: has_quantitative_attribute
+    description: Physical feed rate of the stream — mass flow for powder, speed (or mass rate) for wire;
+      the quantity kind states which.
+    slot_uri: dp_mse:feed_rate
+    range: Quantity
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0080014
+    annotations:
+      unit_text: g/min or m/min
+      catalogue_ids: D12, D74
+      term_file: ded_procedure
+      mapping_note: For wire this is the wire feed speed of that wire; for powder the calibrated mass flow
+        (role DERIVED when it comes from a calibration).
+  feeder_setpoint:
+    is_a: has_quantitative_attribute
+    description: Setpoint as entered at the feeder, in device units (rpm, r/min, rad/min, V, %).
+    slot_uri: dp_mse:feeder_setpoint
+    range: Quantity
+    inlined: true
+    close_mappings:
+    - hto:HTO_0000032
+    annotations:
+      catalogue_ids: D74
+      term_file: ded_procedure
+  designed_fraction:
+    is_a: has_quantitative_attribute
+    description: Intended share of this stream in the deposited material.
+    slot_uri: dp_mse:designed_fraction
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0020102
+    annotations:
+      unit_text: wt% or vol%
+      catalogue_ids: D53, D81
+      term_file: ded_procedure
+  feed_role:
+    description: Role of the stream (single, lead wire, trail wire, primary powder, secondary powder).
+    slot_uri: dp_mse:feed_role
+    range: FeedRoleEnum
+    annotations:
+      catalogue_ids: D18
+      term_file: ded_procedure
+
+  # --- ArcSourceSettingsMixin ------------------------------------------------
+  arc_process_variant:
+    is_a: has_qualitative_attribute
+    description: Process variant and metal transfer or arc mode as named by the power source (e.g. CMT+P,
+      coldArc, STT, pulsed GTAW), mapped to a vendor-neutral class.
+    slot_uri: dp_mse:arc_process_variant
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000008
+    annotations:
+      catalogue_ids: D10
+      term_file: energy_sources
+      pmdco_proposal: metal transfer mode
+      pmdco_proposal_definition: A process attribute of an arc welding or arc deposition process that characterises
+        how molten metal passes from the electrode to the melt pool (e.g. short circuit, globular, spray,
+        pulsed, controlled short circuit).
+  contact_tip_to_work_distance:
+    is_a: has_quantitative_attribute
+    description: Distance between contact tip and workpiece (stick-out), setpoint or ramp; state which reference
+      distance is meant.
+    slot_uri: dp_mse:contact_tip_to_work_distance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D29
+      term_file: energy_sources
+      pmdco_proposal: contact tip to work distance
+      pmdco_proposal_definition: A distance between the end of the contact tip and the workpiece surface
+        in a gas metal arc process, which sets the free length of the electrically heated wire.
+  synergic_program:
+    description: Identifier of the synergic characteristic line or job (e.g. "coldArcJob 67"); meaningful
+      only with the firmware or database version of the power source.
+    slot_uri: dp_mse:synergic_program
+    range: string
+    broad_mappings:
+    - obo:IAO_0020000
+    annotations:
+      catalogue_ids: D11, O2
+      term_file: energy_sources
+  arc_current:
+    is_a: has_quantitative_attribute
+    description: Arc (welding) current setpoint or reported value; the value role must be stated.
+    slot_uri: dp_mse:arc_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: A
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: D13
+      term_file: energy_sources
+      pmdco_proposal: welding current
+      pmdco_proposal_definition: An electric current that flows through the arc between electrode and workpiece
+        during an arc welding or arc deposition process.
+  arc_voltage:
+    is_a: has_quantitative_attribute
+    description: Arc voltage setpoint or reported value, with the measuring points when measured.
+    slot_uri: dp_mse:arc_voltage
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: V
+    broad_mappings:
+    - pmd:PMD_0000619
+    annotations:
+      catalogue_ids: D14
+      term_file: energy_sources
+      pmdco_proposal: arc voltage
+      pmdco_proposal_definition: An electric potential difference between electrode and workpiece during
+        an arc process, stated for defined measuring points.
+  arc_length_correction:
+    is_a: has_quantitative_attribute
+    description: Arc-length correction of a synergic power source, a device-specific relative setting.
+    slot_uri: dp_mse:arc_length_correction
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    annotations:
+      catalogue_ids: D14
+      term_file: energy_sources
+  pulse_peak_current:
+    is_a: has_quantitative_attribute
+    description: Peak current of a pulsed arc.
+    slot_uri: dp_mse:pulse_peak_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: A
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: D15
+      term_file: energy_sources
+  pulse_base_current:
+    is_a: has_quantitative_attribute
+    description: Base (background) current of a pulsed arc.
+    slot_uri: dp_mse:pulse_base_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: A
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: D15
+      term_file: energy_sources
+  pulse_frequency:
+    is_a: has_quantitative_attribute
+    description: Pulse frequency of a pulsed arc.
+    slot_uri: dp_mse:pulse_frequency
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Hz
+    close_mappings:
+    - pmd:PMD_0025007
+    annotations:
+      catalogue_ids: D15
+      term_file: energy_sources
+  pulse_peak_time:
+    is_a: has_quantitative_attribute
+    description: Duration of the peak phase of one pulse (or the peak-time ratio).
+    slot_uri: dp_mse:pulse_peak_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: ms
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D15
+      term_file: energy_sources
+  waveform_file:
+    description: Waveform definition or export of the power source when the pulse settings are not separable.
+    slot_uri: dp_mse:waveform_file
+    range: Document
+    inlined: true
+    broad_mappings:
+    - obo:IAO_0000310
+    annotations:
+      catalogue_ids: D15
+      term_file: energy_sources
+  polarity:
+    description: Electrode polarity (DCEP, DCEN, AC, variable polarity).
+    slot_uri: dp_mse:polarity
+    range: PolarityEnum
+    annotations:
+      catalogue_ids: D17
+      term_file: energy_sources
+  tungsten_electrode:
+    description: Tungsten electrode type (alloying, e.g. 2 % thoriated) and tip preparation of a GTAW or
+      plasma torch.
+    slot_uri: dp_mse:tungsten_electrode
+    range: string
+    annotations:
+      catalogue_ids: D63
+      term_file: energy_sources
+  arc_length:
+    is_a: has_quantitative_attribute
+    description: Distance between electrode tip and workpiece surface in GTAW and plasma processes.
+    slot_uri: dp_mse:arc_length
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      catalogue_ids: D63
+      term_file: energy_sources
+      pmdco_proposal: arc length
+      pmdco_proposal_definition: A length of the arc column between the electrode tip and the workpiece
+        surface.
+  plasma_gas:
+    is_a: has_qualitative_attribute
+    description: Plasma (orifice) gas of a plasma arc torch.
+    slot_uri: dp_mse:plasma_gas
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: D64
+      term_file: energy_sources
+  plasma_gas_flow_rate:
+    is_a: has_quantitative_attribute
+    description: Flow rate of the plasma gas, separate from the shielding gas.
+    slot_uri: dp_mse:plasma_gas_flow_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: L/min
+    broad_mappings:
+    - pmd:PMD_0020226
+    annotations:
+      catalogue_ids: D64
+      term_file: energy_sources
+
+  # --- LaserSourceSettingsMixin ----------------------------------------------
+  laser_power:
+    is_a: has_quantitative_attribute
+    description: Laser power setpoint (nominal); per layer block or per material when it varies.
+    slot_uri: dp_mse:laser_power
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: W
+    close_mappings:
+    - pmd:PMD_0080016
+    annotations:
+      catalogue_ids: D67
+      term_file: energy_sources
+  laser_spot_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of the beam on the workpiece surface (or at focus), with the definition used.
+    slot_uri: dp_mse:laser_spot_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D68
+      term_file: energy_sources
+      pmdco_proposal: laser spot diameter
+      pmdco_proposal_definition: A diameter of a laser beam cross-section in a stated plane (focal plane
+        or workpiece surface), determined by a stated intensity criterion such as 1/e² or 86 % power content.
+  spot_definition:
+    description: Criterion and plane of the stated spot diameter (1/e², D86, FWHM, nominal; at focus or
+      on the surface).
+    slot_uri: dp_mse:spot_definition
+    range: SpotDefinitionEnum
+    multivalued: true
+    annotations:
+      catalogue_ids: D68
+      term_file: energy_sources
+  focus_offset:
+    is_a: has_quantitative_attribute
+    description: Signed distance between the laser focal plane and the workpiece surface, with the sign
+      convention (positive = focus above the surface).
+    slot_uri: dp_mse:focus_offset
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D69
+      term_file: energy_sources
+      pmdco_proposal: focal position offset
+      pmdco_proposal_definition: A signed distance along the beam axis between the focal plane of a laser
+        beam and the workpiece surface.
+  beam_intensity_profile:
+    description: Intensity distribution of the beam in the working plane (Gaussian, top-hat, TEM00, ring).
+    slot_uri: dp_mse:beam_intensity_profile
+    range: BeamProfileEnum
+    annotations:
+      catalogue_ids: D70
+      term_file: energy_sources
+  laser_pulse_energy:
+    is_a: has_quantitative_attribute
+    description: Energy of one laser pulse (pulsed sources).
+    slot_uri: dp_mse:laser_pulse_energy
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: J
+    broad_mappings:
+    - pmd:PMD_0020142
+    annotations:
+      catalogue_ids: D71
+      term_file: energy_sources
+  laser_pulse_duration:
+    is_a: has_quantitative_attribute
+    description: Duration of one laser pulse.
+    slot_uri: dp_mse:laser_pulse_duration
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: ms
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D71
+      term_file: energy_sources
+  laser_pulse_frequency:
+    is_a: has_quantitative_attribute
+    description: Repetition frequency of the laser pulses.
+    slot_uri: dp_mse:laser_pulse_frequency
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Hz
+    close_mappings:
+    - pmd:PMD_0025007
+    annotations:
+      catalogue_ids: D71
+      term_file: energy_sources
+
+  # --- ElectronBeamSettingsMixin ---------------------------------------------
+  beam_current:
+    is_a: has_quantitative_attribute
+    description: Electron-beam current.
+    slot_uri: dp_mse:beam_current
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mA
+    broad_mappings:
+    - pmd:PMD_0080012
+    annotations:
+      catalogue_ids: D72
+      term_file: energy_sources
+  beam_spot_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of the electron-beam spot on the workpiece.
+    slot_uri: dp_mse:beam_spot_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D72
+      term_file: energy_sources
+  beam_deflection_frequency:
+    is_a: has_quantitative_attribute
+    description: Frequency of the beam deflection (sweep or oscillation), with its pattern.
+    slot_uri: dp_mse:beam_deflection_frequency
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Hz
+    close_mappings:
+    - pmd:PMD_0025007
+    annotations:
+      catalogue_ids: D72
+      term_file: energy_sources
+  chamber_pressure:
+    is_a: has_quantitative_attribute
+    description: Pressure in the build chamber during deposition (vacuum level).
+    slot_uri: dp_mse:chamber_pressure
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Pa
+    broad_mappings:
+    - pmd:PMD_0000896
+    annotations:
+      catalogue_ids: D72, G12
+      term_file: energy_sources
+
+  # --- HybridBuildSchedule ---------------------------------------------------
+  machining_interval_layers:
+    description: Number of deposited layers between two machining steps (1 = after every layer; 0 = only
+      after the build).
+    slot_uri: dp_mse:machining_interval_layers
+    range: integer
+    annotations:
+      catalogue_ids: D122
+      term_file: machining
+  slice_thickness_after_machining:
+    is_a: has_quantitative_attribute
+    description: Layer or slice thickness to which each deposit is machined.
+    slot_uri: dp_mse:slice_thickness_after_machining
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      catalogue_ids: D122
+      term_file: machining
+  machining_allowance:
+    is_a: has_quantitative_attribute
+    description: Stock left on the deposit for machining, as planned (value role nominal).
+    slot_uri: dp_mse:machining_allowance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      catalogue_ids: D122, G20
+      term_file: machining
+  removed_stock:
+    is_a: has_quantitative_attribute
+    description: Stock actually removed in a machining step, from heights measured before and after (value
+      role measured).
+    slot_uri: dp_mse:removed_stock
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050153
+    annotations:
+      catalogue_ids: G20
+      term_file: machining
+  head_spindle_offset:
+    description: Offsets in X, Y and Z between the deposition head (torch, nozzle) and the spindle in machine
+      coordinates, with the nozzle gap.
+    slot_uri: dp_mse:head_spindle_offset
+    range: string
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D122
+      term_file: machining
+
+  # --- MaterialExtrusionProcedure --------------------------------------------
+  nozzle_temperature:
+    is_a: has_quantitative_attribute
+    description: Set temperature of the extruder nozzle.
+    slot_uri: dp_mse:nozzle_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D106
+      term_file: other_processes
+  nozzle_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of the extrusion nozzle.
+    slot_uri: dp_mse:nozzle_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D106
+      term_file: other_processes
+  extrusion_multiplier:
+    is_a: has_quantitative_attribute
+    description: Flow factor applied by the slicer to the computed extrusion volume (1.0 = nominal).
+    slot_uri: dp_mse:extrusion_multiplier
+    range: Quantity
+    inlined: true
+    annotations:
+      catalogue_ids: D106
+      term_file: other_processes
+  part_cooling_fan:
+    is_a: has_quantitative_attribute
+    description: Setting of the part-cooling fan (off, or share of full speed), per layer block when it
+      varies.
+    slot_uri: dp_mse:part_cooling_fan
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    annotations:
+      catalogue_ids: D106, D43
+      term_file: other_processes
+  slicer_software:
+    description: Slicer that produced the machine program, with version and profile.
+    slot_uri: dp_mse:slicer_software
+    range: string
+    close_mappings:
+    - obo:IAO_0000010
+    annotations:
+      catalogue_ids: D106, D22, D125
+      term_file: other_processes
+
+  # --- PBFProcedure ----------------------------------------------------------
+  pbf_process_type:
+    description: Vendor-neutral process type (laser or electron-beam powder bed fusion, metal or polymer),
+      with trade names (SLM, LLM, DMLS, SEBM, SLS) as alternative labels.
+    slot_uri: dp_mse:pbf_process_type
+    range: DefinedTerm
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0000900
+    annotations:
+      catalogue_ids: O16
+      term_file: pbf_procedure
+      pmdco_proposal: powder bed fusion
+      pmdco_proposal_definition: A primary shaping by additive manufacturing in which a heat source (laser
+        or electron beam) selectively fuses regions of a powder layer that was spread over a build platform,
+        layer by layer.
+  exposure_parameter_sets:
+    description: The beam settings per region kind of the part (contour, infill, support, up-skin, down-skin,
+      preheat).
+    slot_uri: dp_mse:exposure_parameter_sets
+    range: ExposureParameterSet
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    broad_mappings:
+    - obo:BFO_0000051
+    annotations:
+      catalogue_ids: D101, O18
+      term_file: pbf_procedure
+  support_specification:
+    description: The support structures of the build job or part.
+    slot_uri: dp_mse:support_specification
+    range: SupportSpecification
+    inlined: true
+    annotations:
+      catalogue_ids: D104
+      term_file: pbf_procedure
+
+  # --- PowderBedSettingsMixin ------------------------------------------------
+  recoater_speed:
+    is_a: has_quantitative_attribute
+    description: Speed of the recoater blade, roller or rake while spreading a layer.
+    slot_uri: dp_mse:recoater_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D100, G15
+      term_file: pbf_procedure
+  powder_dosing_factor:
+    is_a: has_quantitative_attribute
+    description: Powder supplied per layer relative to the layer volume (dosing factor), or the dosing-piston
+      step.
+    slot_uri: dp_mse:powder_dosing_factor
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    annotations:
+      catalogue_ids: D100, G15
+      term_file: pbf_procedure
+  recoating_passes:
+    description: Number of recoater passes per layer (single or double recoating).
+    slot_uri: dp_mse:recoating_passes
+    range: integer
+    annotations:
+      catalogue_ids: D100
+      term_file: pbf_procedure
+  build_platform_temperature:
+    is_a: has_quantitative_attribute
+    description: Temperature at which the build platform is held during the whole build (platform heating,
+      or EB build temperature).
+    slot_uri: dp_mse:build_platform_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D42, D103, D106
+      term_file: pbf_procedure
+  scan_field_size:
+    is_a: has_quantitative_attribute
+    description: Edge length of an island (chessboard field) or width of a stripe.
+    slot_uri: dp_mse:scan_field_size
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0040001
+    annotations:
+      catalogue_ids: D102
+      term_file: pbf_procedure
+  initial_scan_rotation:
+    is_a: has_quantitative_attribute
+    description: Angle of the scan vectors in the first layer relative to the part or platform axes (e.g.
+      45°); the increment per layer is layer_rotation_angle.
+    slot_uri: dp_mse:initial_scan_rotation
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: D102
+      term_file: pbf_procedure
+  contour_count:
+    description: Number of contour passes per layer (with their offsets in the exposure parameter sets).
+    slot_uri: dp_mse:contour_count
+    range: integer
+    annotations:
+      catalogue_ids: D102
+      term_file: pbf_procedure
+  layer_preheat_stages:
+    description: EB-PBF preheat scans per layer (e.g. Preheat I over the bed, Preheat II over melt areas
+      plus a margin), with defocus, current and speed.
+    slot_uri: dp_mse:layer_preheat_stages
+    range: ExposureParameterSet
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    annotations:
+      catalogue_ids: D103
+      term_file: pbf_procedure
+  gas_flow_velocity:
+    is_a: has_quantitative_attribute
+    description: Velocity (and direction) of the inert gas cross-flow over the powder bed.
+    slot_uri: dp_mse:gas_flow_velocity
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: m/s
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: G16, D38
+      term_file: pbf_procedure
+
+  # --- ExposureParameterSet --------------------------------------------------
+  region_kind:
+    description: Region of the part the set applies to (contour, infill or bulk, support, up-skin, down-skin,
+      preheat, MultiBeam contour).
+    slot_uri: dp_mse:region_kind
+    range: RegionKindEnum
+    annotations:
+      catalogue_ids: D101, D103
+      term_file: pbf_procedure
+
+  # --- SupportSpecification --------------------------------------------------
+  support_type:
+    description: Kind of support (cone, block, lattice, tree, line).
+    slot_uri: dp_mse:support_type
+    range: SupportTypeEnum
+    annotations:
+      catalogue_ids: D104
+      term_file: pbf_procedure
+  support_height:
+    is_a: has_quantitative_attribute
+    description: Height of the supports between platform (or part) and the supported surface.
+    slot_uri: dp_mse:support_height
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0080066
+    annotations:
+      catalogue_ids: D104
+      term_file: pbf_procedure
+  support_spacing:
+    is_a: has_quantitative_attribute
+    description: Distance between neighbouring supports.
+    slot_uri: dp_mse:support_spacing
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D104
+      term_file: pbf_procedure
+  support_contact_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of a support at its contact with the part.
+    slot_uri: dp_mse:support_contact_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D104
+      term_file: pbf_procedure
+  support_removal_method:
+    description: How parts were separated from supports and platform (mechanically, wire EDM, saw).
+    slot_uri: dp_mse:support_removal_method
+    range: string
+    broad_mappings:
+    - pmd:PMD_0000614
+    annotations:
+      catalogue_ids: D104, SI6
+      term_file: pbf_procedure
+
+  # --- AtmosphereSettingsMixin -----------------------------------------------
+  shielding_gas:
+    is_a: has_qualitative_attribute
+    description: Shielding gas composition or trade name, resolved to a composition.
+    slot_uri: dp_mse:shielding_gas
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: D34
+      term_file: thermal_and_atmosphere
+      pmdco_proposal: shielding gas
+      pmdco_proposal_definition: A gas or gas mixture supplied to the deposition zone to protect molten
+        and hot material from reaction with the surrounding atmosphere.
+  shielding_gas_flow_rate:
+    is_a: has_quantitative_attribute
+    description: Shielding gas flow rate setpoint, with how it is set (flowmeter or mass-flow controller).
+    slot_uri: dp_mse:shielding_gas_flow_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: L/min
+    broad_mappings:
+    - pmd:PMD_0020226
+    annotations:
+      catalogue_ids: D36
+      term_file: thermal_and_atmosphere
+      pmdco_proposal: shielding gas flow rate
+      pmdco_proposal_definition: A flow rate of shielding gas supplied to the deposition zone during a deposition
+        process.
+      mapping_note: Keep the value and unit as printed; the corpus uses L/min, Nl/min, SCFH and m³/h.
+  gas_purity:
+    is_a: has_quantitative_attribute
+    description: Purity or grade of a process gas, as volume fraction of the main component.
+    slot_uri: dp_mse:gas_purity
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '%'
+    broad_mappings:
+    - pmd:PMD_0020104
+    annotations:
+      catalogue_ids: D35
+      term_file: thermal_and_atmosphere
+  gas_postflow_time:
+    is_a: has_quantitative_attribute
+    description: Time the shielding gas keeps flowing after the heat source is switched off.
+    slot_uri: dp_mse:gas_postflow_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D37
+      term_file: thermal_and_atmosphere
+      mapping_note: Chen23 defines post-flow by temperature ("until room temperature"); then state it as
+        a target temperature instead.
+  oxygen_limit:
+    is_a: has_quantitative_attribute
+    description: Maximum oxygen content of the build atmosphere allowed to start or continue the deposition.
+    slot_uri: dp_mse:oxygen_limit
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '[ppm]'
+    broad_mappings:
+    - pmd:PMD_0020104
+    annotations:
+      unit_text: ppm
+      catalogue_ids: D38
+      term_file: thermal_and_atmosphere
+  moisture_limit:
+    is_a: has_quantitative_attribute
+    description: Maximum water-vapour content of the build atmosphere (glove-box set-ups).
+    slot_uri: dp_mse:moisture_limit
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: '[ppm]'
+    broad_mappings:
+    - pmd:PMD_0020104
+    annotations:
+      unit_text: ppm
+      catalogue_ids: D38
+      term_file: thermal_and_atmosphere
+  build_environment:
+    description: Kind of build atmosphere used in the run (vacuum, inert chamber, glove box, local shielding
+      only, ambient).
+    slot_uri: dp_mse:build_environment
+    range: BuildEnvironmentEnum
+    annotations:
+      catalogue_ids: D6, D38
+      term_file: thermal_and_atmosphere
+  additional_shielding:
+    description: Shielding beyond the torch or nozzle gas (trailing shield, extra gas jets, chamber purge
+      procedure).
+    slot_uri: dp_mse:additional_shielding
+    range: string
+    annotations:
+      catalogue_ids: D38, D76
+      term_file: thermal_and_atmosphere
+  gas_supply_pressure:
+    is_a: has_quantitative_attribute
+    description: Supply pressure of a process gas.
+    slot_uri: dp_mse:gas_supply_pressure
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: bar
+    broad_mappings:
+    - pmd:PMD_0000896
+    annotations:
+      catalogue_ids: D39
+      term_file: thermal_and_atmosphere
+
+  # --- ThermalManagementSettingsMixin ----------------------------------------
+  interpass_temperature:
+    is_a: has_quantitative_attribute
+    description: Target interpass temperature, with tolerance as lower and upper bound.
+    slot_uri: dp_mse:interpass_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D40
+      term_file: thermal_and_atmosphere
+  interlayer_dwell_logic:
+    description: How the wait between layers is decided (fixed time, temperature-triggered, scheduled, continuous,
+      consequence of the build job).
+    slot_uri: dp_mse:interlayer_dwell_logic
+    range: DwellLogicEnum
+    annotations:
+      catalogue_ids: D41
+      term_file: thermal_and_atmosphere
+  interlayer_dwell_time:
+    is_a: has_quantitative_attribute
+    description: Fixed dwell time between layers when the dwell logic is fixed_time.
+    slot_uri: dp_mse:interlayer_dwell_time
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: s
+    close_mappings:
+    - hto:HTO_0000008
+    annotations:
+      catalogue_ids: D41
+      term_file: thermal_and_atmosphere
+  preheat_temperature:
+    is_a: has_quantitative_attribute
+    description: Substrate temperature at the start of the deposition; room temperature states "no preheat".
+    slot_uri: dp_mse:preheat_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    close_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D42, D44
+      term_file: thermal_and_atmosphere
+  coolant_temperature:
+    is_a: has_quantitative_attribute
+    description: Setpoint temperature of the coolant of a cooled build platform or stage.
+    slot_uri: dp_mse:coolant_temperature
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: Cel
+    broad_mappings:
+    - hto:HTO_0000006
+    annotations:
+      unit_text: °C
+      catalogue_ids: D43
+      term_file: thermal_and_atmosphere
+  substrate_insulation:
+    is_a: has_qualitative_attribute
+    description: Passive thermal boundary under the substrate (insulating material and thickness).
+    slot_uri: dp_mse:substrate_insulation
+    range: QualitativeAttribute
+    inlined: true
+    annotations:
+      catalogue_ids: D82
+      term_file: thermal_and_atmosphere
+
+  # --- WireFeedSettingsMixin -------------------------------------------------
+  wire_feed_speed:
+    is_a: has_quantitative_attribute
+    description: Wire feed speed setpoint; per layer block or along the path when it varies.
+    slot_uri: dp_mse:wire_feed_speed
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: m/min
+    broad_mappings:
+    - pmd:PMD_0080011
+    annotations:
+      catalogue_ids: D12
+      term_file: feedstock_delivery
+      pmdco_proposal: wire feed speed
+      pmdco_proposal_definition: A speed at which filler wire is fed into the deposition zone.
+      mapping_note: Blin21 states a mass rate (g/s); converting needs diameter and density (DEF).
+  wire_feed_angle:
+    is_a: has_quantitative_attribute
+    description: Angle between the wire and the beam or torch axis (or the substrate), for non-consumable-electrode
+      processes.
+    slot_uri: dp_mse:wire_feed_angle
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: deg
+    broad_mappings:
+    - pmd:PMD_0001035
+    annotations:
+      unit_text: °
+      catalogue_ids: D73
+      term_file: feedstock_delivery
+  wire_feed_direction:
+    description: Side from which the wire enters the melt pool relative to the travel direction (front,
+      back, side, coaxial).
+    slot_uri: dp_mse:wire_feed_direction
+    range: WireFeedDirectionEnum
+    annotations:
+      catalogue_ids: D73
+      term_file: feedstock_delivery
+  wire_tip_position:
+    is_a: has_quantitative_attribute
+    description: Position of the wire tip relative to the heat source or the surface (e.g. torch–wire end
+      6 mm, surface–wire tip 10 mm), with the reference stated.
+    slot_uri: dp_mse:wire_tip_position
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D73
+      term_file: feedstock_delivery
+
+  # --- PowderFeedSettingsMixin -----------------------------------------------
+  powder_feed_rate:
+    is_a: has_quantitative_attribute
+    description: Powder mass flow into the nozzle; role specified when set in g/min, derived when converted
+      from a device setpoint via a calibration.
+    slot_uri: dp_mse:powder_feed_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: g/min
+    close_mappings:
+    - pmd:PMD_0080014
+    annotations:
+      catalogue_ids: D74
+      term_file: feedstock_delivery
+  powder_feeder_setpoint:
+    is_a: has_quantitative_attribute
+    description: Setpoint as entered at the feeder, in device units (rpm, r/min, rad/min, impeller voltage,
+      %).
+    slot_uri: dp_mse:powder_feeder_setpoint
+    range: Quantity
+    inlined: true
+    close_mappings:
+    - hto:HTO_0000032
+    annotations:
+      catalogue_ids: D74
+      term_file: feedstock_delivery
+  feeder_calibration:
+    description: The feeder configuration with the calibration that converts the setpoint into mass flow
+      (date, curve, method).
+    slot_uri: dp_mse:feeder_calibration
+    range: DeviceConfiguration
+    inlined: false
+    related_mappings:
+    - pmd:PMD_0001039
+    annotations:
+      catalogue_ids: D74, I23, G14
+      term_file: feedstock_delivery
+  carrier_gas:
+    is_a: has_qualitative_attribute
+    description: Gas that transports the powder to the nozzle (Ar, He).
+    slot_uri: dp_mse:carrier_gas
+    range: QualitativeAttribute
+    inlined: true
+    broad_mappings:
+    - pmd:PMD_0020289
+    annotations:
+      catalogue_ids: D75
+      term_file: feedstock_delivery
+      pmdco_proposal: carrier gas
+      pmdco_proposal_definition: A gas stream that transports powder from the feeder through the nozzle
+        to the deposition zone.
+  carrier_gas_flow_rate:
+    is_a: has_quantitative_attribute
+    description: Flow rate of the carrier gas, per feeder when there are several.
+    slot_uri: dp_mse:carrier_gas_flow_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: L/min
+    broad_mappings:
+    - pmd:PMD_0020226
+    annotations:
+      catalogue_ids: D75
+      term_file: feedstock_delivery
+  secondary_gas_flow_rate:
+    is_a: has_quantitative_attribute
+    description: Flow rate of the secondary gas that focuses the powder stream.
+    slot_uri: dp_mse:secondary_gas_flow_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: L/min
+    broad_mappings:
+    - pmd:PMD_0020226
+    annotations:
+      catalogue_ids: D76
+      term_file: feedstock_delivery
+  optics_protection_gas_flow_rate:
+    is_a: has_quantitative_attribute
+    description: Flow rate of the gas that protects the optics or cover glass.
+    slot_uri: dp_mse:optics_protection_gas_flow_rate
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: L/min
+    broad_mappings:
+    - pmd:PMD_0020226
+    annotations:
+      catalogue_ids: D76
+      term_file: feedstock_delivery
+  working_distance:
+    is_a: has_quantitative_attribute
+    description: Distance between the nozzle (stated reference point) and the workpiece surface during deposition.
+    slot_uri: dp_mse:working_distance
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D77, D108
+      term_file: feedstock_delivery
+      pmdco_proposal: nozzle working distance
+      pmdco_proposal_definition: A distance between a stated reference point of a deposition nozzle and
+        the workpiece surface during deposition.
+  powder_focus_offset:
+    is_a: has_quantitative_attribute
+    description: Signed distance between the powder-stream focus and the workpiece surface.
+    slot_uri: dp_mse:powder_focus_offset
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0000141
+    annotations:
+      catalogue_ids: D77
+      term_file: feedstock_delivery
+  powder_spot_diameter:
+    is_a: has_quantitative_attribute
+    description: Diameter of the powder stream at the working plane, with the definition used (e.g. luminosity
+      limits).
+    slot_uri: dp_mse:powder_spot_diameter
+    range: Quantity
+    inlined: true
+    unit:
+      ucum_code: mm
+    broad_mappings:
+    - pmd:PMD_0050051
+    annotations:
+      catalogue_ids: D77, D78
+      term_file: feedstock_delivery
+
+classes:
+
+  WAAMProcedure:
+    is_a: DEDProcedure
+    class_uri: prov:Plan
+    mixins:
+    - ArcSourceSettingsMixin
+    - WireFeedSettingsMixin
+    description: 'Plan of a wire arc additive manufacturing (arc DED) run or template: a DEDProcedure with
+      the arc-source and wire-feed settings (GMAW including CMT, coldArc, STT and pulsed variants, GTAW,
+      plasma). As a template it holds the full parameter set; as a run node it holds only the settings that
+      differ from its template.'
+    comments:
+    - Settings without a named slot go into has_quantitative_attribute / has_qualitative_attribute.
+    slot_usage:
+      based_on:
+        range: WAAMProcedure
+      previous_version:
+        range: WAAMProcedure
+    related_mappings:
+    - pmd:PMD_0000901
+    annotations:
+      term_file: energy_sources
+
+  DEDDeposition:
+    is_a: ManufacturingProcess
+    class_uri: prov:Activity
+    description: A deposition run of a directed energy deposition process (arc, laser or electron beam;
+      wire or powder). Its realized_plan is an inlined DEDProcedure, or one of its subclasses, that is based_on
+      a template. Formerly WAAMDeposition.
+    slots:
+    - build_job_layout
+    - deposition_time
+    - total_build_time
+    - process_events
+    - deposition_efficiency
+    - ambient_temperature
+    - ambient_humidity
+    slot_usage:
+      realized_plan:
+        range: DEDProcedure
+        inlined: true
+    close_mappings:
+    - pmd:PMD_0000900
+    annotations:
+      term_file: manufacturing_process
+
+  DEDProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    mixins:
+    - DepositionPathSettingsMixin
+    - AtmosphereSettingsMixin
+    - ThermalManagementSettingsMixin
+    - MultiMaterialDesignMixin
+    description: Plan of a directed energy deposition run or template. WAAMProcedure, LaserDEDProcedure
+      and ElectronBeamDEDProcedure specialise it.
+    slots:
+    - deposition_process_type
+    - material_feeds
+    - layer_schedule
+    - control_mode
+    - controlled_variable
+    - manipulated_variable
+    - controller_parameters
+    - controller_structure
+    - control_sampling_time
+    - substrate_preparation
+    - fixturing
+    - reference_trajectory
+    - hybrid_build_schedule
+    slot_usage:
+      based_on:
+        range: DEDProcedure
+      previous_version:
+        range: DEDProcedure
+    broad_mappings:
+    - obo:IAO_0000104
+    annotations:
+      term_file: ded_procedure
+
+  DepositionPathSettingsMixin:
+    mixin: true
+    description: Motion, path and build-strategy settings of a deposition plan.
+    slots:
+    - travel_speed
+    - toolpath_program
+    - deposition_strategy
+    - layer_rotation_angle
+    - start_point_rule
+    - oscillation_amplitude
+    - oscillation_frequency
+    - hatch_distance
+    - track_overlap
+    - programmed_layer_height
+    - slicing_method
+    - number_of_layers
+    - torch_angle
+    - deposition_orientation
+    - target_geometry
+    - bead_sequence
+    annotations:
+      catalogue_ids: section 4.8
+      term_file: ded_procedure
+
+  MultiMaterialDesignMixin:
+    mixin: true
+    description: Design of functionally graded and multi-material builds.
+    slots:
+    - gradient_direction
+    - gradient_profile
+    - composition_step
+    - layers_per_composition
+    - interlayer_material
+    - designed_composition_profile
+    - gradient_representation
+    - gradation_law
+    - gradation_exponent
+    - designed_distribution_file
+    - gradient_design_basis
+    annotations:
+      catalogue_ids: D81, O17
+      term_file: ded_procedure
+
+  LayerBlock:
+    class_uri: dp_mse:LayerBlock
+    mixins:
+    - DepositionPathSettingsMixin
+    - AtmosphereSettingsMixin
+    - ThermalManagementSettingsMixin
+    - ArcSourceSettingsMixin
+    - LaserSourceSettingsMixin
+    - ElectronBeamSettingsMixin
+    - WireFeedSettingsMixin
+    - PowderFeedSettingsMixin
+    description: A range of layers with the settings that differ from its procedure. It may carry any slot
+      of the DED setting mixins; only overrides are stated.
+    slots:
+    - first_layer
+    - last_layer
+    - material_feeds
+    related_mappings:
+    - obo:BFO_0000024
+    annotations:
+      term_file: ded_procedure
+
+  MaterialFeed:
+    class_uri: dp_mse:MaterialFeed
+    description: One feedstock stream — which material lot, through which feeder, at which rate, with which
+      designed share. Solves multi-wire and multi-hopper set-ups.
+    slots:
+    - fed_material
+    - feeding_device
+    - feed_rate
+    - feeder_setpoint
+    - designed_fraction
+    - feed_role
+    related_mappings:
+    - obo:OBI_0000293
+    annotations:
+      term_file: ded_procedure
+
+  ArcSourceSettingsMixin:
+    mixin: true
+    description: Arc settings.
+    slots:
+    - arc_process_variant
+    - synergic_program
+    - arc_current
+    - arc_voltage
+    - arc_length_correction
+    - pulse_peak_current
+    - pulse_base_current
+    - pulse_frequency
+    - pulse_peak_time
+    - waveform_file
+    - polarity
+    - contact_tip_to_work_distance
+    - tungsten_electrode
+    - arc_length
+    - plasma_gas
+    - plasma_gas_flow_rate
+    annotations:
+      catalogue_ids: section 4.2
+      term_file: energy_sources
+
+  LaserDEDProcedure:
+    is_a: DEDProcedure
+    class_uri: prov:Plan
+    mixins:
+    - LaserSourceSettingsMixin
+    - PowderFeedSettingsMixin
+    - WireFeedSettingsMixin
+    description: Plan of a laser DED run or template, with powder and/or wire.
+    slot_usage:
+      based_on:
+        range: LaserDEDProcedure
+      previous_version:
+        range: LaserDEDProcedure
+    related_mappings:
+    - pmd:PMD_0000900
+    annotations:
+      term_file: energy_sources
+
+  LaserSourceSettingsMixin:
+    mixin: true
+    description: Laser settings. Source and optics hardware are equipment facts (equipment term file).
+    slots:
+    - laser_power
+    - laser_spot_diameter
+    - spot_definition
+    - focus_offset
+    - beam_intensity_profile
+    - laser_pulse_energy
+    - laser_pulse_duration
+    - laser_pulse_frequency
+    annotations:
+      catalogue_ids: section 4.3
+      term_file: energy_sources
+
+  ElectronBeamDEDProcedure:
+    is_a: DEDProcedure
+    class_uri: prov:Plan
+    mixins:
+    - ElectronBeamSettingsMixin
+    - WireFeedSettingsMixin
+    description: Plan of an electron-beam wire DED run or template.
+    slot_usage:
+      based_on:
+        range: ElectronBeamDEDProcedure
+      previous_version:
+        range: ElectronBeamDEDProcedure
+    related_mappings:
+    - pmd:PMD_0000900
+    annotations:
+      term_file: energy_sources
+
+  ElectronBeamSettingsMixin:
+    mixin: true
+    description: Electron-beam settings.
+    slots:
+    - accelerating_voltage
+    - beam_current
+    - beam_spot_diameter
+    - beam_deflection_frequency
+    - chamber_pressure
+    annotations:
+      catalogue_ids: section 4.4
+      term_file: energy_sources
+
+  HybridBuildSchedule:
+    class_uri: dp_mse:HybridBuildSchedule
+    description: Inlined record of how deposition and machining steps alternate in one build. The machining
+      paths reuse toolpath_program; the order of the steps is the precedes relation of the process steps.
+    slots:
+    - machining_interval_layers
+    - slice_thickness_after_machining
+    - machining_allowance
+    - removed_stock
+    - head_spindle_offset
+    - toolpath_program
+    related_mappings:
+    - pmd:PMD_0020143
+    annotations:
+      catalogue_ids: D122, G20
+      term_file: machining
+      mapping_note: PMDco process chain is the executed sequence of subprocesses; the schedule is the plan
+        of such a chain
+
+  MaterialExtrusionProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    mixins:
+    - DepositionPathSettingsMixin
+    - PowderBedSettingsMixin
+    description: Plan of a material-extrusion build (FFF / FDM with polymer or metal-filled filament). From
+      PowderBedSettingsMixin only build_platform_temperature applies (heated bed).
+    slots:
+    - nozzle_temperature
+    - nozzle_diameter
+    - extrusion_multiplier
+    - part_cooling_fan
+    - slicer_software
+    slot_usage:
+      based_on:
+        range: MaterialExtrusionProcedure
+      previous_version:
+        range: MaterialExtrusionProcedure
+    related_mappings:
+    - pmd:PMD_0200004
+    annotations:
+      term_file: other_processes
+
+  PBFProcedure:
+    is_a: Procedure
+    class_uri: prov:Plan
+    mixins:
+    - PowderBedSettingsMixin
+    - DepositionPathSettingsMixin
+    - LaserSourceSettingsMixin
+    - ElectronBeamSettingsMixin
+    - AtmosphereSettingsMixin
+    - MultiMaterialDesignMixin
+    description: Plan of a powder bed fusion build or template (laser or electron beam). Settings shared
+      with DED keep their slots.
+    slots:
+    - pbf_process_type
+    - exposure_parameter_sets
+    - support_specification
+    - cellular_architecture
+    slot_usage:
+      based_on:
+        range: PBFProcedure
+      previous_version:
+        range: PBFProcedure
+    broad_mappings:
+    - obo:IAO_0000104
+    annotations:
+      term_file: pbf_procedure
+
+  PowderBedSettingsMixin:
+    mixin: true
+    description: Settings that exist only in powder bed processes — recoating, platform temperature, scan-field
+      geometry, layer preheating, gas flow.
+    slots:
+    - recoater_speed
+    - powder_dosing_factor
+    - recoating_passes
+    - build_platform_temperature
+    - scan_field_size
+    - initial_scan_rotation
+    - contour_count
+    - layer_preheat_stages
+    - gas_flow_velocity
+    annotations:
+      term_file: pbf_procedure
+
+  ExposureParameterSet:
+    class_uri: dp_mse:ExposureParameterSet
+    mixins:
+    - LaserSourceSettingsMixin
+    - ElectronBeamSettingsMixin
+    - DepositionPathSettingsMixin
+    description: The beam settings for one region kind of the part. Besides region_kind it carries only
+      overrides of the beam and path slots (laser_power, travel_speed, hatch_distance, laser_spot_diameter,
+      beam_current, focus_offset).
+    slots:
+    - region_kind
+    related_mappings:
+    - obo:IAO_0000007
+    annotations:
+      term_file: pbf_procedure
+
+  SupportSpecification:
+    class_uri: dp_mse:SupportSpecification
+    description: Support structures between platform and part or under overhangs.
+    slots:
+    - support_type
+    - support_height
+    - support_spacing
+    - support_contact_diameter
+    - support_removal_method
+    annotations:
+      term_file: pbf_procedure
+
+  AtmosphereSettingsMixin:
+    mixin: true
+    description: Shielding gas, gas flows, purity and atmosphere limits of a deposition plan.
+    slots:
+    - shielding_gas
+    - shielding_gas_flow_rate
+    - gas_purity
+    - gas_postflow_time
+    - oxygen_limit
+    - moisture_limit
+    - build_environment
+    - additional_shielding
+    - gas_supply_pressure
+    annotations:
+      term_file: thermal_and_atmosphere
+
+  ThermalManagementSettingsMixin:
+    mixin: true
+    description: Interpass control, dwell, preheat and cooling settings of a deposition plan.
+    slots:
+    - interpass_temperature
+    - interlayer_dwell_logic
+    - interlayer_dwell_time
+    - preheat_temperature
+    - coolant_temperature
+    - substrate_insulation
+    annotations:
+      term_file: thermal_and_atmosphere
+
+  WireFeedSettingsMixin:
+    mixin: true
+    description: Wire-feed settings for arc, laser-wire and electron-beam wire processes.
+    slots:
+    - wire_feed_speed
+    - wire_feed_angle
+    - wire_feed_direction
+    - wire_tip_position
+    annotations:
+      term_file: feedstock_delivery
+
+  PowderFeedSettingsMixin:
+    mixin: true
+    description: Powder-feed and nozzle-gas settings for laser powder DED.
+    slots:
+    - powder_feed_rate
+    - powder_feeder_setpoint
+    - feeder_calibration
+    - carrier_gas
+    - carrier_gas_flow_rate
+    - secondary_gas_flow_rate
+    - optics_protection_gas_flow_rate
+    - working_distance
+    - powder_focus_offset
+    - powder_spot_diameter
+    annotations:
+      term_file: feedstock_delivery
+
+enums:
+
+  BeamProfileEnum:
+    description: Intensity distribution of the beam in the working plane.
+    permissible_values:
+      gaussian: {}
+      top_hat:
+        description: Flat-top intensity distribution.
+      tem00:
+        description: Fundamental transverse mode.
+      ring:
+        description: Ring (donut) intensity distribution.
+
+  BuildEnvironmentEnum:
+    description: Kind of build atmosphere used in the run.
+    permissible_values:
+      vacuum: {}
+      inert_chamber:
+        description: Closed chamber flooded with inert gas.
+      glove_box:
+        description: Glove box with gas purification.
+      local_shielding_only:
+        description: Shielding by torch or nozzle gas only.
+      ambient:
+        description: No shielding.
+
+  BuildJobLayoutEnum:
+    description: How several parts share the build.
+    permissible_values:
+      single_part: {}
+      in_series:
+        description: Several parts built one after another.
+      in_parallel_interleaved:
+        description: Several parts built in parallel with interleaved layers.
+
+  ControlModeEnum:
+    description: Whether the deposition runs open loop or closed loop.
+    permissible_values:
+      open_loop:
+        description: Settings are fixed in advance.
+      closed_loop:
+        description: A controller adjusts a setting from a measured process output.
+
+  ControllerStructureEnum:
+    description: Structures of controllers in closed-loop deposition.
+    permissible_values:
+      pid_controller:
+        description: Proportional, integral and derivative action on the control error, or a subset of them
+          (P, PI).
+        meaning: dp_mse_vocab:pid_controller
+        annotations:
+          catalogue_ids: D56
+          term_file: process_control
+          group: Controller structures
+      state_feedback_controller:
+        description: Feedback of the (estimated) state, with a prefilter or an integral extension for reference
+          tracking.
+        meaning: dp_mse_vocab:state_feedback_controller
+        annotations:
+          catalogue_ids: D56
+          term_file: process_control
+          group: Controller structures
+      model_predictive_controller:
+        description: Optimises the future inputs over a horizon with a process model, often with a disturbance
+          model for offset-free tracking (MPC, GPC).
+        meaning: dp_mse_vocab:model_predictive_controller
+        annotations:
+          catalogue_ids: D56
+          term_file: process_control
+          group: Controller structures
+      backstepping_controller:
+        description: Nonlinear controller built step by step from Lyapunov functions of subsystems.
+        meaning: dp_mse_vocab:backstepping_controller
+        annotations:
+          catalogue_ids: D56
+          term_file: process_control
+          group: Controller structures
+
+  DepositionAttributeTypeEnum:
+    description: 'Types for the generic attributes of deposition plans and runs: arc details, derived energy
+      inputs, construction-scale spraying and extrusion, consumption figures.'
+    permissible_values:
+      upslope_time:
+        description: Time over which the current rises to its process value after ignition.
+        meaning: dp_mse_vocab:upslope_time
+        close_mappings:
+        - hto:HTO_0000008
+        annotations:
+          catalogue_ids: D16
+          term_file: energy_sources
+          group: ArcSourceSettingsMixin
+          value_range: Quantity
+          typical_unit: s
+          ucum_code: s
+      downslope_time:
+        description: Time over which the current falls at the end of a bead (crater fill).
+        meaning: dp_mse_vocab:downslope_time
+        close_mappings:
+        - hto:HTO_0000008
+        annotations:
+          catalogue_ids: D16
+          term_file: energy_sources
+          group: ArcSourceSettingsMixin
+          value_range: Quantity
+          typical_unit: s
+          ucum_code: s
+      arc_start_settings:
+        description: Ignition and end-of-bead settings (ignition length or energy, crater-fill length, end
+          current).
+        meaning: dp_mse_vocab:arc_start_settings
+        annotations:
+          catalogue_ids: D16
+          term_file: energy_sources
+          group: ArcSourceSettingsMixin
+          value_range: string
+      electrode_diameter:
+        description: Diameter of the tungsten electrode.
+        meaning: dp_mse_vocab:electrode_diameter
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D63
+          term_file: energy_sources
+          group: ArcSourceSettingsMixin
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      gas_cup_size:
+        description: Inner diameter of the gas cup of a GTAW torch.
+        meaning: dp_mse_vocab:gas_cup_size
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D63
+          term_file: energy_sources
+          group: ArcSourceSettingsMixin
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      line_energy:
+        description: Energy input per unit path length — P/v, or η·U·I/v for arcs with the assumed efficiency
+          η.
+        meaning: dp_mse_vocab:line_energy
+        broad_mappings:
+        - pmd:PMD_0020142
+        annotations:
+          catalogue_ids: D19
+          term_file: energy_sources
+          group: Energy input
+          value_range: Quantity
+          typical_unit: J/mm
+          ucum_code: J/mm
+          pmdco_proposal: line energy
+          pmdco_proposal_definition: An energy input per unit length of deposition path, calculated from
+            the source power and the travel speed, optionally multiplied by a process efficiency.
+      area_energy_density:
+        description: Energy input per unit area — P/(v·d) with d the beam diameter or a measured track width
+          (state which).
+        meaning: dp_mse_vocab:area_energy_density
+        broad_mappings:
+        - pmd:PMD_0020142
+        annotations:
+          catalogue_ids: D19
+          term_file: energy_sources
+          group: Energy input
+          value_range: Quantity
+          typical_unit: J/mm²
+          ucum_code: J/mm2
+      volume_energy_density:
+        description: Energy input per unit volume — P/(v·h·t) with hatch distance h and layer thickness
+          t.
+        meaning: dp_mse_vocab:volume_energy_density
+        related_mappings:
+        - pmd:PMD_0080089
+        annotations:
+          catalogue_ids: D19
+          term_file: energy_sources
+          group: Energy input
+          value_range: Quantity
+          typical_unit: J/mm³
+          ucum_code: J/mm3
+      powder_specific_energy:
+        description: Combined parameter S = P/(v·g) with powder feed rate g, used to compare laser DED parameter
+          sets.
+        meaning: dp_mse_vocab:powder_specific_energy
+        annotations:
+          catalogue_ids: D19
+          term_file: energy_sources
+          group: Energy input
+          value_range: Quantity
+          typical_unit: W·min²/(g·mm)
+          ucum_code: W.min2/(g.mm)
+      filament_diameter:
+        description: Nominal diameter of the filament (feedstock lot attribute).
+        meaning: dp_mse_vocab:filament_diameter
+        broad_mappings:
+        - pmd:PMD_0050051
+        annotations:
+          catalogue_ids: D106
+          term_file: other_processes
+          group: MaterialExtrusionProcedure
+          value_range: Quantity
+          typical_unit: mm
+          ucum_code: mm
+      concrete_volume_flow:
+        description: Volume flow of concrete to the nozzle.
+        meaning: dp_mse_vocab:concrete_volume_flow
+        broad_mappings:
+        - pmd:PMD_0020226
+        annotations:
+          catalogue_ids: D108
+          term_file: other_processes
+          group: Construction-scale spraying and extrusion
+          value_range: Quantity
+          typical_unit: L/min
+          ucum_code: L/min
+      air_volume_flow:
+        description: Volume flow of the spraying air.
+        meaning: dp_mse_vocab:air_volume_flow
+        broad_mappings:
+        - pmd:PMD_0020226
+        annotations:
+          catalogue_ids: D108
+          term_file: other_processes
+          group: Construction-scale spraying and extrusion
+          value_range: Quantity
+          typical_unit: m³/h
+          ucum_code: m3/h
+      accelerator_dosage:
+        description: Dosage of set accelerator added at the nozzle.
+        meaning: dp_mse_vocab:accelerator_dosage
+        broad_mappings:
+        - pmd:PMD_0020102
+        annotations:
+          catalogue_ids: D108
+          term_file: other_processes
+          group: Construction-scale spraying and extrusion
+          value_range: Quantity
+          typical_unit: '% of binder mass'
+          ucum_code: '%'
+      layer_inclination_angle:
+        description: Inclination of the layer plane against the horizontal.
+        meaning: dp_mse_vocab:layer_inclination_angle
+        broad_mappings:
+        - pmd:PMD_0001035
+        annotations:
+          catalogue_ids: D108
+          term_file: other_processes
+          group: Construction-scale spraying and extrusion
+          value_range: Quantity
+          typical_unit: °
+          ucum_code: deg
+      mix_design:
+        description: Recipe of the printed material (constituents and their proportions, e.g. kg/m³ of concrete).
+        meaning: dp_mse_vocab:mix_design
+        close_mappings:
+        - pmd:PMD_0060008
+        annotations:
+          catalogue_ids: D108, D90
+          term_file: other_processes
+          group: Construction-scale spraying and extrusion
+          value_range: Document or ChemicalComposition list
+      deposition_rate:
+        description: Deposited mass per time of the run.
+        meaning: dp_mse_vocab:deposition_rate
+        broad_mappings:
+        - pmd:PMD_0080014
+        annotations:
+          catalogue_ids: O12
+          term_file: manufacturing_process
+          group: DEDDeposition
+          value_range: Quantity
+          typical_unit: kg/h
+          ucum_code: kg/h
+      energy_consumption:
+        description: Electrical energy consumed by the step (input for cumulative energy demand).
+        meaning: dp_mse_vocab:energy_consumption
+        broad_mappings:
+        - pmd:PMD_0020142
+        annotations:
+          catalogue_ids: O12
+          term_file: manufacturing_process
+          group: DEDDeposition
+          value_range: Quantity
+          typical_unit: kWh
+          ucum_code: kW.h
+      gas_consumption:
+        description: Volume of process gas consumed by the step.
+        meaning: dp_mse_vocab:gas_consumption
+        broad_mappings:
+        - pmd:PMD_0020150
+        annotations:
+          catalogue_ids: O12
+          term_file: manufacturing_process
+          group: DEDDeposition
+          value_range: Quantity
+          typical_unit: L
+          ucum_code: L
+
+  DepositionOrientationEnum:
+    description: Orientation of the deposition relative to gravity.
+    permissible_values:
+      pa_flat:
+        description: Welding position PA (flat) per ISO 6947.
+      pb_horizontal_vertical:
+        description: Welding position PB per ISO 6947.
+      pc_horizontal:
+        description: Welding position PC per ISO 6947.
+      pd_horizontal_overhead:
+        description: Welding position PD per ISO 6947.
+      pe_overhead:
+        description: Welding position PE per ISO 6947.
+      pf_vertical_up:
+        description: Welding position PF per ISO 6947 [claude].
+      pg_vertical_down:
+        description: Welding position PG per ISO 6947 [claude].
+      reoriented_by_positioner:
+        description: The part is reoriented by a positioner during the build.
+
+  DepositionStrategyEnum:
+    description: Deposition pattern or scan strategy.
+    permissible_values:
+      unidirectional:
+        description: All tracks in the same direction.
+      bidirectional:
+        description: Alternating direction from track to track or layer to layer (also called meander or
+          zigzag hatching).
+      zigzag_with_return:
+        description: Deposition in one direction, return without deposition.
+      closed_loop:
+        description: Closed path with the same start and end point.
+      continuous_spiral:
+        description: One continuous spiral path without layer changes.
+      oscillation:
+        description: Weaving motion across the travel direction.
+      parallel_overlapping_beads:
+        description: Several overlapping beads per layer.
+      contour_plus_infill:
+        description: Contour tracks followed by infill tracks.
+      cross_hatch:
+        description: Hatch direction rotated between layers.
+
+  DwellLogicEnum:
+    description: How the wait between layers is decided.
+    permissible_values:
+      fixed_time:
+        description: Wait a fixed time between layers.
+      temperature_triggered:
+        description: Wait until the interpass temperature is reached.
+      scheduled_per_layer:
+        description: A per-layer schedule, e.g. computed by a model; held in the toolpath program.
+      continuous:
+        description: No dwell (continuous path).
+      build_job_consequence:
+        description: The wait follows from the build job (e.g. other parts are built in between).
+
+  FeedRoleEnum:
+    description: Role of the stream.
+    permissible_values:
+      single:
+        description: The only stream.
+      lead_wire:
+        description: Leading wire of a tandem set-up.
+      trail_wire:
+        description: Trailing wire of a tandem set-up.
+      primary_powder: {}
+      secondary_powder: {}
+
+  GradationLawEnum:
+    description: Mathematical law of a continuous gradient, with its parameters in gradation_exponent.
+    permissible_values:
+      linear: {}
+      power_law: {}
+      exponential: {}
+      sigmoid: {}
+
+  GradientDirectionEnum:
+    description: Direction in which the composition changes.
+    permissible_values:
+      along_build_direction: {}
+      along_scan_direction: {}
+      radial: {}
+
+  GradientProfileEnum:
+    description: How the composition changes.
+    permissible_values:
+      direct_switch:
+        description: Abrupt change from one material to the next.
+      steps:
+        description: Stepwise change in composition.
+      linear: {}
+      non_linear: {}
+      via_interlayer:
+        description: Change through an inserted interlayer material.
+
+  GradientRepresentationEnum:
+    description: How the designed material distribution is represented.
+    permissible_values:
+      layer_block_table:
+        description: Table of layer blocks with their compositions.
+      gradation_law:
+        description: A mathematical law (see gradation_law).
+      voxel_model: {}
+      function_of_position: {}
+
+  PolarityEnum:
+    description: Electrode polarity.
+    permissible_values:
+      dcep:
+        description: Direct current, electrode positive.
+      dcen:
+        description: Direct current, electrode negative.
+      ac:
+        description: Alternating current.
+      variable_polarity: {}
+
+  RegionKindEnum:
+    description: Region of the part the set applies to.
+    permissible_values:
+      contour: {}
+      infill:
+        description: Infill or bulk.
+      support: {}
+      up_skin: {}
+      down_skin: {}
+      preheat:
+        description: Preheat scans (EB-PBF).
+      multibeam_contour:
+        description: Contour exposed by a second beam (MultiBeam).
+
+  SlicingMethodEnum:
+    description: Ways of dividing a part into layers.
+    permissible_values:
+      planar_slicing:
+        description: Parallel planar layers of constant height along one build direction.
+        meaning: dp_mse_vocab:planar_slicing
+        annotations:
+          catalogue_ids: D125
+          term_file: process_control
+          group: Slicing methods
+      adaptive_slicing:
+        description: Parallel planar layers whose height varies with the local geometry.
+        meaning: dp_mse_vocab:adaptive_slicing
+        annotations:
+          catalogue_ids: D125
+          term_file: process_control
+          group: Slicing methods
+      multi_direction_slicing:
+        description: The part is split into sub-volumes, each sliced in planar layers along its own build
+          direction.
+        meaning: dp_mse_vocab:multi_direction_slicing
+        annotations:
+          catalogue_ids: D125
+          term_file: process_control
+          group: Slicing methods
+      curved_layer_slicing:
+        description: Non-planar layers, from offset surfaces of the part or from a model mapped onto a plane,
+          sliced and mapped back.
+        meaning: dp_mse_vocab:curved_layer_slicing
+        annotations:
+          catalogue_ids: D125
+          term_file: process_control
+          group: Slicing methods
+
+  SpotDefinitionEnum:
+    description: Criterion and plane of the stated spot diameter.
+    permissible_values:
+      one_over_e_squared:
+        description: Diameter at 1/e² of the peak intensity.
+      d86:
+        description: Diameter containing 86 % of the power.
+      fwhm:
+        description: Full width at half maximum.
+      nominal:
+        description: Nominal value without stated criterion.
+      at_focus:
+        description: Stated at the focal plane.
+      on_surface:
+        description: Stated on the workpiece surface.
+
+  SupportTypeEnum:
+    description: Kind of support.
+    permissible_values:
+      cone: {}
+      block: {}
+      lattice: {}
+      tree: {}
+      line: {}
+
+  WireFeedDirectionEnum:
+    description: Side from which the wire enters the melt pool relative to the travel direction.
+    permissible_values:
+      front:
+        description: Wire enters ahead of the heat source.
+      back:
+        description: Wire enters behind the heat source.
+      side: {}
+      coaxial: {}
+

@@ -1,0 +1,68 @@
+# validate-as: LaserDEDProcedure
+# A laser powder DED template for a graded wall from 316L to Inconel 625. Two material feeds
+# (one hopper each) and a layer schedule: every LayerBlock states only what differs from the
+# procedure, here the designed share of each feed and one power change.
+id: ex:sop/ldded-316l-in625-graded-v1
+title: "Laser DED graded wall, 316L to IN625"
+template_version: "1"
+template_status: draft
+laser_power:
+  - {value: 1800, unit: unit:W, has_quantity_type: quantitykind:Power}
+laser_spot_diameter:
+  - {value: 2.0, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter}
+spot_definition: [one_over_e_squared, on_surface]
+beam_intensity_profile: top_hat
+travel_speed:
+  - {value: 10, unit: unit:MilliM-PER-SEC, has_quantity_type: quantitykind:Speed}
+programmed_layer_height:
+  - {value: 0.5, unit: unit:MilliM, has_quantity_type: quantitykind:Length}
+number_of_layers: 60
+deposition_strategy: bidirectional
+carrier_gas:
+  - value: "Ar 4.6"
+carrier_gas_flow_rate:
+  - {value: 5, unit: unit:L-PER-MIN, has_quantity_type: quantitykind:VolumeFlowRate}
+shielding_gas:
+  - value: "Ar 4.6"
+shielding_gas_flow_rate:
+  - {value: 15, unit: unit:L-PER-MIN, has_quantity_type: quantitykind:VolumeFlowRate}
+build_environment: local_shielding_only
+interlayer_dwell_logic: fixed_time
+interlayer_dwell_time:
+  - {value: 30, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+gradient_direction: along_build_direction
+gradient_profile: steps
+gradient_representation: layer_block_table
+material_feeds:
+  - fed_material: ex:material/powder-316l-lot-2026-17
+    feeding_device: ex:machine/powder-feeder-01
+    feed_role: primary_powder
+  - fed_material: ex:material/powder-in625-lot-2026-03
+    feeding_device: ex:machine/powder-feeder-01
+    feed_role: secondary_powder
+layer_schedule:
+  - first_layer: 1
+    last_layer: 20
+    material_feeds:
+      - fed_material: ex:material/powder-316l-lot-2026-17
+        designed_fraction:
+          - {value: 100, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+        feed_rate:
+          - {value: 8, unit: unit:GM-PER-MIN, has_quantity_type: quantitykind:MassFlowRate}
+  - first_layer: 21
+    last_layer: 40
+    material_feeds:
+      - fed_material: ex:material/powder-316l-lot-2026-17
+        designed_fraction:
+          - {value: 50, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+      - fed_material: ex:material/powder-in625-lot-2026-03
+        designed_fraction:
+          - {value: 50, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
+    laser_power:
+      - {value: 1900, unit: unit:W, has_quantity_type: quantitykind:Power}
+  - first_layer: 41
+    last_layer: 60
+    material_feeds:
+      - fed_material: ex:material/powder-in625-lot-2026-03
+        designed_fraction:
+          - {value: 100, unit: unit:PERCENT, has_quantity_type: quantitykind:MassFraction}
