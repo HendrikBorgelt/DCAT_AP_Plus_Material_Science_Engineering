@@ -1,0 +1,21 @@
+/* Extra styles for the dp_mse documentation, following the DCAT-AP+ docs. */
+
+/* Show the logo that matches the active colour scheme (both are rendered by
+   docs/overrides/partials/logo.html). Material sets data-md-color-scheme on <body>,
+   also when the scheme follows the system preference. */
+[data-md-color-scheme="default"] #logo_dark_mode,
+[data-md-color-scheme="slate"] #logo_light_mode {
+  display: none;
+}
+
+/* Larger logo in the header (Material's default is about 1.2rem). DCAT-AP+ uses 2.6rem
+   for its wide logo; 2rem suits a square one. */
+.md-header__button.md-logo {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 2rem;
+}

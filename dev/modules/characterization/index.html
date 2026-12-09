@@ -1,0 +1,4393 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/latest/modules/characterization/" rel="canonical"/>
+<link href="../monitoring/" rel="prev"/>
+<link href="../simulation/" rel="next"/>
+<link href="../../images/dp_mse-logo-light.svg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Characterization - DCAT_AP_Plus_Material_Science_Engineering</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../stylesheets/extra.css" rel="stylesheet"/>
+<link href="../../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../../css/pandas-dataframe.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#characterization-module">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-header__button md-logo" data-md-component="logo" href="../.." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../../images/dp_mse-logo-dark.svg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            DCAT_AP_Plus_Material_Science_Engineering
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Characterization
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="blue-grey" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="blue-grey" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../../images/dp_mse-logo-dark.svg"/>
+</a>
+    DCAT_AP_Plus_Material_Science_Engineering
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dp-mse-users/">
+<span class="md-ellipsis">
+    
+  
+    Intended users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Understanding the model
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the model
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../design-patterns/">
+<span class="md-ellipsis">
+    
+  
+    Design patterns
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../core/">
+<span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../deposition/">
+<span class="md-ellipsis">
+    
+  
+    Deposition
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../processing/">
+<span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../monitoring/">
+<span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Characterization
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Characterization
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#a-test-its-plan-and-what-it-evaluated">
+<span class="md-ellipsis">
+      
+        A test, its plan and what it evaluated
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#procedures-per-technique">
+<span class="md-ellipsis">
+      
+        Procedures per technique
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#results-are-data-their-meaning-is-metadata">
+<span class="md-ellipsis">
+      
+        Results are data, their meaning is metadata
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#classes-at-a-glance">
+<span class="md-ellipsis">
+      
+        Classes at a glance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#activities-and-datasets">
+<span class="md-ellipsis">
+      
+        Activities and datasets
+      
+    </span>
+</a>
+<nav aria-label="Activities and datasets" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#characterization">
+<span class="md-ellipsis">
+      
+        Characterization
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tensiletest">
+<span class="md-ellipsis">
+      
+        TensileTest
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#characterizationdataset">
+<span class="md-ellipsis">
+      
+        CharacterizationDataset
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#plans-procedures-and-configurations">
+<span class="md-ellipsis">
+      
+        Plans: procedures and configurations
+      
+    </span>
+</a>
+<nav aria-label="Plans: procedures and configurations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tensiletestprocedure">
+<span class="md-ellipsis">
+      
+        TensileTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tribologicaltestprocedure">
+<span class="md-ellipsis">
+      
+        TribologicalTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hardnesstestprocedure">
+<span class="md-ellipsis">
+      
+        HardnessTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fatiguetestprocedure">
+<span class="md-ellipsis">
+      
+        FatigueTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#microscopyprocedure">
+<span class="md-ellipsis">
+      
+        MicroscopyProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#diffractionprocedure">
+<span class="md-ellipsis">
+      
+        DiffractionProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#computedtomographyprocedure">
+<span class="md-ellipsis">
+      
+        ComputedTomographyProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compositionanalysisprocedure">
+<span class="md-ellipsis">
+      
+        CompositionAnalysisProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#holedrillingprocedure">
+<span class="md-ellipsis">
+      
+        HoleDrillingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ringcoremillingprocedure">
+<span class="md-ellipsis">
+      
+        RingCoreMillingProcedure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parts-of-records">
+<span class="md-ellipsis">
+      
+        Parts of records
+      
+    </span>
+</a>
+<nav aria-label="Parts of records" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loadstage">
+<span class="md-ellipsis">
+      
+        LoadStage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testassembly">
+<span class="md-ellipsis">
+      
+        TestAssembly
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hotmeasurementconditions">
+<span class="md-ellipsis">
+      
+        HotMeasurementConditions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#residualstressresult">
+<span class="md-ellipsis">
+      
+        ResidualStressResult
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#energydispersivediffractionsettings">
+<span class="md-ellipsis">
+      
+        EnergyDispersiveDiffractionSettings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ratesegment">
+<span class="md-ellipsis">
+      
+        RateSegment
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#setting-bundles-mixins">
+<span class="md-ellipsis">
+      
+        Setting bundles (mixins)
+      
+    </span>
+</a>
+<nav aria-label="Setting bundles (mixins)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tensiletestsettingsmixin">
+<span class="md-ellipsis">
+      
+        TensileTestSettingsMixin
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vocabularies">
+<span class="md-ellipsis">
+      
+        Vocabularies
+      
+    </span>
+</a>
+<nav aria-label="Vocabularies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#characterizationattributetypeenum">
+<span class="md-ellipsis">
+      
+        CharacterizationAttributeTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compositionmethodenum">
+<span class="md-ellipsis">
+      
+        CompositionMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#controltypeenum">
+<span class="md-ellipsis">
+      
+        ControlTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cracklengthmethodenum">
+<span class="md-ellipsis">
+      
+        CrackLengthMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#damagemodeenum">
+<span class="md-ellipsis">
+      
+        DamageModeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#detectorenum">
+<span class="md-ellipsis">
+      
+        DetectorEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hardnessscaleenum">
+<span class="md-ellipsis">
+      
+        HardnessScaleEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#indentationpatternenum">
+<span class="md-ellipsis">
+      
+        IndentationPatternEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#indentertypeenum">
+<span class="md-ellipsis">
+      
+        IndenterTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loadingtypeenum">
+<span class="md-ellipsis">
+      
+        LoadingTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lubricationmethodenum">
+<span class="md-ellipsis">
+      
+        LubricationMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#operatingbehaviourenum">
+<span class="md-ellipsis">
+      
+        OperatingBehaviourEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#phasequantificationenum">
+<span class="md-ellipsis">
+      
+        PhaseQuantificationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#referenceareaenum">
+<span class="md-ellipsis">
+      
+        ReferenceAreaEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#residualstresskindenum">
+<span class="md-ellipsis">
+      
+        ResidualStressKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#terminationreasonenum">
+<span class="md-ellipsis">
+      
+        TerminationReasonEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testratecontrolenum">
+<span class="md-ellipsis">
+      
+        TestRateControlEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testvalidityenum">
+<span class="md-ellipsis">
+      
+        TestValidityEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tribologicaltestcategoryenum">
+<span class="md-ellipsis">
+      
+        TribologicalTestCategoryEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#waveformenum">
+<span class="md-ellipsis">
+      
+        WaveformEnum
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../simulation/">
+<span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Working with data
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Working with data
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../working-with-data/">
+<span class="md-ellipsis">
+    
+  
+    Records and queries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../working-with-data/use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how-to-extend/">
+<span class="md-ellipsis">
+    
+  
+    How to extend
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../elements/">
+<span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#a-test-its-plan-and-what-it-evaluated">
+<span class="md-ellipsis">
+      
+        A test, its plan and what it evaluated
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#procedures-per-technique">
+<span class="md-ellipsis">
+      
+        Procedures per technique
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#results-are-data-their-meaning-is-metadata">
+<span class="md-ellipsis">
+      
+        Results are data, their meaning is metadata
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#classes-at-a-glance">
+<span class="md-ellipsis">
+      
+        Classes at a glance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#activities-and-datasets">
+<span class="md-ellipsis">
+      
+        Activities and datasets
+      
+    </span>
+</a>
+<nav aria-label="Activities and datasets" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#characterization">
+<span class="md-ellipsis">
+      
+        Characterization
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tensiletest">
+<span class="md-ellipsis">
+      
+        TensileTest
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#characterizationdataset">
+<span class="md-ellipsis">
+      
+        CharacterizationDataset
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#plans-procedures-and-configurations">
+<span class="md-ellipsis">
+      
+        Plans: procedures and configurations
+      
+    </span>
+</a>
+<nav aria-label="Plans: procedures and configurations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tensiletestprocedure">
+<span class="md-ellipsis">
+      
+        TensileTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tribologicaltestprocedure">
+<span class="md-ellipsis">
+      
+        TribologicalTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hardnesstestprocedure">
+<span class="md-ellipsis">
+      
+        HardnessTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fatiguetestprocedure">
+<span class="md-ellipsis">
+      
+        FatigueTestProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#microscopyprocedure">
+<span class="md-ellipsis">
+      
+        MicroscopyProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#diffractionprocedure">
+<span class="md-ellipsis">
+      
+        DiffractionProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#computedtomographyprocedure">
+<span class="md-ellipsis">
+      
+        ComputedTomographyProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compositionanalysisprocedure">
+<span class="md-ellipsis">
+      
+        CompositionAnalysisProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#holedrillingprocedure">
+<span class="md-ellipsis">
+      
+        HoleDrillingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ringcoremillingprocedure">
+<span class="md-ellipsis">
+      
+        RingCoreMillingProcedure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parts-of-records">
+<span class="md-ellipsis">
+      
+        Parts of records
+      
+    </span>
+</a>
+<nav aria-label="Parts of records" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loadstage">
+<span class="md-ellipsis">
+      
+        LoadStage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testassembly">
+<span class="md-ellipsis">
+      
+        TestAssembly
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hotmeasurementconditions">
+<span class="md-ellipsis">
+      
+        HotMeasurementConditions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#residualstressresult">
+<span class="md-ellipsis">
+      
+        ResidualStressResult
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#energydispersivediffractionsettings">
+<span class="md-ellipsis">
+      
+        EnergyDispersiveDiffractionSettings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ratesegment">
+<span class="md-ellipsis">
+      
+        RateSegment
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#setting-bundles-mixins">
+<span class="md-ellipsis">
+      
+        Setting bundles (mixins)
+      
+    </span>
+</a>
+<nav aria-label="Setting bundles (mixins)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tensiletestsettingsmixin">
+<span class="md-ellipsis">
+      
+        TensileTestSettingsMixin
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vocabularies">
+<span class="md-ellipsis">
+      
+        Vocabularies
+      
+    </span>
+</a>
+<nav aria-label="Vocabularies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#characterizationattributetypeenum">
+<span class="md-ellipsis">
+      
+        CharacterizationAttributeTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compositionmethodenum">
+<span class="md-ellipsis">
+      
+        CompositionMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#controltypeenum">
+<span class="md-ellipsis">
+      
+        ControlTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cracklengthmethodenum">
+<span class="md-ellipsis">
+      
+        CrackLengthMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#damagemodeenum">
+<span class="md-ellipsis">
+      
+        DamageModeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#detectorenum">
+<span class="md-ellipsis">
+      
+        DetectorEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hardnessscaleenum">
+<span class="md-ellipsis">
+      
+        HardnessScaleEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#indentationpatternenum">
+<span class="md-ellipsis">
+      
+        IndentationPatternEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#indentertypeenum">
+<span class="md-ellipsis">
+      
+        IndenterTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#loadingtypeenum">
+<span class="md-ellipsis">
+      
+        LoadingTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lubricationmethodenum">
+<span class="md-ellipsis">
+      
+        LubricationMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#operatingbehaviourenum">
+<span class="md-ellipsis">
+      
+        OperatingBehaviourEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#phasequantificationenum">
+<span class="md-ellipsis">
+      
+        PhaseQuantificationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#referenceareaenum">
+<span class="md-ellipsis">
+      
+        ReferenceAreaEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#residualstresskindenum">
+<span class="md-ellipsis">
+      
+        ResidualStressKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#terminationreasonenum">
+<span class="md-ellipsis">
+      
+        TerminationReasonEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testratecontrolenum">
+<span class="md-ellipsis">
+      
+        TestRateControlEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testvalidityenum">
+<span class="md-ellipsis">
+      
+        TestValidityEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tribologicaltestcategoryenum">
+<span class="md-ellipsis">
+      
+        TribologicalTestCategoryEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#waveformenum">
+<span class="md-ellipsis">
+      
+        WaveformEnum
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="characterization-module">Characterization module</h1>
+<p>The characterization module describes <strong>tests and measurements on workpieces and specimens</strong>:</p>
+<ul>
+<li><strong>mechanical tests:</strong> tensile, hardness, fatigue and tribological tests, and tests of components;</li>
+<li><strong>structure and composition:</strong> microscopy (SEM, EDS, EBSD), X-ray diffraction, computed tomography, composition analysis;</li>
+<li><strong>residual stress:</strong> by diffraction, hole drilling and ring-core milling;</li>
+<li><strong>metrology on hot parts:</strong> measurements on a workpiece that has not cooled down.</li>
+</ul>
+<p>Schema file: <code>src/dp_mse/schema/dp_mse_characterization.yaml</code>.</p>
+<h2 id="a-test-its-plan-and-what-it-evaluated">A test, its plan and what it evaluated</h2>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class CharacterizationDataset
+  class Characterization
+  class TensileTest
+  class Procedure
+  class Specimen
+  class Workpiece
+  class Machine
+  class HotMeasurementConditions
+  class ResidualStressResult
+
+  CharacterizationDataset --&gt; Characterization : was_generated_by
+  CharacterizationDataset ..&gt; Specimen : is_about_entity
+  Characterization &lt;|-- TensileTest
+  Characterization --&gt; Specimen : evaluated_entity
+  Characterization --&gt; Workpiece : evaluated_entity
+  Characterization --&gt; Machine : used_machine
+  Characterization *-- "0..1" Procedure : realized_plan
+  Characterization *-- "0..1" HotMeasurementConditions : hot_measurement_conditions
+  Characterization *-- "*" ResidualStressResult : residual_stress_results</code></pre>
+<p>A <strong><code>CharacterizationDataset</code></strong> is about one or more specimens or workpieces (<code>is_about_entity</code>). It was generated by a <strong><code>Characterization</code></strong>, the test or measurement. The activity carries what all techniques share:</p>
+<ul>
+<li><code>laboratory</code>: who did it;</li>
+<li><code>number_of_specimens</code> and <code>test_validity</code>;</li>
+<li><code>laboratory_temperature</code>;</li>
+<li><code>analysis_software</code>;</li>
+<li><code>investigated_property</code>: what was measured, from <a href="../core/#investigatedpropertyenum">InvestigatedPropertyEnum</a>.</li>
+</ul>
+<p>Everything specific to a technique is in the <strong>procedure</strong> the activity realised. The run node is <code>based_on</code> the lab's SOP and states only what was different (<a href="../../design-patterns/#pattern-3-templates-and-run-nodes">pattern 3</a>). Name the procedure class with <code>record_type</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DiffractionProcedure</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-rs-xrd/measurement/plan</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/xrd-rs-ferrite-v1</span>
+<span class="w">  </span><span class="nt">radiation_source</span><span class="p">:</span><span class="w"> </span><span class="s">"Cr</span><span class="nv"> </span><span class="s">Kα"</span>
+<span class="w">  </span><span class="nt">measured_reflection</span><span class="p">:</span><span class="w"> </span><span class="s">"α-Fe</span><span class="nv"> </span><span class="s">{211}"</span>
+</code></pre></div>
+<p><code>TensileTest</code> is the one activity subclass. It fixes the plan to a <code>TensileTestProcedure</code>.</p>
+<h2 id="procedures-per-technique">Procedures per technique</h2>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Main settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TensileTestProcedure</code></td>
+<td>rate schedule (<code>RateSegment</code>: switching point, rate control, rate), extensometer gauge length and removal point, original gauge length, test standard, test rate and temperature</td>
+</tr>
+<tr>
+<td><code>HardnessTestProcedure</code></td>
+<td>scale, indenter, test force, dwell time, indentation pattern, spacing, number of indents</td>
+</tr>
+<tr>
+<td><code>FatigueTestProcedure</code></td>
+<td>loading type, control mode, load ratio, frequency, waveform, run-out limit, failure criterion, stress amplitude, notch and crack-growth settings</td>
+</tr>
+<tr>
+<td><code>TribologicalTestProcedure</code></td>
+<td>test level (DIN 50322 category), represented component, lubricant (a referenced <code>Lubricant</code>), lubrication method, load stages (<code>LoadStage</code>), stop criterion, test atmosphere, test assembly (<code>TestAssembly</code>)</td>
+</tr>
+<tr>
+<td><code>MicroscopyProcedure</code></td>
+<td>accelerating voltage, working distance, probe current, detector, magnification, EDS quantification, EBSD step size, area, binning, boundary threshold, clean-up</td>
+</tr>
+<tr>
+<td><code>DiffractionProcedure</code></td>
+<td>radiation source, tube voltage and current, scan range, step width, counting time, spot size, phase quantification, reference database, texture ranges, stress method, reflection, elastic constants, energy-dispersive settings</td>
+</tr>
+<tr>
+<td><code>ComputedTomographyProcedure</code></td>
+<td>voxel size, tube voltage, pre-filter, focal spot, projections, reconstruction and segmentation, surface determination, scale and beam-hardening correction</td>
+</tr>
+<tr>
+<td><code>CompositionAnalysisProcedure</code></td>
+<td>analysis method, quantification basis, analysed elements</td>
+</tr>
+<tr>
+<td><code>HoleDrillingProcedure</code>, <code>RingCoreMillingProcedure</code></td>
+<td>rosette or relief measurement, hole or pillar geometry, depth increments, evaluation method</td>
+</tr>
+</tbody>
+</table>
+<p>Tests that the literature reports only rarely, such as compression of cellular structures, creep, corrosion, DIC set-ups and roughness parameters, use generic attributes typed from <a href="#characterizationattributetypeenum">CharacterizationAttributeTypeEnum</a>.</p>
+<h2 id="results-are-data-their-meaning-is-metadata">Results are data, their meaning is metadata</h2>
+<p>Test results stay in the dataset's files: strengths, curves, hardness values, micrographs, stress values. The record says what they mean (<a href="../../design-patterns/#pattern-10-metadata-and-data">pattern 10</a>):</p>
+<ul>
+<li><strong><code>ResidualStressResult</code></strong> says what each reported residual-stress value is an average of:<ul>
+<li>the stress kind (type I, II or III, or phase-specific);</li>
+<li>the stress component;</li>
+<li>the information depth and its definition;</li>
+<li>corrections for layer removal;</li>
+<li>the prior loading.</li>
+</ul>
+</li>
+<li><strong><code>HotMeasurementConditions</code></strong> records how a measurement on a hot workpiece was made: workpiece temperature, time since the previous step, emissivity, treatment of refractive-index fields, shrinkage correction.</li>
+</ul>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-002.yaml"><code>CharacterizationDataset-002.yaml</code></a> shows a residual-stress measurement by X-ray diffraction. <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/TribologicalTestProcedure-001.yaml"><code>TribologicalTestProcedure-001.yaml</code></a> shows a twin-disc test with a running-in stage.</p>
+<hr/>
+<div class="admonition abstract">
+<p class="admonition-title">Reference</p>
+<p>Everything below is generated from the schema: the classes of this module, grouped by kind, then its vocabularies. To change it, edit the schema and run <code>just gen-module-docs</code>.</p>
+</div>
+<!-- BEGIN GENERATED REFERENCE -->
+<!-- Generated by scripts/gen_module_docs.py from the schema and tests/data/valid/. Edit the schema, not this block. -->
+<h2 id="classes-at-a-glance">Classes at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Kind</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#characterization">Characterization</a></td>
+<td>activity</td>
+<td>A test or measurement on a workpiece or specimen.</td>
+</tr>
+<tr>
+<td><a href="#tensiletest">TensileTest</a></td>
+<td>activity</td>
+<td>A Characterization whose plan is a TensileTestProcedure.</td>
+</tr>
+<tr>
+<td><a href="#characterizationdataset">CharacterizationDataset</a></td>
+<td>dataset</td>
+<td>A dcat:Dataset from a test or measurement: generated by a Characterization, about the workpiece or specimen it characterised.</td>
+</tr>
+<tr>
+<td><a href="#tensiletestprocedure">TensileTestProcedure</a></td>
+<td>plan</td>
+<td>A Procedure with the named tensile-test settings (standard, rate and its kind, temperature), the rate schedule when the rate changes during the test, and the extensometer and gauge-length settings.</td>
+</tr>
+<tr>
+<td><a href="#tribologicaltestprocedure">TribologicalTestProcedure</a></td>
+<td>plan</td>
+<td>Plan of a tribometer or component test with its lubrication, schedule, environment, assembly and test level.</td>
+</tr>
+<tr>
+<td><a href="#hardnesstestprocedure">HardnessTestProcedure</a></td>
+<td>plan</td>
+<td>Plan of a hardness or indentation test.</td>
+</tr>
+<tr>
+<td><a href="#fatiguetestprocedure">FatigueTestProcedure</a></td>
+<td>plan</td>
+<td>Plan of a fatigue or fatigue-crack-growth test.</td>
+</tr>
+<tr>
+<td><a href="#microscopyprocedure">MicroscopyProcedure</a></td>
+<td>plan</td>
+<td>Plan of optical or electron microscopy, including EDS and EBSD.</td>
+</tr>
+<tr>
+<td><a href="#diffractionprocedure">DiffractionProcedure</a></td>
+<td>plan</td>
+<td>Plan of X-ray (or neutron, synchrotron) diffraction for phases, texture or residual stress.</td>
+</tr>
+<tr>
+<td><a href="#computedtomographyprocedure">ComputedTomographyProcedure</a></td>
+<td>plan</td>
+<td>Plan of X-ray computed tomography for defects and geometry.</td>
+</tr>
+<tr>
+<td><a href="#compositionanalysisprocedure">CompositionAnalysisProcedure</a></td>
+<td>plan</td>
+<td>Plan of a chemical composition analysis of feedstock or deposit.</td>
+</tr>
+<tr>
+<td><a href="#holedrillingprocedure">HoleDrillingProcedure</a></td>
+<td>plan</td>
+<td>Plan of an incremental hole-drilling measurement of residual stress.</td>
+</tr>
+<tr>
+<td><a href="#ringcoremillingprocedure">RingCoreMillingProcedure</a></td>
+<td>plan</td>
+<td>Plan of a micro-scale residual-stress measurement by FIB ring-core milling, with relief measured by image correlation or by nanoindentation.</td>
+</tr>
+<tr>
+<td><a href="#loadstage">LoadStage</a></td>
+<td>part of a record</td>
+<td>One stage of a test schedule, the test counterpart of a layer block.</td>
+</tr>
+<tr>
+<td><a href="#testassembly">TestAssembly</a></td>
+<td>part of a record</td>
+<td>Assembly of parts tested together in a component rig; only one part may be the specimen.</td>
+</tr>
+<tr>
+<td><a href="#hotmeasurementconditions">HotMeasurementConditions</a></td>
+<td>part of a record</td>
+<td>Inlined record of a measurement on a hot workpiece.</td>
+</tr>
+<tr>
+<td><a href="#residualstressresult">ResidualStressResult</a></td>
+<td>part of a record</td>
+<td>Inlined record attached to a residual-stress value.</td>
+</tr>
+<tr>
+<td><a href="#energydispersivediffractionsettings">EnergyDispersiveDiffractionSettings</a></td>
+<td>part of a record</td>
+<td>Inlined settings of an energy-dispersive diffraction measurement in a DiffractionProcedure.</td>
+</tr>
+<tr>
+<td><a href="#ratesegment">RateSegment</a></td>
+<td>part of a record</td>
+<td>One segment of a test-rate schedule, with the point at which it starts.</td>
+</tr>
+<tr>
+<td><a href="#tensiletestsettingsmixin">TensileTestSettingsMixin</a></td>
+<td>mixin</td>
+<td>The named tensile-test settings (catalogue TC2); used by TensileTestProcedure.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to read the tables:</strong>
+- <em>Card.</em> <code>0..1</code> = optional, one value; <code>0..*</code> = optional, a list; <code>1</code> = required; <em>rec.</em> = recommended.
+- <em>Range</em> (ref.) = give the IRI of a record kept elsewhere (usually the registry); (inlined) = write the record in place. <em>values:</em> names the vocabulary of a term slot.
+- <em>Unit</em> is the typical unit (UCUM code) as a hint for forms; every value states its own unit (QUDT) in the record.
+- <em>(narrowed)</em> marks an inherited slot whose range or cardinality the class restricts.</p>
+<h2 id="activities-and-datasets">Activities and datasets</h2>
+<p>What happened (activities) and what was published (datasets).</p>
+<h3 id="characterization">Characterization</h3>
+<p>is_a <a href="../../elements/DataGeneratingActivity/">DataGeneratingActivity</a> · mixins <a href="../core/#processstepmixin">ProcessStepMixin</a> · class_uri <code>prov:Activity</code> · <a href="../../elements/Characterization/">schema reference</a></p>
+<p>A test or measurement on a workpiece or specimen. It carries what all techniques share (laboratory, number of specimens, validity, laboratory temperature, analysis software); the technique-specific settings go into its realized Procedure.</p>
+<p><small>Mappings: close <code>obo:OBI_0000070</code></small></p>
+<p>Held by: <code>was_generated_by</code> of <a href="#characterizationdataset">CharacterizationDataset</a>.</p>
+<p>From DCAT-AP+ <a href="../../elements/DataGeneratingActivity/">DataGeneratingActivity</a>, among others: <code>id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>has_part</code>, <code>part_of</code>, <code>has_qualitative_attribute</code>, <code>had_input_entity</code>, <code>had_output_entity</code>, <code>carried_out_by</code>, <code>evaluated_activity</code>, <code>started_at_time</code>, <code>ended_at_time</code>, <code>other_identifier</code>.</p>
+<p>Specialised by: <a href="#tensiletest">TensileTest</a>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  DataGeneratingActivity &lt;|-- Characterization
+  ProcessStepMixin &lt;|.. Characterization
+  class ProcessStepMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+  Characterization *-- "0..1" HotMeasurementConditions : hot_measurement_conditions
+  Characterization *-- "*" ResidualStressResult : residual_stress_results
+  Characterization --&gt; "*" EvaluatedEntity : evaluated_entity
+  Characterization *-- "0..1" Procedure : realized_plan</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>record_type</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Names the profile class of a record in a list whose range is a parent class (e.g. a WAAMProcedure in the list of procedures). Needed by the LinkML object loader; forms set it automatically. CoreMeta4Cat uses activity_designator for the same purpose.</td>
+</tr>
+<tr>
+<td><code>investigated_property</code></td>
+<td><a href="../../elements/DefinedTerm/">DefinedTerm</a> (inlined)<br/>values: <a href="../core/#investigatedpropertyenum">InvestigatedPropertyEnum</a></td>
+<td>0..*</td>
+<td></td>
+<td>A property whose values are contained in the generated data (e.g. arc current, ultimate tensile strength). Names the property only; the values are data, not metadata.<br/><small>Mappings: close <code>m4i:investigatesProperty</code>, <code>schema:variableMeasured</code></small></td>
+</tr>
+<tr>
+<td><code>laboratory</code></td>
+<td><a href="../../elements/Agent/">Agent</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Laboratory or facility that carried out the measurement (internal, external, large-scale facility).<br/><small>Mappings: broad <code>obo:OBI_0000245</code></small></td>
+</tr>
+<tr>
+<td><code>number_of_specimens</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of specimens tested under the same conditions.</td>
+</tr>
+<tr>
+<td><code>test_validity</code></td>
+<td><a href="#testvalidityenum">TestValidityEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Outcome status of the test for one specimen (valid, invalid, excluded with reason, run-out).<br/><small>Mappings: related <code>mech:MECH_0002019</code></small></td>
+</tr>
+<tr>
+<td><code>laboratory_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Room temperature during the measurement, as a value ("RT" is not enough).<br/><small>Mappings: broad <code>pmd:PMD_0000967</code></small></td>
+</tr>
+<tr>
+<td><code>analysis_software</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Software and version used for acquisition or evaluation.<br/><small>Mappings: broad <code>obo:IAO_0000010</code></small></td>
+</tr>
+<tr>
+<td><code>hot_measurement_conditions</code></td>
+<td><a href="#hotmeasurementconditions">HotMeasurementConditions</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Conditions of a measurement on a hot workpiece.</td>
+</tr>
+<tr>
+<td><code>residual_stress_results</code></td>
+<td><a href="#residualstressresult">ResidualStressResult</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>What each reported residual-stress value is an average of (kind, component, information depth, prior loading). The values themselves are data.</td>
+</tr>
+<tr>
+<td><code>evaluated_entity</code> <em>(narrowed)</em></td>
+<td><a href="../../elements/EvaluatedEntity/">EvaluatedEntity</a> (ref.)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>The slot to specify the Entity about which the DataGeneratingActivity produced information.</td>
+</tr>
+<tr>
+<td><code>realized_plan</code> <em>(narrowed)</em></td>
+<td><a href="../core/#procedure">Procedure</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The slot to specify the Plan (i.e. directive information or procedure) that was realized by an Activity.</td>
+</tr>
+<tr>
+<td><code>has_quantitative_attribute</code> <em>(narrowed)</em></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>Characterization-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/Characterization-001.yaml"><code>tests/data/valid/Characterization-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># A hardness profile: generic characterization with a generic procedure.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-M1-hardness/test</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Vickers</span><span class="nv"> </span><span class="s">hardness</span><span class="nv"> </span><span class="s">profile"</span><span class="p p-Indicator">]</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/vickers-hardness-test</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"Vickers</span><span class="nv"> </span><span class="s">hardness</span><span class="nv"> </span><span class="s">test"</span><span class="p p-Indicator">}</span>
+<span class="nt">evaluated_entity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">specimen/wall-2026-002-M1</span><span class="p p-Indicator">]</span>
+<span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/hardness-tester-01</span><span class="p p-Indicator">]</span>
+<span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-M1-hardness/test/plan</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Hardness</span><span class="nv"> </span><span class="s">profile</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">run"</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/hv05-profile-v1</span>
+<span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/vickers-hardness</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"Vickers</span><span class="nv"> </span><span class="s">hardness"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-002.yaml"><code>CharacterizationDataset-002.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-ct.yaml"><code>CharacterizationDataset-uc1-ct.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-hardness-M1.yaml"><code>CharacterizationDataset-uc1-hardness-M1.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc2-roughness.yaml"><code>CharacterizationDataset-uc2-roughness.yaml</code></a>.</p>
+<h3 id="tensiletest">TensileTest</h3>
+<p>is_a <a href="#characterization">Characterization</a> · class_uri <code>prov:Activity</code> · <a href="../../elements/TensileTest/">schema reference</a></p>
+<p>A Characterization whose plan is a TensileTestProcedure.</p>
+<p>Has every slot of <a href="#characterization">Characterization</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>realized_plan</code> <em>(narrowed)</em></td>
+<td><a href="#tensiletestprocedure">TensileTestProcedure</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The slot to specify the Plan (i.e. directive information or procedure) that was realized by an Activity.</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>TensileTest-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/TensileTest-001.yaml"><code>tests/data/valid/TensileTest-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># A tensile test that deviates from its SOP in one setting.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-H1-tensile/test</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Tensile</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">H1"</span><span class="p p-Indicator">]</span>
+<span class="nt">evaluated_entity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">specimen/wall-2026-002-H1</span><span class="p p-Indicator">]</span>
+<span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/instron-5585h</span><span class="p p-Indicator">]</span>
+<span class="nt">used_tool</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">tool/extensometer-01</span><span class="p p-Indicator">]</span>
+<span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-H1-tensile/test/plan</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Tensile</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">run"</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/tensile-iso6892-rt-v1</span>
+<span class="w">  </span><span class="nt">test_rate</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM-PER-MIN</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Speed</span><span class="p p-Indicator">}</span>
+<span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/ultimate-tensile-strength</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"ultimate</span><span class="nv"> </span><span class="s">tensile</span><span class="nv"> </span><span class="s">strength"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-001.yaml"><code>CharacterizationDataset-001.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-tensile-H1.yaml"><code>CharacterizationDataset-uc1-tensile-H1.yaml</code></a>.</p>
+<h3 id="characterizationdataset">CharacterizationDataset</h3>
+<p>is_a <a href="../../elements/Dataset/">Dataset</a> · class_uri <code>dcat:Dataset</code> · <a href="../../elements/CharacterizationDataset/">schema reference</a></p>
+<p>A dcat:Dataset from a test or measurement: generated by a Characterization, about the workpiece or specimen it characterised.</p>
+<p>From DCAT-AP+ <a href="../../elements/Dataset/">Dataset</a>, among others: <code>id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>is_about_activity</code>, <code>other_identifier</code>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  Dataset &lt;|-- CharacterizationDataset
+  CharacterizationDataset *-- "*" Characterization : was_generated_by
+  CharacterizationDataset --&gt; "*" EvaluatedEntity : is_about_entity</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>was_generated_by</code> <em>(narrowed)</em></td>
+<td><a href="#characterization">Characterization</a> (inlined)</td>
+<td>1..*</td>
+<td></td>
+<td>An activity that generated, or provides the business context for, the creation of the dataset.</td>
+</tr>
+<tr>
+<td><code>is_about_entity</code> <em>(narrowed)</em></td>
+<td><a href="../../elements/EvaluatedEntity/">EvaluatedEntity</a> (ref.)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>A slot to provide the EvaluatedEntity a Dataset is about.<br/><small>Mappings: exact <code>IAO:0000136</code></small></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>CharacterizationDataset-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-001.yaml"><code>tests/data/valid/CharacterizationDataset-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Dataset of a tensile test on specimen V1. The SOP is used unchanged, so the run's plan only points to it.</span>
+<span class="c1"># The stress-strain curve and the strength values are the data; the record only names them.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-001-V1-tensile</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Tensile</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">specimen</span><span class="nv"> </span><span class="s">V1</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-001"</span><span class="p p-Indicator">]</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Room-temperature</span><span class="nv"> </span><span class="s">tensile</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">specimen</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">along</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">build</span><span class="nv"> </span><span class="s">direction</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">middle</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-001."</span><span class="p p-Indicator">]</span>
+<span class="nt">is_about_entity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">specimen/wall-2026-001-V1</span><span class="p p-Indicator">]</span>
+<span class="nt">was_generated_by</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-001-V1-tensile/test</span>
+<span class="w">    </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TensileTest</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Tensile</span><span class="nv"> </span><span class="s">test"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/tensile-test</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"tensile</span><span class="nv"> </span><span class="s">test"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">evaluated_entity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">specimen/wall-2026-001-V1</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">started_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-11-09T14:02:00+01:00"</span>
+<span class="w">    </span><span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/instron-5585h</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">used_tool</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">tool/extensometer-01</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="c1"># SOP used unchanged: the run's plan node only points to it</span>
+<span class="w">    </span><span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-001-V1-tensile/test/plan</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Tensile</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">procedure</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">run"</span>
+<span class="w">      </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/tensile-iso6892-rt-v1</span>
+<span class="w">    </span><span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/ultimate-tensile-strength</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"ultimate</span><span class="nv"> </span><span class="s">tensile</span><span class="nv"> </span><span class="s">strength"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/yield-strength</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"yield</span><span class="nv"> </span><span class="s">strength"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/elongation-after-fracture</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"elongation</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">fracture"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<details>
+<summary>Example: <code>CharacterizationDataset-002.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-002.yaml"><code>tests/data/valid/CharacterizationDataset-002.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Residual stress of a wall by X-ray diffraction (sin²ψ). The plan is a DiffractionProcedure</span>
+<span class="c1"># (record_type names the subclass in the polymorphic realized_plan). A ResidualStressResult</span>
+<span class="c1"># states what the reported values are an average of; the stress values are the data.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-rs-xrd</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Residual</span><span class="nv"> </span><span class="s">stress</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-002</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">XRD"</span><span class="p p-Indicator">]</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Longitudinal</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">transverse</span><span class="nv"> </span><span class="s">residual</span><span class="nv"> </span><span class="s">stress</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">surface</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-002,</span><span class="nv"> </span><span class="s">sin²ψ</span><span class="nv"> </span><span class="s">method."</span><span class="p p-Indicator">]</span>
+<span class="nt">is_about_entity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">workpiece/wall-2026-002</span><span class="p p-Indicator">]</span>
+<span class="nt">was_generated_by</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-rs-xrd/measurement</span>
+<span class="w">    </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Characterization</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"XRD</span><span class="nv"> </span><span class="s">residual</span><span class="nv"> </span><span class="s">stress</span><span class="nv"> </span><span class="s">measurement"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">evaluated_entity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">workpiece/wall-2026-002</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/xrd-01</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">laboratory</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"PLACEHOLDER</span><span class="nv"> </span><span class="s">residual</span><span class="nv"> </span><span class="s">stress</span><span class="nv"> </span><span class="s">laboratory"</span><span class="p p-Indicator">]}</span>
+<span class="w">    </span><span class="nt">test_validity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valid</span>
+<span class="w">    </span><span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DiffractionProcedure</span>
+<span class="w">      </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/wall-2026-002-rs-xrd/measurement/plan</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"XRD</span><span class="nv"> </span><span class="s">residual</span><span class="nv"> </span><span class="s">stress,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">run"</span>
+<span class="w">      </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/xrd-rs-ferrite-v1</span>
+<span class="w">      </span><span class="nt">radiation_source</span><span class="p">:</span><span class="w"> </span><span class="s">"Cr</span><span class="nv"> </span><span class="s">Kα"</span>
+<span class="w">      </span><span class="nt">tube_voltage</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">30</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">KiloV</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Voltage</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">tube_current</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">6.7</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliA</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">ElectricCurrent</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">beam_spot_size</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Diameter</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">measured_reflection</span><span class="p">:</span><span class="w"> </span><span class="s">"α-Fe</span><span class="nv"> </span><span class="s">{211}"</span>
+<span class="w">      </span><span class="nt">stress_measurement_method</span><span class="p">:</span><span class="w"> </span><span class="s">"sin²ψ,</span><span class="nv"> </span><span class="s">11</span><span class="nv"> </span><span class="s">ψ</span><span class="nv"> </span><span class="s">tilts</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">-45°</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">45°"</span>
+<span class="w">      </span><span class="nt">diffraction_elastic_constants</span><span class="p">:</span><span class="w"> </span><span class="s">"½s2</span><span class="nv"> </span><span class="s">=</span><span class="nv"> </span><span class="s">5.76e-6</span><span class="nv"> </span><span class="s">1/MPa"</span>
+<span class="w">    </span><span class="nt">residual_stress_results</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">stress_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kind_i</span>
+<span class="w">        </span><span class="nt">stress_component</span><span class="p">:</span><span class="w"> </span><span class="s">"σ11</span><span class="nv"> </span><span class="s">along</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">travel</span><span class="nv"> </span><span class="s">direction</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">σ22</span><span class="nv"> </span><span class="s">transverse</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it"</span>
+<span class="w">        </span><span class="nt">information_depth</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MicroM</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Length</span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">measured_reflection</span><span class="p">:</span><span class="w"> </span><span class="s">"α-Fe</span><span class="nv"> </span><span class="s">{211}"</span>
+<span class="w">    </span><span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">residual_stress</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"residual</span><span class="nv"> </span><span class="s">stress"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">diffraction_line_broadening</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"diffraction</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">broadening"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-ct.yaml"><code>CharacterizationDataset-uc1-ct.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-hardness-M1.yaml"><code>CharacterizationDataset-uc1-hardness-M1.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-tensile-H1.yaml"><code>CharacterizationDataset-uc1-tensile-H1.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc2-roughness.yaml"><code>CharacterizationDataset-uc2-roughness.yaml</code></a>.</p>
+<h2 id="plans-procedures-and-configurations">Plans: procedures and configurations</h2>
+<p>Templates (standard procedures, standard configurations) and the run nodes based on them.</p>
+<h3 id="tensiletestprocedure">TensileTestProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · mixins <a href="#tensiletestsettingsmixin">TensileTestSettingsMixin</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/TensileTestProcedure/">schema reference</a></p>
+<p>A Procedure with the named tensile-test settings (standard, rate and its kind, temperature), the rate schedule when the rate changes during the test, and the extensometer and gauge-length settings.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000974</code></small></p>
+<p>Held by: <code>realized_plan</code> of <a href="#tensiletest">TensileTest</a>.</p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>, and the slots of its mixins.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rate_schedule</code></td>
+<td><a href="#ratesegment">RateSegment</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Changes of the test rate within the test, each with its switching point (e.g. after yield, after 2 mm).</td>
+</tr>
+<tr>
+<td><code>extensometer_gauge_length</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Gauge length of the extensometer.<br/><small>Mappings: exact <code>tto:TTO_0000017</code></small></td>
+</tr>
+<tr>
+<td><code>extensometer_removal_point</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>When the extensometer was removed (e.g. after yield, at 2 % strain), which limits the strain data.</td>
+</tr>
+<tr>
+<td><code>original_gauge_length</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Original gauge length of the test piece, needed to interpret elongation.<br/><small>Mappings: exact <code>tto:TTO_0000028</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#tensiletestprocedure">TensileTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#tensiletestprocedure">TensileTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>TensileTestProcedure-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/TensileTestProcedure-001.yaml"><code>tests/data/valid/TensileTestProcedure-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># A test SOP (template).</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/tensile-iso6892-rt-v1</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"SOP</span><span class="nv"> </span><span class="s">tensile</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">room</span><span class="nv"> </span><span class="s">temperature"</span>
+<span class="nt">template_version</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="nt">template_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="nt">test_standard</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"ISO</span><span class="nv"> </span><span class="s">6892-1"</span>
+<span class="nt">test_rate_control</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crosshead_speed</span>
+<span class="nt">test_rate</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM-PER-MIN</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Speed</span><span class="p p-Indicator">}</span>
+<span class="nt">test_temperature</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">23</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">DEG_C</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Temperature</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-001.yaml"><code>CharacterizationDataset-001.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-uc1-tensile-H1.yaml"><code>CharacterizationDataset-uc1-tensile-H1.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/Registry-001.yaml"><code>Registry-001.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/TensileTest-001.yaml"><code>TensileTest-001.yaml</code></a>.</p>
+<h3 id="tribologicaltestprocedure">TribologicalTestProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/TribologicalTestProcedure/">schema reference</a></p>
+<p>Plan of a tribometer or component test with its lubrication, schedule, environment, assembly and test level.</p>
+<p><small>Mappings: close <code>pmd:PMD_0001010</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  Procedure &lt;|-- TribologicalTestProcedure
+  TribologicalTestProcedure --&gt; "0..1" Lubricant : lubricant
+  TribologicalTestProcedure *-- "*" LoadStage : load_stages
+  TribologicalTestProcedure *-- "0..1" TestAssembly : test_assembly</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_level</code></td>
+<td><a href="#tribologicaltestcategoryenum">TribologicalTestCategoryEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Category of the test from field test to simple specimen test (categories I–VI after DIN 50322).</td>
+</tr>
+<tr>
+<td><code>represented_component</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Component or contact that a model test stands for (e.g. radial shaft seal, sliding part of a gear contact).</td>
+</tr>
+<tr>
+<td><code>transfer_rule</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Quantity kept equal between the model test and the component (line load, p·v, contact pressure), and how the model geometry was chosen.</td>
+</tr>
+<tr>
+<td><code>lubricant</code></td>
+<td><a href="../core/#lubricant">Lubricant</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>Lubricant used in the test.<br/><small>Mappings: close <code>pmd:PMD_0025026</code></small></td>
+</tr>
+<tr>
+<td><code>lubrication_method</code></td>
+<td><a href="#lubricationmethodenum">LubricationMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the lubricant reaches the contact (circulating, sump with stated oil level, injection, applied by hand, impregnated in the part, grease fill, solid lubricant).</td>
+</tr>
+<tr>
+<td><code>lubricant_quantity</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Amount of lubricant (volume, or fill fraction of the free volume of a bearing).<br/><small>Mappings: broad <code>pmd:PMD_0020150</code></small></td>
+</tr>
+<tr>
+<td><code>load_stages</code></td>
+<td><a href="#loadstage">LoadStage</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Ordered stages of the test schedule, including running-in.</td>
+</tr>
+<tr>
+<td><code>stop_criterion</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Condition that ends the test or a stage (vibration threshold, friction or temperature limit, pass time).</td>
+</tr>
+<tr>
+<td><code>termination_reason</code></td>
+<td><a href="#terminationreasonenum">TerminationReasonEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Why the test ended (failure of the test part, stop criterion reached, failure of another part, manual stop, planned end); decides whether a life value is censored.</td>
+</tr>
+<tr>
+<td><code>test_atmosphere</code></td>
+<td><a href="../../elements/QualitativeAttribute/">QualitativeAttribute</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Atmosphere around the contact during the test (laboratory air, inert gas, high vacuum).<br/><small>Mappings: broad <code>pmd:PMD_0020289</code></small></td>
+</tr>
+<tr>
+<td><code>test_chamber_pressure</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mbar</code></td>
+<td>Pressure in the test chamber (e.g. &lt; 10⁻⁴ mbar for vacuum tests).<br/><small>Mappings: broad <code>pmd:PMD_0000896</code></small></td>
+</tr>
+<tr>
+<td><code>specimen_conditioning</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Cleaning, drying and moisture or thermal conditioning before the test or before weighing, with the time allowed until the next step.<br/><small>Mappings: related <code>pmd:PMD_0000560</code></small></td>
+</tr>
+<tr>
+<td><code>test_assembly</code></td>
+<td><a href="#testassembly">TestAssembly</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The assembly mounted in the rig, with test part and standard parts.<br/><small>Mappings: broad <code>pmd:PMD_0020152</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#tribologicaltestprocedure">TribologicalTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#tribologicaltestprocedure">TribologicalTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>TribologicalTestProcedure-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/TribologicalTestProcedure-001.yaml"><code>tests/data/valid/TribologicalTestProcedure-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># A twin-disc rolling-sliding test (specimens under component-like stressing, DIN 50322</span>
+<span class="c1"># category V) with a running-in stage and a test stage. The lubricant is a Material lot in the</span>
+<span class="c1"># registry, referenced by IRI.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/twin-disc-rolling-sliding-v1</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Twin-disc</span><span class="nv"> </span><span class="s">rolling-sliding</span><span class="nv"> </span><span class="s">test"</span>
+<span class="nt">template_version</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="nt">template_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="nt">test_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category_v</span>
+<span class="nt">represented_component</span><span class="p">:</span><span class="w"> </span><span class="s">"gear</span><span class="nv"> </span><span class="s">tooth</span><span class="nv"> </span><span class="s">flank</span><span class="nv"> </span><span class="s">contact"</span>
+<span class="nt">lubricant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:material/lubricant-fva3-lot-2026-01</span>
+<span class="nt">lubrication_method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">injection</span>
+<span class="nt">load_stages</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">is_running_in</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">stage_load</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">500</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">N</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Force</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">stage_duration</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">30</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MIN</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Time</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">is_running_in</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">stage_load</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">2000</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">N</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Force</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">stage_duration</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">HR</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Time</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">evaluation_window</span><span class="p">:</span><span class="w"> </span><span class="s">"last</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">h</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">stage"</span>
+<span class="nt">stop_criterion</span><span class="p">:</span><span class="w"> </span><span class="s">"pitting</span><span class="nv"> </span><span class="s">area</span><span class="nv"> </span><span class="s">above</span><span class="nv"> </span><span class="s">4</span><span class="nv"> </span><span class="s">%</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">running</span><span class="nv"> </span><span class="s">track"</span>
+<span class="nt">test_atmosphere</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"laboratory</span><span class="nv"> </span><span class="s">air"</span>
+</code></pre></div>
+</details>
+<h3 id="hardnesstestprocedure">HardnessTestProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/HardnessTestProcedure/">schema reference</a></p>
+<p>Plan of a hardness or indentation test.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000776</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hardness_scale</code></td>
+<td><a href="#hardnessscaleenum">HardnessScaleEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Hardness method and scale (HV0.1, HV10, HRC, HB, HK, HM).<br/><small>Mappings: broad <code>pmd:PMD_0000789</code></small></td>
+</tr>
+<tr>
+<td><code>test_force</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>N</code></td>
+<td>Test force (or load) of the indentation.<br/><small>Mappings: broad <code>pmd:PMD_0020200</code></small></td>
+</tr>
+<tr>
+<td><code>dwell_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Time the full test force is held.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>indent_spacing</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Distance between neighbouring indents.<br/><small>Mappings: broad <code>pmd:PMD_0000141</code></small></td>
+</tr>
+<tr>
+<td><code>indentation_pattern</code></td>
+<td><a href="#indentationpatternenum">IndentationPatternEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Arrangement of the indents (line profile, grid, single points per zone).</td>
+</tr>
+<tr>
+<td><code>number_of_indents</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of indents per specimen, zone or line.</td>
+</tr>
+<tr>
+<td><code>indenter_type</code></td>
+<td><a href="#indentertypeenum">IndenterTypeEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Indenter geometry (Vickers, Knoop, Berkovich, ball, cone).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#hardnesstestprocedure">HardnessTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#hardnesstestprocedure">HardnessTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>HardnessTestProcedure-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/HardnessTestProcedure-001.yaml"><code>tests/data/valid/HardnessTestProcedure-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># A hardness profile as a named procedure. Version 1 of this SOP was a generic Procedure with</span>
+<span class="c1"># the indent spacing as a generic attribute (see CharacterizationDataset-uc1-hardness-M1.yaml);</span>
+<span class="c1"># with the extension the settings have their own slots.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/hv05-profile-v2</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Vickers</span><span class="nv"> </span><span class="s">HV0.5</span><span class="nv"> </span><span class="s">profile</span><span class="nv"> </span><span class="s">along</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">build</span><span class="nv"> </span><span class="s">direction"</span>
+<span class="nt">template_version</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
+<span class="nt">previous_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/hv05-profile-v1</span>
+<span class="nt">template_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="nt">document_reference</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">docs/sop-hv05-profile-v2.pdf</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"SOP</span><span class="nv"> </span><span class="s">document"</span><span class="p p-Indicator">}</span>
+<span class="nt">hardness_scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hv</span>
+<span class="nt">indenter_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vickers</span>
+<span class="nt">test_force</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">4.903</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">N</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Force</span><span class="p p-Indicator">}</span>
+<span class="nt">dwell_time</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">15</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">SEC</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Time</span><span class="p p-Indicator">}</span>
+<span class="nt">indentation_pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">line_profile</span>
+<span class="nt">indent_spacing</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Length</span><span class="p p-Indicator">}</span>
+<span class="nt">number_of_indents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span>
+</code></pre></div>
+</details>
+<h3 id="fatiguetestprocedure">FatigueTestProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/FatigueTestProcedure/">schema reference</a></p>
+<p>Plan of a fatigue or fatigue-crack-growth test.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000638</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loading_type</code></td>
+<td><a href="#loadingtypeenum">LoadingTypeEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Loading type and path (axial, bending, torsion, biaxial in or out of phase).<br/><small>Mappings: exact <code>mech:MECH_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>fatigue_control_mode</code></td>
+<td><a href="#controltypeenum">ControlTypeEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Controlled variable of the fatigue test (load or stress, strain, displacement).<br/><small>Mappings: exact <code>mech:MECH_0000010</code></small></td>
+</tr>
+<tr>
+<td><code>load_ratio</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Ratio of minimum to maximum load, stress or strain (R).<br/><small>Mappings: exact <code>mech:MECH_0000020</code></small></td>
+</tr>
+<tr>
+<td><code>test_frequency</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Hz</code></td>
+<td>Loading frequency, with changes during the test recorded as a schedule.<br/><small>Mappings: exact <code>mech:MECH_0000014</code></small></td>
+</tr>
+<tr>
+<td><code>waveform</code></td>
+<td><a href="#waveformenum">WaveformEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Shape of the loading signal (sinusoidal, triangular, square).<br/><small>Mappings: exact <code>mech:MECH_0000013</code></small></td>
+</tr>
+<tr>
+<td><code>runout_limit</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of cycles after which an unbroken specimen counts as run-out.<br/><small>Mappings: exact <code>mech:MECH_0000030</code></small></td>
+</tr>
+<tr>
+<td><code>failure_criterion</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Condition at which a specimen counts as failed (fracture, stiffness drop, crack length).<br/><small>Mappings: exact <code>mech:MECH_0000035</code></small></td>
+</tr>
+<tr>
+<td><code>stress_amplitude</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>MPa</code></td>
+<td>Stress amplitude of a stress-controlled test.<br/><small>Mappings: exact <code>mech:MECH_0000024</code></small></td>
+</tr>
+<tr>
+<td><code>load_level_basis</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How load levels were chosen (absolute, or relative to a measured property such as 50 % of UTS).</td>
+</tr>
+<tr>
+<td><code>notch_geometry</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Starter notch of a crack-growth specimen (method, root radius, length).<br/><small>Mappings: broad <code>pmd:PMD_0020203</code></small></td>
+</tr>
+<tr>
+<td><code>initial_crack_length</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Initial crack length or a/W at the start of crack growth evaluation.<br/><small>Mappings: exact <code>mech:MECH_0000059</code></small></td>
+</tr>
+<tr>
+<td><code>crack_length_method</code></td>
+<td><a href="#cracklengthmethodenum">CrackLengthMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How crack length was measured (compliance, potential drop, optical).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#fatiguetestprocedure">FatigueTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#fatiguetestprocedure">FatigueTestProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="microscopyprocedure">MicroscopyProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/MicroscopyProcedure/">schema reference</a></p>
+<p>Plan of optical or electron microscopy, including EDS and EBSD.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000856</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accelerating_voltage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>kV</code></td>
+<td>Accelerating voltage of an electron beam.<br/><small>Mappings: broad <code>pmd:PMD_0000619</code></small></td>
+</tr>
+<tr>
+<td><code>sem_working_distance</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Working distance between the objective lens of the SEM and the specimen.<br/><small>Mappings: broad <code>pmd:PMD_0000141</code></small></td>
+</tr>
+<tr>
+<td><code>probe_current</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>nA</code></td>
+<td>Beam (probe) current of the electron microscope.<br/><small>Mappings: broad <code>pmd:PMD_0080012</code></small></td>
+</tr>
+<tr>
+<td><code>detector_type</code></td>
+<td><a href="#detectorenum">DetectorEnum</a></td>
+<td>0..*</td>
+<td></td>
+<td>Detector used (SE, BSE, EDS, WDS, EBSD).</td>
+</tr>
+<tr>
+<td><code>magnification</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Magnification of an image (or its pixel size).</td>
+</tr>
+<tr>
+<td><code>eds_quantification</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>EDS quantification — standardless or with standards — and the basis (wt% or at%).</td>
+</tr>
+<tr>
+<td><code>ebsd_step_size</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Step size of an EBSD map.<br/><small>Mappings: broad <code>pmd:PMD_0040001</code></small></td>
+</tr>
+<tr>
+<td><code>ebsd_scan_area</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um2</code></td>
+<td>Mapped area (or width × height) of an EBSD map.<br/><small>Mappings: broad <code>pmd:PMD_0080019</code></small></td>
+</tr>
+<tr>
+<td><code>ebsd_binning</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Camera binning of the EBSD detector (e.g. 4 × 4).</td>
+</tr>
+<tr>
+<td><code>grain_boundary_threshold</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>deg</code></td>
+<td>Misorientation thresholds for low- and high-angle grain boundaries.<br/><small>Mappings: broad <code>pmd:PMD_0001035</code></small></td>
+</tr>
+<tr>
+<td><code>ebsd_cleanup</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Clean-up and indexing settings of the EBSD software (with software and version).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#microscopyprocedure">MicroscopyProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#microscopyprocedure">MicroscopyProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diffractionprocedure">DiffractionProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/DiffractionProcedure/">schema reference</a></p>
+<p>Plan of X-ray (or neutron, synchrotron) diffraction for phases, texture or residual stress.</p>
+<p><small>Mappings: related <code>pmd:PMD_0001016</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>radiation_source</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Radiation (e.g. Cu-Kα, Co-Kα; neutrons or synchrotron with wavelength).<br/><small>Mappings: broad <code>pmd:PMD_0080065</code></small></td>
+</tr>
+<tr>
+<td><code>tube_voltage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>kV</code></td>
+<td>Acceleration voltage of the X-ray tube.<br/><small>Mappings: broad <code>pmd:PMD_0000619</code></small></td>
+</tr>
+<tr>
+<td><code>tube_current</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mA</code></td>
+<td>Current of the X-ray tube.<br/><small>Mappings: broad <code>pmd:PMD_0080012</code></small></td>
+</tr>
+<tr>
+<td><code>scan_range_2theta</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>deg</code></td>
+<td>2θ range of the scan (lower and upper bound).<br/><small>Mappings: broad <code>pmd:PMD_0001035</code></small></td>
+</tr>
+<tr>
+<td><code>step_width</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>deg</code></td>
+<td>2θ step of the scan.<br/><small>Mappings: broad <code>pmd:PMD_0001035</code></small></td>
+</tr>
+<tr>
+<td><code>counting_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Counting time per step.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>beam_spot_size</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Size of the irradiated spot or collimator diameter.<br/><small>Mappings: broad <code>pmd:PMD_0050051</code></small></td>
+</tr>
+<tr>
+<td><code>phase_quantification_method</code></td>
+<td><a href="#phasequantificationenum">PhaseQuantificationEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How phase fractions were derived (Rietveld, reference intensity ratio, semi-quantitative software, direct comparison).</td>
+</tr>
+<tr>
+<td><code>reference_database</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Reference database and version used for phase identification (e.g. ICDD PDF).</td>
+</tr>
+<tr>
+<td><code>texture_measurement_ranges</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Tilt and rotation ranges and reflections measured for pole figures.</td>
+</tr>
+<tr>
+<td><code>stress_measurement_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Residual-stress method (e.g. sin²ψ single peak, multi-reflection), with the d₀ approach.</td>
+</tr>
+<tr>
+<td><code>measured_reflection</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Lattice plane (hkl) and diffraction angle used for strain measurement.</td>
+</tr>
+<tr>
+<td><code>diffraction_elastic_constants</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Diffraction elastic constants used to convert strain to stress (and their source).<br/><small>Mappings: related <code>pmd:PMD_0000618</code></small></td>
+</tr>
+<tr>
+<td><code>irradiated_area</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm2</code></td>
+<td>Irradiated (gauge) area of the stress measurement.<br/><small>Mappings: broad <code>pmd:PMD_0080019</code></small></td>
+</tr>
+<tr>
+<td><code>energy_dispersive_settings</code></td>
+<td><a href="#energydispersivediffractionsettings">EnergyDispersiveDiffractionSettings</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Settings of an energy-dispersive diffraction measurement.</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#diffractionprocedure">DiffractionProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#diffractionprocedure">DiffractionProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<p>Used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-002.yaml"><code>CharacterizationDataset-002.yaml</code></a>.</p>
+<h3 id="computedtomographyprocedure">ComputedTomographyProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/ComputedTomographyProcedure/">schema reference</a></p>
+<p>Plan of X-ray computed tomography for defects and geometry.</p>
+<p><small>Mappings: related <code>pmd:PMD_0001015</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voxel_size</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Edge length of a voxel of the reconstructed volume.<br/><small>Mappings: broad <code>pmd:PMD_0040001</code></small></td>
+</tr>
+<tr>
+<td><code>tube_voltage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>kV</code></td>
+<td>Acceleration voltage of the X-ray tube.<br/><small>Mappings: broad <code>pmd:PMD_0000619</code></small></td>
+</tr>
+<tr>
+<td><code>detection_threshold</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Smallest feature (pore) size counted, as diameter or volume; needed for every "no defects" claim.<br/><small>Mappings: broad <code>pmd:PMD_0040001</code></small></td>
+</tr>
+<tr>
+<td><code>inspected_volume</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm3</code></td>
+<td>Volume of material inspected.<br/><small>Mappings: close <code>pmd:PMD_0020150</code></small></td>
+</tr>
+<tr>
+<td><code>segmentation_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Segmentation or thresholding method of the volume or image analysis.</td>
+</tr>
+<tr>
+<td><code>reconstruction_software</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Reconstruction and analysis software with version.<br/><small>Mappings: broad <code>obo:IAO_0000010</code></small></td>
+</tr>
+<tr>
+<td><code>xray_prefilter</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Pre-filter in the beam (material and thickness, e.g. 0.5 mm Cu).</td>
+</tr>
+<tr>
+<td><code>focal_spot_size</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Focal spot size of the X-ray tube at the power used; limits the resolution when larger than the voxel size.<br/><small>Mappings: broad <code>pmd:PMD_0050051</code></small></td>
+</tr>
+<tr>
+<td><code>number_of_projections</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of projections per scan, with frame averaging and exposure time per projection.</td>
+</tr>
+<tr>
+<td><code>surface_determination_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the surface is found in the volume (global ISO-50 threshold, local adaptive with search distance and start value, thresholds per material).</td>
+</tr>
+<tr>
+<td><code>scale_correction</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Correction of the voxel size from a reference object (e.g. sphere centre distances), with correction factor and uncertainty.<br/><small>Mappings: related <code>pmd:PMD_0001039</code></small></td>
+</tr>
+<tr>
+<td><code>beam_hardening_correction</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Correction of beam hardening and scatter (none, vendor linearisation, empirical cupping correction, dual-energy calibration) with its parameters.</td>
+</tr>
+<tr>
+<td><code>surrounding_material_thickness</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>X-ray path length through material around the evaluated surface; more material gives more noise and higher roughness values.<br/><small>Mappings: broad <code>pmd:PMD_0050153</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#computedtomographyprocedure">ComputedTomographyProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#computedtomographyprocedure">ComputedTomographyProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="compositionanalysisprocedure">CompositionAnalysisProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/CompositionAnalysisProcedure/">schema reference</a></p>
+<p>Plan of a chemical composition analysis of feedstock or deposit.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000552</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis_method</code></td>
+<td><a href="#compositionmethodenum">CompositionMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Method (OES, ICP-OES, GDOES, XRF, wet chemistry, combustion for C/S, inert-gas fusion for O/N/H, EDS, EPMA-WDS).</td>
+</tr>
+<tr>
+<td><code>quantification_basis</code></td>
+<td><a href="../core/#compositionbasisenum">CompositionBasisEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Basis of the reported fractions (wt% or at%).<br/><small>Mappings: related <code>pmd:PMD_0020102</code></small></td>
+</tr>
+<tr>
+<td><code>analysed_elements</code></td>
+<td><code>string</code></td>
+<td>0..*</td>
+<td></td>
+<td>Elements quantified; methods differ in which elements are reliable (C, O, N not by EDS).<br/><small>Mappings: broad <code>pmd:PMD_0020140</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#compositionanalysisprocedure">CompositionAnalysisProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#compositionanalysisprocedure">CompositionAnalysisProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="holedrillingprocedure">HoleDrillingProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/HoleDrillingProcedure/">schema reference</a></p>
+<p>Plan of an incremental hole-drilling measurement of residual stress. The gauges are values of strain_gauge.</p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rosette_type</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Rosette design (type A, B or C per ASTM E837, or product) and gauge circle diameter.</td>
+</tr>
+<tr>
+<td><code>gauge_application</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the gauges are applied (glued polymer foil; thin film deposited directly on an insulation layer).</td>
+</tr>
+<tr>
+<td><code>hole_diameter</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Diameter of the drilled hole.<br/><small>Mappings: broad <code>pmd:PMD_0050051</code></small></td>
+</tr>
+<tr>
+<td><code>drilling_tool</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Cutter (type, diameter, coating) and drive (e.g. air turbine with speed).</td>
+</tr>
+<tr>
+<td><code>depth_increments</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number and size of the depth steps, and the final depth.<br/><small>Mappings: broad <code>pmd:PMD_0001046</code></small></td>
+</tr>
+<tr>
+<td><code>zero_depth_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the surface (zero depth) is found, and any offset corrected.</td>
+</tr>
+<tr>
+<td><code>stress_evaluation_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Evaluation method (integral method of ASTM E837, power series, differential method) with the calibration coefficients and their source (standard tables, FE).</td>
+</tr>
+<tr>
+<td><code>apparent_strain_compensation</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How strains from drilling heat are separated from relieved strains (temperature sensors, waiting time).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#holedrillingprocedure">HoleDrillingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#holedrillingprocedure">HoleDrillingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ringcoremillingprocedure">RingCoreMillingProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/RingCoreMillingProcedure/">schema reference</a></p>
+<p>Plan of a micro-scale residual-stress measurement by FIB ring-core milling, with relief measured by image correlation or by nanoindentation.</p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ion_beam_voltage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>kV</code></td>
+<td>Acceleration voltage of the ion beam.<br/><small>Mappings: broad <code>pmd:PMD_0000619</code></small></td>
+</tr>
+<tr>
+<td><code>ion_beam_current</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>pA</code></td>
+<td>Ion beam current used for milling.<br/><small>Mappings: broad <code>pmd:PMD_0080012</code></small></td>
+</tr>
+<tr>
+<td><code>milling_path</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Milling path (e.g. outer to inner) and drift correction.</td>
+</tr>
+<tr>
+<td><code>pillar_diameter</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Diameter of the remaining pillar (core).<br/><small>Mappings: broad <code>pmd:PMD_0050051</code></small></td>
+</tr>
+<tr>
+<td><code>trench_depth</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Final depth of the annular trench (full relief when depth / pillar diameter &gt; 1).<br/><small>Mappings: broad <code>pmd:PMD_0001046</code></small></td>
+</tr>
+<tr>
+<td><code>relief_measurement</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the relief is measured (image correlation of surface markers; nanoindentation on the relieved pillar against the undisturbed surface) and the stress model used.</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#ringcoremillingprocedure">RingCoreMillingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#ringcoremillingprocedure">RingCoreMillingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="parts-of-records">Parts of records</h2>
+<p>Records without an IRI of their own. They are written in place, inside the record that holds them.</p>
+<h3 id="loadstage">LoadStage</h3>
+<p>class_uri <code>dp_mse:LoadStage</code> · <a href="../../elements/LoadStage/">schema reference</a></p>
+<p>One stage of a test schedule, the test counterpart of a layer block.</p>
+<p>Held by: <code>load_stages</code> of <a href="#tribologicaltestprocedure">TribologicalTestProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_running_in</code></td>
+<td><code>boolean</code></td>
+<td>0..1</td>
+<td></td>
+<td>Whether the stage is a running-in stage that is not evaluated.</td>
+</tr>
+<tr>
+<td><code>stage_load</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>N</code></td>
+<td>Normal, axial or radial load of the stage, with its direction.<br/><small>Mappings: broad <code>pmd:PMD_0020200</code></small></td>
+</tr>
+<tr>
+<td><code>stage_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Rotational speed (min⁻¹) or sliding or sum velocity (m/s) of the stage.<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>stage_duration</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Length of the stage in time, revolutions, load cycles or sliding distance.<br/><small>Mappings: broad <code>pmd:PMD_0000143</code></small></td>
+</tr>
+<tr>
+<td><code>evaluation_window</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Part of the stage over which results are averaged (e.g. last 30 min; steady part without ramps).</td>
+</tr>
+</tbody>
+</table>
+<p>Used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/TribologicalTestProcedure-001.yaml"><code>TribologicalTestProcedure-001.yaml</code></a>.</p>
+<h3 id="testassembly">TestAssembly</h3>
+<p>class_uri <code>dp_mse:TestAssembly</code> · <a href="../../elements/TestAssembly/">schema reference</a></p>
+<p>Assembly of parts tested together in a component rig; only one part may be the specimen.</p>
+<p><small>Mappings: broad <code>pmd:PMD_0020152</code></small></p>
+<p>Held by: <code>test_assembly</code> of <a href="#tribologicaltestprocedure">TribologicalTestProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_part</code></td>
+<td><a href="../core/#workpiece">Workpiece</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The part whose behaviour the test is about.<br/><small>Mappings: related <code>mech:MECH_0002017</code></small></td>
+</tr>
+<tr>
+<td><code>standard_parts</code></td>
+<td><code>string</code></td>
+<td>0..*</td>
+<td></td>
+<td>Catalogue designations of the standard parts of the assembly (e.g. bearing type, counter-washers of AISI 52100, standard gear).</td>
+</tr>
+<tr>
+<td><code>part_modifications</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Changes to standard parts (rolling elements replaced or removed, cage replaced, coated balls).</td>
+</tr>
+<tr>
+<td><code>mounting_position</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Position and order of the parts in the rig (e.g. positions L1–L4, test bearing on the motor side).<br/><small>Mappings: related <code>obo:RO_0001025</code></small></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hotmeasurementconditions">HotMeasurementConditions</h3>
+<p>class_uri <code>dp_mse:HotMeasurementConditions</code> · <a href="../../elements/HotMeasurementConditions/">schema reference</a></p>
+<p>Inlined record of a measurement on a hot workpiece. The temperature source reuses thermographic_camera and emissivity.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000967</code></small></p>
+<p>Held by: <code>hot_measurement_conditions</code> of <a href="#characterization">Characterization</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workpiece_temperature_at_measurement</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Surface temperature of the workpiece during the measurement (value, range or field), and how it was obtained (thermal camera with emissivity, pyrometer, assumed).<br/><small>Mappings: broad <code>pmd:PMD_0000967</code></small></td>
+</tr>
+<tr>
+<td><code>time_after_previous_step</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Time between the end of the previous process step (heating, forming, transfer) and the measurement.<br/><small>Mappings: broad <code>pmd:PMD_0000143</code></small></td>
+</tr>
+<tr>
+<td><code>refractive_index_field_handling</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How light deflection in the hot air around the part is handled (neglected with an estimated error, forced air flow, reduced pressure, model-based correction).</td>
+</tr>
+<tr>
+<td><code>shrinkage_correction</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Whether the geometry is reported hot as measured or scaled to room temperature, and how (thermal expansion coefficient, temperature field).<br/><small>Mappings: related <code>pmd:PMD_0080198</code></small></td>
+</tr>
+<tr>
+<td><code>emissivity</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Emissivity assumed for temperature conversion (not needed for two-colour pyrometry).<br/><small>Mappings: close <code>pmd:PMD_0080071</code></small></td>
+</tr>
+</tbody>
+</table>
+<h3 id="residualstressresult">ResidualStressResult</h3>
+<p>class_uri <code>dp_mse:ResidualStressResult</code> · <a href="../../elements/ResidualStressResult/">schema reference</a></p>
+<p>Inlined record attached to a residual-stress value. It states what the value is an average of; the phase and reflection reuse measured_reflection.</p>
+<p><small>Mappings: broad <code>pmd:PMD_0080108</code></small></p>
+<p>Held by: <code>residual_stress_results</code> of <a href="#characterization">Characterization</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stress_kind</code></td>
+<td><a href="#residualstresskindenum">ResidualStressKindEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Kind of residual stress (I, II or III after Macherauch; for multiphase materials also the phase-specific value of a kind-I and kind-II mix).</td>
+</tr>
+<tr>
+<td><code>stress_component</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Stress component and its direction in the workpiece frame (e.g. σ11 along the feed, σφ at azimuth φ, principal stresses), with the assumed stress state (biaxial, rotationally symmetric).<br/><small>Mappings: related <code>pmd:PMD_0020378</code></small></td>
+</tr>
+<tr>
+<td><code>information_depth</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Depth below the surface to which the value is assigned (information depth of a reflection, removed layer, or drilled increment).<br/><small>Mappings: broad <code>pmd:PMD_0001046</code></small></td>
+</tr>
+<tr>
+<td><code>information_depth_definition</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the information depth is defined (e.g. 1/e depth containing 63 % of the diffracted intensity, mean over the ψ range; depth of removal; mid-depth of a drilling increment).</td>
+</tr>
+<tr>
+<td><code>layer_removal_correction</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Whether and how the stress redistribution caused by layer removal was corrected.</td>
+</tr>
+<tr>
+<td><code>prior_load_cycles</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of load cycles applied to the specimen before this measurement (interrupted test).<br/><small>Mappings: related <code>mech:MECH_0000049</code></small></td>
+</tr>
+<tr>
+<td><code>prior_stress_amplitude</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>MPa</code></td>
+<td>Stress amplitude of the loading applied before this measurement.<br/><small>Mappings: close <code>mech:MECH_0000024</code></small></td>
+</tr>
+<tr>
+<td><code>measured_reflection</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Lattice plane (hkl) and diffraction angle used for strain measurement.</td>
+</tr>
+</tbody>
+</table>
+<p>Used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/CharacterizationDataset-002.yaml"><code>CharacterizationDataset-002.yaml</code></a>.</p>
+<h3 id="energydispersivediffractionsettings">EnergyDispersiveDiffractionSettings</h3>
+<p>class_uri <code>dp_mse:EnergyDispersiveDiffractionSettings</code> · <a href="../../elements/EnergyDispersiveDiffractionSettings/">schema reference</a></p>
+<p>Inlined settings of an energy-dispersive diffraction measurement in a DiffractionProcedure. Tube current and counting time reuse the DiffractionProcedure terms.</p>
+<p><small>Mappings: related <code>pmd:PMD_0001016</code></small></p>
+<p>Held by: <code>energy_dispersive_settings</code> of <a href="#diffractionprocedure">DiffractionProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixed_diffraction_angle</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>deg</code></td>
+<td>Diffraction angle (2θ or θ, stated which) kept fixed during the measurement.<br/><small>Mappings: broad <code>pmd:PMD_0001035</code></small></td>
+</tr>
+<tr>
+<td><code>beam_optics</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Primary collimator (diameter, divergence, gas filling) and secondary Soller slit (divergence).</td>
+</tr>
+<tr>
+<td><code>energy_detector</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Energy-dispersive detector (type, model, cooling) with its energy resolution at a stated energy.</td>
+</tr>
+<tr>
+<td><code>detector_dead_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Dead time of the detector during the measurement, and whether it was kept constant over the tilt angles.</td>
+</tr>
+<tr>
+<td><code>energy_calibration</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Conversion of detector channels to photon energy and the instrument correction function, with the stress-free reference used.<br/><small>Mappings: related <code>pmd:PMD_0001039</code></small></td>
+</tr>
+<tr>
+<td><code>evaluated_reflections</code></td>
+<td><code>string</code></td>
+<td>0..*</td>
+<td></td>
+<td>Reflections evaluated, each with its energy and information depth.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ratesegment">RateSegment</h3>
+<p>class_uri <code>dp_mse:RateSegment</code> · <a href="../../elements/RateSegment/">schema reference</a></p>
+<p>One segment of a test-rate schedule, with the point at which it starts.</p>
+<p>Held by: <code>rate_schedule</code> of <a href="#tensiletestprocedure">TensileTestProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>switching_point</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Point at which the segment starts (e.g. "after yield", "after 2 mm extension", "from 0.5 % strain").</td>
+</tr>
+<tr>
+<td><code>test_rate_control</code></td>
+<td><a href="#testratecontrolenum">TestRateControlEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>What the test rate refers to — crosshead speed, strain rate or stress rate.<br/><small>Mappings: close <code>mech:MECH_0000010</code></small></td>
+</tr>
+<tr>
+<td><code>test_rate</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Test rate in the unit of its kind (mm/min, s⁻¹, MPa/s).<br/><small>Mappings: broad <code>tto:TTO_0000051</code></small></td>
+</tr>
+</tbody>
+</table>
+<h2 id="setting-bundles-mixins">Setting bundles (mixins)</h2>
+<p>Slots shared by several classes. A mixin is never written on its own: its slots appear on the classes that use it.</p>
+<h3 id="tensiletestsettingsmixin">TensileTestSettingsMixin</h3>
+<p><a href="../../elements/TensileTestSettingsMixin/">schema reference</a></p>
+<p>The named tensile-test settings (catalogue TC2); used by TensileTestProcedure.</p>
+<p>Used by: <a href="#tensiletestprocedure">TensileTestProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_standard</code></td>
+<td><a href="../../elements/Standard/">Standard</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Standard (and version) the test follows.<br/><small>Mappings: close <code>pmd:PMD_0001026</code></small></td>
+</tr>
+<tr>
+<td><code>test_rate_control</code></td>
+<td><a href="#testratecontrolenum">TestRateControlEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>What the test rate refers to — crosshead speed, strain rate or stress rate.<br/><small>Mappings: close <code>mech:MECH_0000010</code></small></td>
+</tr>
+<tr>
+<td><code>test_rate</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Test rate in the unit of its kind (mm/min, s⁻¹, MPa/s).<br/><small>Mappings: broad <code>tto:TTO_0000051</code></small></td>
+</tr>
+<tr>
+<td><code>test_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Test temperature.<br/><small>Mappings: broad <code>pmd:PMD_0000967</code></small></td>
+</tr>
+</tbody>
+</table>
+<h2 id="vocabularies">Vocabularies</h2>
+<p>Enumerations of this module. A slot with an enumeration as range accepts only these values. A term slot (range <code>DefinedTerm</code>) with <em>values:</em> recommends them but stays open: give <code>id</code> and <code>title</code> of the term. Every value of an attribute-type vocabulary has the IRI <code>dp_mse_vocab:&lt;value&gt;</code>; use it as <code>type</code> of a generic attribute.</p>
+<h3 id="characterizationattributetypeenum">CharacterizationAttributeTypeEnum</h3>
+<p>Types for the generic attributes of test and measurement procedures: rarer mechanical tests, cellular, interface and component tests, tribology, other characterisation techniques, surface texture and topography.</p>
+<details>
+<summary>56 values</summary>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+<th>Kind</th>
+<th>Typical unit</th>
+<th>Mappings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stress_reference_area</code></td>
+<td>Area used to compute stress (total cross-section of the specimen or solid area).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>plateau_strain_window</code></td>
+<td>Strain range over which the plateau stress is averaged (lower and upper bound).</td>
+<td>quantity</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr>
+<td><code>platen_condition</code></td>
+<td>Platen lubrication or guidance (e.g. Teflon sheets, compression cage).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cells_across_specimen</code></td>
+<td>Number of cells across the smallest specimen dimension (size effect).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>test_slice_thickness</code></td>
+<td>Thickness of the slice tested in a push-out test (after plane-parallel machining).</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0050153</code></td>
+</tr>
+<tr>
+<td><code>sampling_start_offset</code></td>
+<td>Distance from a reference feature (e.g. where weld seams close) to the first sample of a sampling plan.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0000141</code></td>
+</tr>
+<tr>
+<td><code>lubricant_temperature</code></td>
+<td>Temperature of the lubricant in a machine-element test rig.</td>
+<td>quantity</td>
+<td>°C</td>
+<td>broad <code>pmd:PMD_0000967</code></td>
+</tr>
+<tr>
+<td><code>contact_pressure</code></td>
+<td>Hertzian contact pressure of the component test.</td>
+<td>quantity</td>
+<td>MPa</td>
+<td>close <code>pmd:PMD_0000896</code></td>
+</tr>
+<tr>
+<td><code>damage_mode</code></td>
+<td>Kind of surface damage (pitting, peeling, chipping, scuffing, abrasion) and the wear phase (running-in, steady state, unstable).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>operating_behaviour</code></td>
+<td>Class of the friction behaviour over the run (stable, metastable, unstable).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>load_cell_capacity</code></td>
+<td>Capacity of the load cell used.</td>
+<td>quantity</td>
+<td>kN</td>
+<td>broad <code>pmd:PMD_0020200</code></td>
+</tr>
+<tr>
+<td><code>maximum_indentation_load</code></td>
+<td>Maximum load of an instrumented or nanoindentation test.</td>
+<td>quantity</td>
+<td>mN</td>
+<td>broad <code>pmd:PMD_0020200</code></td>
+</tr>
+<tr>
+<td><code>number_of_load_cycles</code></td>
+<td>Number of load–unload cycles of a cyclic indentation test.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>impact_notch_type</code></td>
+<td>Notch type of an impact specimen (Charpy V, U).</td>
+<td>quantity</td>
+<td></td>
+<td>broad <code>pmd:PMD_0020203</code></td>
+</tr>
+<tr>
+<td><code>pendulum_energy</code></td>
+<td>Nominal energy of the impact pendulum.</td>
+<td>quantity</td>
+<td>J</td>
+<td>broad <code>pmd:PMD_0020142</code></td>
+</tr>
+<tr>
+<td><code>compression_specimen_ratio</code></td>
+<td>Height-to-diameter ratio of a compression specimen.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>counter_body</code></td>
+<td>Counter-body of a wear test (material, shape, diameter).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>normal_load</code></td>
+<td>Normal load of a wear or friction test.</td>
+<td>quantity</td>
+<td>N</td>
+<td>broad <code>pmd:PMD_0020200</code></td>
+</tr>
+<tr>
+<td><code>sliding_speed</code></td>
+<td>Sliding speed of a wear test.</td>
+<td>quantity</td>
+<td>mm/s</td>
+<td>broad <code>pmd:PMD_0080011</code></td>
+</tr>
+<tr>
+<td><code>sliding_distance</code></td>
+<td>Total sliding distance or number of cycles of a wear test.</td>
+<td>quantity</td>
+<td>m</td>
+<td>broad <code>pmd:PMD_0000141</code></td>
+</tr>
+<tr>
+<td><code>dic_setup</code></td>
+<td>DIC configuration (2D or 3D, cameras, speckle pattern, software).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dic_subset_size</code></td>
+<td>Subset size of the DIC correlation (with step size).</td>
+<td>quantity</td>
+<td>px</td>
+<td></td>
+</tr>
+<tr>
+<td><code>virtual_extensometer_length</code></td>
+<td>Length of a virtual extensometer evaluated from DIC.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>creep_stress</code></td>
+<td>Constant stress of a creep test (test temperature in test_temperature).</td>
+<td>quantity</td>
+<td>MPa</td>
+<td>close <code>pmd:PMD_0080111</code></td>
+</tr>
+<tr>
+<td><code>creep_duration_limit</code></td>
+<td>Planned maximum duration of a creep test, or the rupture criterion.</td>
+<td>quantity</td>
+<td>h</td>
+<td>close <code>hto:HTO_0000008</code></td>
+</tr>
+<tr>
+<td><code>loading_amplitude_increment</code></td>
+<td>Step of the stress amplitude in a load-increase fatigue test (with the cycles per step in load_step_cycles).</td>
+<td>quantity</td>
+<td>MPa</td>
+<td>exact <code>mech:MECH_0025009</code></td>
+</tr>
+<tr>
+<td><code>load_step_cycles</code></td>
+<td>Number of cycles per load step of a load-increase or block-loading fatigue test.</td>
+<td>quantity</td>
+<td></td>
+<td>exact <code>mech:MECH_0000078</code></td>
+</tr>
+<tr>
+<td><code>proof_test_pressure</code></td>
+<td>Pressure applied in a component proof test, with hold time and test medium.</td>
+<td>quantity</td>
+<td>MPa</td>
+<td>close <code>pmd:PMD_0000896</code></td>
+</tr>
+<tr>
+<td><code>leak_test_method</code></td>
+<td>Leak-detection method and acceptance criterion (e.g. pressure decay, helium leak test), with the governing code.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>extrusion_test_speed</code></td>
+<td>Piston or extrusion speed of a paste extrusion test.</td>
+<td>quantity</td>
+<td>mm/s</td>
+<td>broad <code>pmd:PMD_0080011</code></td>
+</tr>
+<tr>
+<td><code>die_diameter</code></td>
+<td>Diameter of the extrusion die or nozzle in a paste extrusion test.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0050051</code></td>
+</tr>
+<tr>
+<td><code>imposed_elongation</code></td>
+<td>Elongation imposed during a hot-cracking test, with its speed.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>minimum_feature_size</code></td>
+<td>Smallest feature counted in an image analysis.</td>
+<td>quantity</td>
+<td>µm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>number_of_fields</code></td>
+<td>Number of images or fields evaluated (and specimens they come from).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>alignment_method</code></td>
+<td>How a scan or CMM data set was aligned to the CAD model.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>stylus_tip_radius</code></td>
+<td>Tip radius of a stylus profilometer.</td>
+<td>quantity</td>
+<td>µm</td>
+<td>broad <code>pmd:PMD_0080061</code></td>
+</tr>
+<tr>
+<td><code>cut_off_length</code></td>
+<td>Cut-off wavelength of the roughness filter.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>evaluation_length</code></td>
+<td>Evaluation length of a roughness measurement.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>measuring_direction</code></td>
+<td>Direction of a profile measurement relative to the layers (along or across).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>electrolyte</code></td>
+<td>Electrolyte of a corrosion test (composition, concentration, temperature).</td>
+<td>quantity</td>
+<td></td>
+<td>broad <code>pmd:PMD_0020229</code></td>
+</tr>
+<tr>
+<td><code>reference_electrode</code></td>
+<td>Reference electrode of the electrochemical measurement (e.g. SCE, Ag/AgCl).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>potential_scan_rate</code></td>
+<td>Scan rate of potentiodynamic polarisation.</td>
+<td>quantity</td>
+<td>mV/s</td>
+<td></td>
+</tr>
+<tr>
+<td><code>eis_frequency_range</code></td>
+<td>Frequency range (lower and upper bound) of an impedance measurement, with amplitude.</td>
+<td>quantity</td>
+<td>Hz</td>
+<td>broad <code>pmd:PMD_0025007</code></td>
+</tr>
+<tr>
+<td><code>exposed_area</code></td>
+<td>Area of the specimen exposed to the electrolyte.</td>
+<td>quantity</td>
+<td>cm²</td>
+<td>broad <code>pmd:PMD_0080019</code></td>
+</tr>
+<tr>
+<td><code>magnetising_field</code></td>
+<td>Field applied for magnetisation or demagnetisation (with frequency for AC demagnetisation).</td>
+<td>quantity</td>
+<td>T</td>
+<td></td>
+</tr>
+<tr>
+<td><code>analysis_heating_rate</code></td>
+<td>Heating rate of a thermal analysis.</td>
+<td>quantity</td>
+<td>K/min</td>
+<td>close <code>pmd:PMD_0025023</code></td>
+</tr>
+<tr>
+<td><code>facility_name</code></td>
+<td>Large-scale facility and instrument or beamline (e.g. a neutron source and its SANS instrument).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>probe_wavelength</code></td>
+<td>Wavelength of the neutron or X-ray probe.</td>
+<td>quantity</td>
+<td>Å</td>
+<td>close <code>pmd:PMD_0080065</code></td>
+</tr>
+<tr>
+<td><code>proposal_identifier</code></td>
+<td>Identifier of the beamtime proposal, which links to the facility's own metadata.</td>
+<td>quantity</td>
+<td></td>
+<td>broad <code>obo:IAO_0020000</code></td>
+</tr>
+<tr>
+<td><code>powder_stream_measurement_setup</code></td>
+<td>Light-sheet and camera set-up of a powder-stream measurement (plane spacing, luminosity thresholds, gas and feed settings).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>immersion_fluid</code></td>
+<td>Fluid and temperature of an Archimedes density measurement.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference_density</code></td>
+<td>Density of the fully dense material used to compute relative density, with its source.</td>
+<td>quantity</td>
+<td>g/cm³</td>
+<td>close <code>pmd:PMD_0000597</code></td>
+</tr>
+<tr>
+<td><code>short_wavelength_cutoff</code></td>
+<td>λs cut-off (profile) or S-filter nesting index (areal) that removes short wavelengths; to be matched to the lateral resolution or voxel size.</td>
+<td>quantity</td>
+<td>µm</td>
+<td>broad <code>pmd:PMD_0080065</code></td>
+</tr>
+<tr>
+<td><code>lateral_sampling_interval</code></td>
+<td>Distance between measured points on the surface (or the voxel size after resampling).</td>
+<td>quantity</td>
+<td>µm</td>
+<td>broad <code>pmd:PMD_0000141</code></td>
+</tr>
+<tr>
+<td><code>numerical_aperture</code></td>
+<td>Numerical aperture of the objective of an optical topography instrument.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>peak_position_method</code></td>
+<td>How the peak position is found (pseudo-Voigt fit, centre of gravity), and the deconvolution of overlapping peaks.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="compositionmethodenum">CompositionMethodEnum</h3>
+<p>Method.</p>
+<p>Used by: <code>analysis_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spark_oes</code></td>
+<td>Spark optical emission spectrometry.</td>
+</tr>
+<tr>
+<td><code>icp_oes</code></td>
+<td>Inductively coupled plasma optical emission spectrometry.</td>
+</tr>
+<tr>
+<td><code>gdoes</code></td>
+<td>Glow-discharge optical emission spectrometry.</td>
+</tr>
+<tr>
+<td><code>xrf</code></td>
+<td>X-ray fluorescence.</td>
+</tr>
+<tr>
+<td><code>wet_chemistry</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>combustion_analysis</code></td>
+<td>Combustion analysis for carbon and sulphur.</td>
+</tr>
+<tr>
+<td><code>inert_gas_fusion</code></td>
+<td>Inert-gas fusion for oxygen, nitrogen and hydrogen.</td>
+</tr>
+<tr>
+<td><code>eds</code></td>
+<td>Energy-dispersive X-ray spectroscopy.</td>
+</tr>
+<tr>
+<td><code>epma_wds</code></td>
+<td>Electron probe microanalysis with wavelength-dispersive spectroscopy.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controltypeenum">ControlTypeEnum</h3>
+<p>Controlled variable of the fatigue test.</p>
+<p>Used by: <code>fatigue_control_mode</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load</code></td>
+<td>Load (or stress) control.</td>
+</tr>
+<tr>
+<td><code>strain</code></td>
+<td>Strain control.</td>
+</tr>
+<tr>
+<td><code>displacement</code></td>
+<td>Displacement control.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cracklengthmethodenum">CrackLengthMethodEnum</h3>
+<p>How crack length was measured.</p>
+<p>Used by: <code>crack_length_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compliance</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>potential_drop</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>optical</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="damagemodeenum">DamageModeEnum</h3>
+<p>Kind of surface damage and the wear phase.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pitting</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>peeling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>chipping</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scuffing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>abrasion</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>running_in_wear</code></td>
+<td>Wear phase during running-in.</td>
+</tr>
+<tr>
+<td><code>steady_state_wear</code></td>
+<td>Steady-state wear phase.</td>
+</tr>
+<tr>
+<td><code>unstable_wear</code></td>
+<td>Unstable (progressive) wear phase.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detectorenum">DetectorEnum</h3>
+<p>Detector used.</p>
+<p>Used by: <code>detector_type</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>se</code></td>
+<td>Secondary electron detector.</td>
+</tr>
+<tr>
+<td><code>bse</code></td>
+<td>Backscattered electron detector.</td>
+</tr>
+<tr>
+<td><code>eds</code></td>
+<td>Energy-dispersive X-ray detector.</td>
+</tr>
+<tr>
+<td><code>wds</code></td>
+<td>Wavelength-dispersive X-ray detector.</td>
+</tr>
+<tr>
+<td><code>ebsd</code></td>
+<td>Electron backscatter diffraction detector.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardnessscaleenum">HardnessScaleEnum</h3>
+<p>Hardness method and scale.</p>
+<p>Used by: <code>hardness_scale</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hv</code></td>
+<td>Vickers; state the load in test_force (e.g. HV0.1, HV10).</td>
+</tr>
+<tr>
+<td><code>hk</code></td>
+<td>Knoop.</td>
+</tr>
+<tr>
+<td><code>hbw</code></td>
+<td>Brinell with tungsten-carbide ball.</td>
+</tr>
+<tr>
+<td><code>hra</code></td>
+<td>Rockwell A.</td>
+</tr>
+<tr>
+<td><code>hrb</code></td>
+<td>Rockwell B.</td>
+</tr>
+<tr>
+<td><code>hrc</code></td>
+<td>Rockwell C.</td>
+</tr>
+<tr>
+<td><code>hm</code></td>
+<td>Martens hardness (instrumented indentation).</td>
+</tr>
+<tr>
+<td><code>hit</code></td>
+<td>Indentation hardness HIT (instrumented indentation).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="indentationpatternenum">IndentationPatternEnum</h3>
+<p>Arrangement of the indents.</p>
+<p>Used by: <code>indentation_pattern</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line_profile</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>single_points_per_zone</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="indentertypeenum">IndenterTypeEnum</h3>
+<p>Indenter geometry.</p>
+<p>Used by: <code>indenter_type</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vickers</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>knoop</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>berkovich</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ball</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cone</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="loadingtypeenum">LoadingTypeEnum</h3>
+<p>Loading type and path.</p>
+<p>Used by: <code>loading_type</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axial</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bending</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>torsion</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>biaxial_in_phase</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>biaxial_out_of_phase</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lubricationmethodenum">LubricationMethodEnum</h3>
+<p>How the lubricant reaches the contact.</p>
+<p>Used by: <code>lubrication_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>circulating</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sump</code></td>
+<td>Oil sump; state the oil level.</td>
+</tr>
+<tr>
+<td><code>injection</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>applied_by_hand</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>impregnated</code></td>
+<td>Lubricant impregnated in the part.</td>
+</tr>
+<tr>
+<td><code>grease_fill</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>solid_lubricant</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="operatingbehaviourenum">OperatingBehaviourEnum</h3>
+<p>Class of the friction behaviour over the run.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stable</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metastable</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unstable</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="phasequantificationenum">PhaseQuantificationEnum</h3>
+<p>How phase fractions were derived.</p>
+<p>Used by: <code>phase_quantification_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rietveld</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference_intensity_ratio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>semi_quantitative_software</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>direct_comparison</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="referenceareaenum">ReferenceAreaEnum</h3>
+<p>Area used to compute stress.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>total_cross_section</code></td>
+<td>Total cross-section of the specimen.</td>
+</tr>
+<tr>
+<td><code>solid_area</code></td>
+<td>Solid (load-bearing) area only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="residualstresskindenum">ResidualStressKindEnum</h3>
+<p>Kind of residual stress.</p>
+<p>Used by: <code>stress_kind</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind_i</code></td>
+<td>Residual stress of the first kind (macro stress), after Macherauch.</td>
+</tr>
+<tr>
+<td><code>kind_ii</code></td>
+<td>Residual stress of the second kind (grain-scale), after Macherauch.</td>
+</tr>
+<tr>
+<td><code>kind_iii</code></td>
+<td>Residual stress of the third kind (atomic scale), after Macherauch.</td>
+</tr>
+<tr>
+<td><code>phase_specific</code></td>
+<td>Phase-specific value in a multiphase material (mix of kind I and kind II).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="terminationreasonenum">TerminationReasonEnum</h3>
+<p>Why the test ended; decides whether a life value is censored.</p>
+<p>Used by: <code>termination_reason</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_part_failure</code></td>
+<td>Failure of the test part (an uncensored life value).</td>
+</tr>
+<tr>
+<td><code>stop_criterion_reached</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>other_part_failure</code></td>
+<td>Failure of another part of the assembly (the life value is censored).</td>
+</tr>
+<tr>
+<td><code>manual_stop</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>planned_end</code></td>
+<td>Planned end without failure (run-out; the life value is censored).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="testratecontrolenum">TestRateControlEnum</h3>
+<p>What the test rate refers to — crosshead speed, strain rate or stress rate.</p>
+<p>Used by: <code>test_rate_control</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crosshead_speed</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>strain_rate</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>stress_rate</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="testvalidityenum">TestValidityEnum</h3>
+<p>Outcome status of the test for one specimen.</p>
+<p>Used by: <code>test_validity</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>valid</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>invalid</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>excluded</code></td>
+<td>Excluded, with the reason stated in the record.</td>
+</tr>
+<tr>
+<td><code>run_out</code></td>
+<td>Run-out (no failure within the limit).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tribologicaltestcategoryenum">TribologicalTestCategoryEnum</h3>
+<p>Category of the test from field test to simple specimen test.</p>
+<p>Used by: <code>test_level</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>category_i</code></td>
+<td>Field test under operating conditions (DIN 50322).</td>
+</tr>
+<tr>
+<td><code>category_ii</code></td>
+<td>Test-bench test with the complete machine (DIN 50322).</td>
+</tr>
+<tr>
+<td><code>category_iii</code></td>
+<td>Test-bench test with an assembly or subassembly (DIN 50322).</td>
+</tr>
+<tr>
+<td><code>category_iv</code></td>
+<td>Test with an unchanged component or a scaled-down assembly (DIN 50322).</td>
+</tr>
+<tr>
+<td><code>category_v</code></td>
+<td>Test with specimens under component-like stressing (DIN 50322).</td>
+</tr>
+<tr>
+<td><code>category_vi</code></td>
+<td>Model test with simple specimens (DIN 50322).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="waveformenum">WaveformEnum</h3>
+<p>Shape of the loading signal.</p>
+<p>Used by: <code>waveform</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sinusoidal</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>triangular</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>square</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED REFERENCE -->
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tabs.link", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+<script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+</body>
+</html>
