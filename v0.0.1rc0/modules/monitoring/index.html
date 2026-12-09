@@ -1,0 +1,1961 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/latest/modules/monitoring/" rel="canonical"/>
+<link href="../processing/" rel="prev"/>
+<link href="../characterization/" rel="next"/>
+<link href="../../images/dp_mse-logo-light.svg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Monitoring - DCAT_AP_Plus_Material_Science_Engineering</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../stylesheets/extra.css" rel="stylesheet"/>
+<link href="../../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../../css/pandas-dataframe.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#monitoring-module">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-header__button md-logo" data-md-component="logo" href="../.." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../../images/dp_mse-logo-dark.svg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            DCAT_AP_Plus_Material_Science_Engineering
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Monitoring
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="blue-grey" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="blue-grey" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../../images/dp_mse-logo-dark.svg"/>
+</a>
+    DCAT_AP_Plus_Material_Science_Engineering
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dp-mse-users/">
+<span class="md-ellipsis">
+    
+  
+    Intended users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Understanding the model
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the model
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../design-patterns/">
+<span class="md-ellipsis">
+    
+  
+    Design patterns
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../core/">
+<span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../deposition/">
+<span class="md-ellipsis">
+    
+  
+    Deposition
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../processing/">
+<span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-a-manufacturing-step">
+<span class="md-ellipsis">
+      
+        Monitoring a manufacturing step
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sensor-configurations">
+<span class="md-ellipsis">
+      
+        Sensor configurations
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machine-logs-and-statistical-monitoring">
+<span class="md-ellipsis">
+      
+        Machine logs and statistical monitoring
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-in-service">
+<span class="md-ellipsis">
+      
+        Monitoring in service
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#classes-at-a-glance">
+<span class="md-ellipsis">
+      
+        Classes at a glance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#activities-and-datasets">
+<span class="md-ellipsis">
+      
+        Activities and datasets
+      
+    </span>
+</a>
+<nav aria-label="Activities and datasets" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processmonitoring">
+<span class="md-ellipsis">
+      
+        ProcessMonitoring
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processmonitoringdataset">
+<span class="md-ellipsis">
+      
+        ProcessMonitoringDataset
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#servicemonitoring">
+<span class="md-ellipsis">
+      
+        ServiceMonitoring
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#plans-procedures-and-configurations">
+<span class="md-ellipsis">
+      
+        Plans: procedures and configurations
+      
+    </span>
+</a>
+<nav aria-label="Plans: procedures and configurations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sensorconfiguration">
+<span class="md-ellipsis">
+      
+        SensorConfiguration
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parts-of-records">
+<span class="md-ellipsis">
+      
+        Parts of records
+      
+    </span>
+</a>
+<nav aria-label="Parts of records" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machinelog">
+<span class="md-ellipsis">
+      
+        MachineLog
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#statisticalmonitoring">
+<span class="md-ellipsis">
+      
+        StatisticalMonitoring
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fringeprojectionsettings">
+<span class="md-ellipsis">
+      
+        FringeProjectionSettings
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vocabularies">
+<span class="md-ellipsis">
+      
+        Vocabularies
+      
+    </span>
+</a>
+<nav aria-label="Vocabularies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#currentsensorenum">
+<span class="md-ellipsis">
+      
+        CurrentSensorEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoringmethodenum">
+<span class="md-ellipsis">
+      
+        MonitoringMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pyrometermodeenum">
+<span class="md-ellipsis">
+      
+        PyrometerModeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#scanmodeenum">
+<span class="md-ellipsis">
+      
+        ScanModeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sensormountingenum">
+<span class="md-ellipsis">
+      
+        SensorMountingEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#thermocoupletypeenum">
+<span class="md-ellipsis">
+      
+        ThermocoupleTypeEnum
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../characterization/">
+<span class="md-ellipsis">
+    
+  
+    Characterization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../simulation/">
+<span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Working with data
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Working with data
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../working-with-data/">
+<span class="md-ellipsis">
+    
+  
+    Records and queries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../working-with-data/use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how-to-extend/">
+<span class="md-ellipsis">
+    
+  
+    How to extend
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../elements/">
+<span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-a-manufacturing-step">
+<span class="md-ellipsis">
+      
+        Monitoring a manufacturing step
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sensor-configurations">
+<span class="md-ellipsis">
+      
+        Sensor configurations
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machine-logs-and-statistical-monitoring">
+<span class="md-ellipsis">
+      
+        Machine logs and statistical monitoring
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-in-service">
+<span class="md-ellipsis">
+      
+        Monitoring in service
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#classes-at-a-glance">
+<span class="md-ellipsis">
+      
+        Classes at a glance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#activities-and-datasets">
+<span class="md-ellipsis">
+      
+        Activities and datasets
+      
+    </span>
+</a>
+<nav aria-label="Activities and datasets" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processmonitoring">
+<span class="md-ellipsis">
+      
+        ProcessMonitoring
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processmonitoringdataset">
+<span class="md-ellipsis">
+      
+        ProcessMonitoringDataset
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#servicemonitoring">
+<span class="md-ellipsis">
+      
+        ServiceMonitoring
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#plans-procedures-and-configurations">
+<span class="md-ellipsis">
+      
+        Plans: procedures and configurations
+      
+    </span>
+</a>
+<nav aria-label="Plans: procedures and configurations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sensorconfiguration">
+<span class="md-ellipsis">
+      
+        SensorConfiguration
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parts-of-records">
+<span class="md-ellipsis">
+      
+        Parts of records
+      
+    </span>
+</a>
+<nav aria-label="Parts of records" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machinelog">
+<span class="md-ellipsis">
+      
+        MachineLog
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#statisticalmonitoring">
+<span class="md-ellipsis">
+      
+        StatisticalMonitoring
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fringeprojectionsettings">
+<span class="md-ellipsis">
+      
+        FringeProjectionSettings
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vocabularies">
+<span class="md-ellipsis">
+      
+        Vocabularies
+      
+    </span>
+</a>
+<nav aria-label="Vocabularies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#currentsensorenum">
+<span class="md-ellipsis">
+      
+        CurrentSensorEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoringmethodenum">
+<span class="md-ellipsis">
+      
+        MonitoringMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pyrometermodeenum">
+<span class="md-ellipsis">
+      
+        PyrometerModeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#scanmodeenum">
+<span class="md-ellipsis">
+      
+        ScanModeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sensormountingenum">
+<span class="md-ellipsis">
+      
+        SensorMountingEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#thermocoupletypeenum">
+<span class="md-ellipsis">
+      
+        ThermocoupleTypeEnum
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="monitoring-module">Monitoring module</h1>
+<p>The monitoring module describes <strong>recordings of signals</strong>: temperatures, currents and voltages, images, profile scans, gas analyses, emission spectra. The recordings are made while a part is built, processed or used.</p>
+<p>Schema file: <code>src/dp_mse/schema/dp_mse_monitoring.yaml</code>.</p>
+<h2 id="monitoring-a-manufacturing-step">Monitoring a manufacturing step</h2>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class ProcessMonitoringDataset
+  class ProcessMonitoring
+  class ManufacturingProcess
+  class SensorConfiguration
+  class Machine
+  class MachineLog
+  class StatisticalMonitoring
+  class ProcessEvent
+
+  ProcessMonitoringDataset --&gt; ProcessMonitoring : was_generated_by
+  ProcessMonitoringDataset ..&gt; ManufacturingProcess : is_about_activity
+  ProcessMonitoring --&gt; ManufacturingProcess : evaluated_activity
+  ProcessMonitoring --&gt; Machine : used_machine
+  ProcessMonitoring *-- "*" SensorConfiguration : uses_configuration
+  SensorConfiguration --&gt; Machine : configures
+  ProcessMonitoring *-- "*" MachineLog : machine_logs
+  ProcessMonitoring *-- "*" StatisticalMonitoring : statistical_monitoring
+  ProcessMonitoring *-- "*" ProcessEvent : data_quality_annotations</code></pre>
+<p>A <strong><code>ProcessMonitoringDataset</code></strong> is about a manufacturing step (<code>is_about_activity</code>). It was generated by a <strong><code>ProcessMonitoring</code></strong> activity, which evaluates that step (<code>evaluated_activity</code>). The monitoring activity is a process step of its own: it has its own times, machines (the sensors) and configurations. That way, one build can have several independent recordings: a pyrometer, a camera and the power source's log.</p>
+<p>The activity records how the signals can be used together:</p>
+<ul>
+<li><code>investigated_property</code>: what the signals measure, e.g. <code>surface_temperature</code>, <code>arc_current_actual</code>, <code>melt_pool_geometry</code>, <code>powder_bed_image</code>;</li>
+<li><code>time_synchronisation</code>: how the clocks of the sources were aligned;</li>
+<li><code>spatial_registration_method</code>: how signals were mapped onto the part;</li>
+<li><code>data_quality_annotations</code>: gaps, sensor failures and excluded data, each as a <code>ProcessEvent</code> with time or layer.</li>
+</ul>
+<h2 id="sensor-configurations">Sensor configurations</h2>
+<p><code>SensorConfiguration</code> is the set-up of one sensor for a recording. It is a <code>DeviceConfiguration</code> with calibration slots (<code>CalibrationMixin</code>):</p>
+<ul>
+<li><strong>mounting and geometry:</strong> mounting, viewing angle, distance, position;</li>
+<li><strong>acquisition:</strong> sampling rate, filter, evaluation window, exposure time;</li>
+<li><strong>imaging:</strong> resolution, pixel size, bit depth, spectral band, optical filter;</li>
+<li><strong>pyrometry and thermocouples:</strong> emissivity, pyrometer mode, measuring range, thermocouple type;</li>
+<li><strong>electrical measurement:</strong> measuring points, current sensor type;</li>
+<li><strong>profile scanning:</strong> points per profile, profile spacing, scan interval, scan mode, evaluation threshold;</li>
+<li><strong>gas analysis:</strong> sampling point;</li>
+<li><strong>fringe projection:</strong> a <code>FringeProjectionSettings</code> part with wavelength, fringe sequence, lens, triangulation angle and verification.</li>
+</ul>
+<p>As with every configuration, the registry holds the <strong>standard set-up</strong>, and a recording states only what differs (<a href="../../design-patterns/#pattern-3-templates-and-run-nodes">pattern 3</a>). <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/SensorConfiguration-001.yaml"><code>SensorConfiguration-001.yaml</code></a> shows a two-colour pyrometer with its calibration.</p>
+<h2 id="machine-logs-and-statistical-monitoring">Machine logs and statistical monitoring</h2>
+<ul>
+<li><strong><code>MachineLog</code></strong> describes a log the machine wrote itself:<ul>
+<li>its source (<code>log_source</code>), e.g. the machine control and its version;</li>
+<li>the variables it contains, with unit and rate (<code>logged_variable</code>);</li>
+<li>what the rows are indexed by (<code>log_index</code>), e.g. time stamp and layer;</li>
+<li>the exported file (<code>log_file</code>).</li>
+</ul>
+</li>
+</ul>
+<p>The log itself is data. The record makes it readable without the machine manual.
+- <strong><code>StatisticalMonitoring</code></strong> evaluates signals against a control region learnt from reference runs. It records:
+    - the monitored signals;
+    - the method, e.g. a one-class classifier;
+    - the reference runs;
+    - the control limit;
+    - the alarms raised, as <code>ProcessEvent</code> entries.</p>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoring-002.yaml"><code>ProcessMonitoring-002.yaml</code></a> shows both for a powder bed fusion build.</p>
+<h2 id="monitoring-in-service">Monitoring in service</h2>
+<p><strong><code>ServiceMonitoring</code></strong> records signals of a part in use, e.g. a component with an integrated sensor on a test rig or in a machine. It evaluates the workpiece (<code>evaluated_entity</code>) and states the <code>service_conditions</code>. Sensors that were built into the part are described as <a href="../core/#integratedsensor"><code>IntegratedSensor</code></a> on the workpiece.</p>
+<hr/>
+<div class="admonition abstract">
+<p class="admonition-title">Reference</p>
+<p>Everything below is generated from the schema: the classes of this module, grouped by kind, then its vocabularies. To change it, edit the schema and run <code>just gen-module-docs</code>.</p>
+</div>
+<!-- BEGIN GENERATED REFERENCE -->
+<!-- Generated by scripts/gen_module_docs.py from the schema and tests/data/valid/. Edit the schema, not this block. -->
+<h2 id="classes-at-a-glance">Classes at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Kind</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#processmonitoring">ProcessMonitoring</a></td>
+<td>activity</td>
+<td>Recording of signals during a manufacturing step.</td>
+</tr>
+<tr>
+<td><a href="#processmonitoringdataset">ProcessMonitoringDataset</a></td>
+<td>dataset</td>
+<td>A dcat:Dataset recorded during a manufacturing step: generated by a ProcessMonitoring, about the ManufacturingProcess it observed.</td>
+</tr>
+<tr>
+<td><a href="#servicemonitoring">ServiceMonitoring</a></td>
+<td>activity</td>
+<td>Recording of signals while a part is in use, by a sensor integrated into it or attached to it (structural health monitoring).</td>
+</tr>
+<tr>
+<td><a href="#sensorconfiguration">SensorConfiguration</a></td>
+<td>plan</td>
+<td>Settings of a sensor for one run or as standard configuration (cameras, pyrometers, thermocouples, scanners, electrical acquisition, gas analysers).</td>
+</tr>
+<tr>
+<td><a href="#machinelog">MachineLog</a></td>
+<td>part of a record</td>
+<td>The record a machine writes itself during a run (chamber pressure, temperatures, beam or laser state, phase durations, recoater and powder-dosing sensors), kept as exported and with the list of its variables.</td>
+</tr>
+<tr>
+<td><a href="#statisticalmonitoring">StatisticalMonitoring</a></td>
+<td>part of a record</td>
+<td>Evaluation of monitored signals against a control region learnt from reference runs, raising alarms during the run.</td>
+</tr>
+<tr>
+<td><a href="#fringeprojectionsettings">FringeProjectionSettings</a></td>
+<td>part of a record</td>
+<td>Inlined settings of a fringe-projection (structured-light) measurement, held by the sensor configuration.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to read the tables:</strong>
+- <em>Card.</em> <code>0..1</code> = optional, one value; <code>0..*</code> = optional, a list; <code>1</code> = required; <em>rec.</em> = recommended.
+- <em>Range</em> (ref.) = give the IRI of a record kept elsewhere (usually the registry); (inlined) = write the record in place. <em>values:</em> names the vocabulary of a term slot.
+- <em>Unit</em> is the typical unit (UCUM code) as a hint for forms; every value states its own unit (QUDT) in the record.
+- <em>(narrowed)</em> marks an inherited slot whose range or cardinality the class restricts.</p>
+<h2 id="activities-and-datasets">Activities and datasets</h2>
+<p>What happened (activities) and what was published (datasets).</p>
+<h3 id="processmonitoring">ProcessMonitoring</h3>
+<p>is_a <a href="../../elements/DataGeneratingActivity/">DataGeneratingActivity</a> · mixins <a href="../core/#processstepmixin">ProcessStepMixin</a> · class_uri <code>prov:Activity</code> · <a href="../../elements/ProcessMonitoring/">schema reference</a></p>
+<p>Recording of signals during a manufacturing step. The signals are the data.</p>
+<p><small>Mappings: broad <code>obo:OBI_0000070</code></small></p>
+<p>Held by: <code>was_generated_by</code> of <a href="#processmonitoringdataset">ProcessMonitoringDataset</a>.</p>
+<p>From DCAT-AP+ <a href="../../elements/DataGeneratingActivity/">DataGeneratingActivity</a>, among others: <code>id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>has_part</code>, <code>part_of</code>, <code>has_qualitative_attribute</code>, <code>had_input_entity</code>, <code>had_output_entity</code>, <code>carried_out_by</code>, <code>evaluated_entity</code>, <code>started_at_time</code>, <code>ended_at_time</code>, <code>other_identifier</code>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  DataGeneratingActivity &lt;|-- ProcessMonitoring
+  ProcessStepMixin &lt;|.. ProcessMonitoring
+  class ProcessStepMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+  ProcessMonitoring *-- "*" ProcessEvent : data_quality_annotations
+  ProcessMonitoring *-- "*" MachineLog : machine_logs
+  ProcessMonitoring *-- "*" StatisticalMonitoring : statistical_monitoring
+  ProcessMonitoring --&gt; "*" ManufacturingProcess : evaluated_activity
+  ProcessMonitoring *-- "0..1" Procedure : realized_plan</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>investigated_property</code></td>
+<td><a href="../../elements/DefinedTerm/">DefinedTerm</a> (inlined)<br/>values: <a href="../core/#investigatedpropertyenum">InvestigatedPropertyEnum</a></td>
+<td>0..*</td>
+<td></td>
+<td>A property whose values are contained in the generated data (e.g. arc current, ultimate tensile strength). Names the property only; the values are data, not metadata.<br/><small>Mappings: close <code>m4i:investigatesProperty</code>, <code>schema:variableMeasured</code></small></td>
+</tr>
+<tr>
+<td><code>spatial_registration_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the signals are located on the part (synchronised machine positions, hand-eye calibration, fiducials, post-hoc alignment).</td>
+</tr>
+<tr>
+<td><code>time_synchronisation</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How sensor clocks are synchronised with the machine and with each other (common trigger, timestamps, offset).</td>
+</tr>
+<tr>
+<td><code>data_quality_annotations</code></td>
+<td><a href="../core/#processevent">ProcessEvent</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Segments of the recorded data that are noisy, corrupted or excluded, with reason.</td>
+</tr>
+<tr>
+<td><code>machine_logs</code></td>
+<td><a href="#machinelog">MachineLog</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Logs the machine wrote itself during the monitored step, as exported.</td>
+</tr>
+<tr>
+<td><code>statistical_monitoring</code></td>
+<td><a href="#statisticalmonitoring">StatisticalMonitoring</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Evaluations of the monitored signals against a learnt control region, with the alarms raised.</td>
+</tr>
+<tr>
+<td><code>evaluated_activity</code> <em>(narrowed)</em></td>
+<td><a href="../core/#manufacturingprocess">ManufacturingProcess</a> (ref.)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>The slot to specify the Activity about which the DataGeneratingActivity produced information.</td>
+</tr>
+<tr>
+<td><code>realized_plan</code> <em>(narrowed)</em></td>
+<td><a href="../core/#procedure">Procedure</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The slot to specify the Plan (i.e. directive information or procedure) that was realized by an Activity.</td>
+</tr>
+<tr>
+<td><code>has_quantitative_attribute</code> <em>(narrowed)</em></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>ProcessMonitoring-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoring-001.yaml"><code>tests/data/valid/ProcessMonitoring-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># The recording that produced a monitoring dataset; names the signals, not their values.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/waam-2026-001-monitoring/recording</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Recording</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">signals"</span><span class="p p-Indicator">]</span>
+<span class="nt">evaluated_activity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">run/waam-2026-001</span><span class="p p-Indicator">]</span>
+<span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/optris-ct-01</span><span class="p p-Indicator">]</span>
+<span class="nt">uses_configuration</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/waam-2026-001/pyrometer-config</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Pyrometer</span><span class="nv"> </span><span class="s">set-up</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">waam-2026-001"</span>
+<span class="w">    </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:config/optris-ct-std</span>
+<span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/surface-temperature</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"surface</span><span class="nv"> </span><span class="s">temperature"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<details>
+<summary>Example: <code>ProcessMonitoring-002.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoring-002.yaml"><code>tests/data/valid/ProcessMonitoring-002.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Monitoring of a laser powder bed fusion build: the machine log as exported (with the list of</span>
+<span class="c1"># its variables), a statistical monitor that raised one alarm, and a data-quality annotation.</span>
+<span class="c1"># The signal values themselves are the data of the dataset this activity generated.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/lpbf-2026-12-monitoring/recording</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Monitoring</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">L-PBF</span><span class="nv"> </span><span class="s">build</span><span class="nv"> </span><span class="s">2026-12"</span><span class="p p-Indicator">]</span>
+<span class="nt">evaluated_activity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">run/lpbf-2026-12</span><span class="p p-Indicator">]</span>
+<span class="nt">started_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-02T07:00:00+01:00"</span>
+<span class="nt">ended_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-03T01:30:00+01:00"</span>
+<span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/lpbf-01</span><span class="p p-Indicator">]</span>
+<span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">powder_bed_image</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"powder</span><span class="nv"> </span><span class="s">bed</span><span class="nv"> </span><span class="s">image"</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">optical_emission_signal</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"optical</span><span class="nv"> </span><span class="s">emission</span><span class="nv"> </span><span class="s">signal"</span><span class="p p-Indicator">}</span>
+<span class="nt">machine_logs</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">log_source</span><span class="p">:</span><span class="w"> </span><span class="s">"machine</span><span class="nv"> </span><span class="s">control,</span><span class="nv"> </span><span class="s">build</span><span class="nv"> </span><span class="s">processor</span><span class="nv"> </span><span class="s">2.4"</span>
+<span class="w">    </span><span class="nt">logged_variable</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"O2_ppm:</span><span class="nv"> </span><span class="s">chamber</span><span class="nv"> </span><span class="s">oxygen</span><span class="nv"> </span><span class="s">content,</span><span class="nv"> </span><span class="s">ppm,</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">s"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"T_plate:</span><span class="nv"> </span><span class="s">platform</span><span class="nv"> </span><span class="s">temperature,</span><span class="nv"> </span><span class="s">°C,</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">s"</span>
+<span class="w">    </span><span class="nt">log_index</span><span class="p">:</span><span class="w"> </span><span class="s">"time</span><span class="nv"> </span><span class="s">stamp</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">machine</span><span class="nv"> </span><span class="s">clock</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">layer</span><span class="nv"> </span><span class="s">number"</span>
+<span class="w">    </span><span class="nt">log_file</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">files/lpbf-2026-12-machine-log.csv</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"Machine</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">export"</span><span class="p p-Indicator">}</span>
+<span class="nt">statistical_monitoring</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">monitored_signals</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"layer-wise</span><span class="nv"> </span><span class="s">mean</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">optical</span><span class="nv"> </span><span class="s">emission</span><span class="nv"> </span><span class="s">signal"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">monitoring_method</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">one_class_classifier</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"one-class</span><span class="nv"> </span><span class="s">classifier"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">reference_runs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">dataset/lpbf-2026-08-monitoring</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">dataset/lpbf-2026-09-monitoring</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">raised_alarms</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">event_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monitoring_alarm</span>
+<span class="w">        </span><span class="nt">at_layer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">412</span>
+<span class="nt">data_quality_annotations</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">event_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_excluded</span>
+<span class="w">    </span><span class="nt">at_layer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<span class="w">    </span><span class="nt">affected_setting</span><span class="p">:</span><span class="w"> </span><span class="s">"camera</span><span class="nv"> </span><span class="s">frames</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">layers</span><span class="nv"> </span><span class="s">101</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">103</span><span class="nv"> </span><span class="s">lost</span><span class="nv"> </span><span class="s">(buffer</span><span class="nv"> </span><span class="s">overflow)"</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoringDataset-001.yaml"><code>ProcessMonitoringDataset-001.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoringDataset-uc1-monitoring.yaml"><code>ProcessMonitoringDataset-uc1-monitoring.yaml</code></a>, <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoringDataset-uc2-cutting-forces.yaml"><code>ProcessMonitoringDataset-uc2-cutting-forces.yaml</code></a>.</p>
+<h3 id="processmonitoringdataset">ProcessMonitoringDataset</h3>
+<p>is_a <a href="../../elements/Dataset/">Dataset</a> · class_uri <code>dcat:Dataset</code> · <a href="../../elements/ProcessMonitoringDataset/">schema reference</a></p>
+<p>A dcat:Dataset recorded during a manufacturing step: generated by a ProcessMonitoring, about the ManufacturingProcess it observed.</p>
+<p>From DCAT-AP+ <a href="../../elements/Dataset/">Dataset</a>, among others: <code>id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>is_about_entity</code>, <code>other_identifier</code>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  Dataset &lt;|-- ProcessMonitoringDataset
+  ProcessMonitoringDataset *-- "*" ProcessMonitoring : was_generated_by
+  ProcessMonitoringDataset --&gt; "*" ManufacturingProcess : is_about_activity</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>was_generated_by</code> <em>(narrowed)</em></td>
+<td><a href="#processmonitoring">ProcessMonitoring</a> (inlined)</td>
+<td>1..*</td>
+<td></td>
+<td>An activity that generated, or provides the business context for, the creation of the dataset.</td>
+</tr>
+<tr>
+<td><code>is_about_activity</code> <em>(narrowed)</em></td>
+<td><a href="../core/#manufacturingprocess">ManufacturingProcess</a> (ref.)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>A slot to provide the EvaluatedActivity a Dataset is about.<br/><small>Mappings: exact <code>IAO:0000136</code></small></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>ProcessMonitoringDataset-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoringDataset-001.yaml"><code>tests/data/valid/ProcessMonitoringDataset-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Dataset produced while wall 2026-001 was built: pyrometer and arc signals.</span>
+<span class="c1"># Everything here is known when recording starts; the signal values are the data.</span>
+<span class="c1"># Machines, configurations and the deposition run are referenced by IRI from Registry-001.yaml.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/waam-2026-001-monitoring</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Process</span><span class="nv"> </span><span class="s">monitoring</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">WAAM</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-001"</span><span class="p p-Indicator">]</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Pyrometer</span><span class="nv"> </span><span class="s">surface</span><span class="nv"> </span><span class="s">temperature</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">arc</span><span class="nv"> </span><span class="s">current/voltage</span><span class="nv"> </span><span class="s">recorded</span><span class="nv"> </span><span class="s">during</span><span class="nv"> </span><span class="s">deposition</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-001."</span><span class="p p-Indicator">]</span>
+<span class="nt">is_about_activity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">run/waam-2026-001</span><span class="p p-Indicator">]</span>
+<span class="nt">was_generated_by</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/waam-2026-001-monitoring/recording</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Recording</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">signals"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">evaluated_activity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">run/waam-2026-001</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">started_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-11-03T09:10:00+01:00"</span>
+<span class="w">    </span><span class="nt">ended_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-11-03T11:15:00+01:00"</span>
+<span class="w">    </span><span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/optris-ct-01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/ewm-titan-xq-400</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="c1"># run-specific: only the changed setting is stated, everything else is inherited</span>
+<span class="w">    </span><span class="nt">uses_configuration</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/waam-2026-001/pyrometer-config</span>
+<span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Pyrometer</span><span class="nv"> </span><span class="s">set-up</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">waam-2026-001"</span>
+<span class="w">        </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:config/optris-ct-std</span>
+<span class="w">        </span><span class="nt">configures</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:machine/optris-ct-01</span>
+<span class="w">        </span><span class="nt">sampling_rate</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">100</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">HZ</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Frequency</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/surface-temperature</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"surface</span><span class="nv"> </span><span class="s">temperature"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/arc-current</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"arc</span><span class="nv"> </span><span class="s">current"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/arc-voltage</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"arc</span><span class="nv"> </span><span class="s">voltage"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<details>
+<summary>Example: <code>ProcessMonitoringDataset-uc1-monitoring.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoringDataset-uc1-monitoring.yaml"><code>tests/data/valid/ProcessMonitoringDataset-uc1-monitoring.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># UC1 dataset 1: process signals of run waam-2026-002 (pyrometer unchanged, power-source log).</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/waam-2026-002-monitoring</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Process</span><span class="nv"> </span><span class="s">monitoring</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">WAAM</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-002"</span><span class="p p-Indicator">]</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Pyrometer</span><span class="nv"> </span><span class="s">surface</span><span class="nv"> </span><span class="s">temperature</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">power-source</span><span class="nv"> </span><span class="s">log</span><span class="nv"> </span><span class="s">(current,</span><span class="nv"> </span><span class="s">voltage,</span><span class="nv"> </span><span class="s">wire</span><span class="nv"> </span><span class="s">feed)</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">waam-2026-002."</span><span class="p p-Indicator">]</span>
+<span class="nt">is_about_activity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">run/waam-2026-002</span><span class="p p-Indicator">]</span>
+<span class="nt">was_generated_by</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:dataset/waam-2026-002-monitoring/recording</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Recording</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">signals"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">evaluated_activity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">run/waam-2026-002</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">started_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-11-04T08:38:00+01:00"</span>
+<span class="w">    </span><span class="nt">ended_at_time</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-11-04T12:06:00+01:00"</span>
+<span class="w">    </span><span class="nt">used_machine</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/optris-ct-01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">machine/ewm-titan-xq-400</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">uses_configuration</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/waam-2026-002/pyrometer-config</span>
+<span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Pyrometer</span><span class="nv"> </span><span class="s">set-up</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">waam-2026-002</span><span class="nv"> </span><span class="s">(unchanged)"</span>
+<span class="w">        </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:config/optris-ct-std</span>
+<span class="w">        </span><span class="nt">configures</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:machine/optris-ct-01</span>
+<span class="w">    </span><span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/surface-temperature</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"surface</span><span class="nv"> </span><span class="s">temperature"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/arc-current</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"arc</span><span class="nv"> </span><span class="s">current"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/arc-voltage</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"arc</span><span class="nv"> </span><span class="s">voltage"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/actual-wire-feed-speed</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"actual</span><span class="nv"> </span><span class="s">wire</span><span class="nv"> </span><span class="s">feed</span><span class="nv"> </span><span class="s">speed"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoringDataset-uc2-cutting-forces.yaml"><code>ProcessMonitoringDataset-uc2-cutting-forces.yaml</code></a>.</p>
+<h3 id="servicemonitoring">ServiceMonitoring</h3>
+<p>is_a <a href="../../elements/DataGeneratingActivity/">DataGeneratingActivity</a> · mixins <a href="../core/#processstepmixin">ProcessStepMixin</a> · class_uri <code>prov:Activity</code> · <a href="../../elements/ServiceMonitoring/">schema reference</a></p>
+<p>Recording of signals while a part is in use, by a sensor integrated into it or attached to it (structural health monitoring). The part is the input entity; its integrated sensor links the record to the manufacturing data.</p>
+<p><small>Mappings: broad <code>obo:OBI_0000070</code></small></p>
+<p>From DCAT-AP+ <a href="../../elements/DataGeneratingActivity/">DataGeneratingActivity</a>, among others: <code>id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>has_part</code>, <code>part_of</code>, <code>has_qualitative_attribute</code>, <code>had_input_entity</code>, <code>had_output_entity</code>, <code>carried_out_by</code>, <code>evaluated_activity</code>, <code>started_at_time</code>, <code>ended_at_time</code>, <code>other_identifier</code>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  DataGeneratingActivity &lt;|-- ServiceMonitoring
+  ProcessStepMixin &lt;|.. ServiceMonitoring
+  class ProcessStepMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+  ServiceMonitoring --&gt; "*" Workpiece : evaluated_entity
+  ServiceMonitoring *-- "0..1" Procedure : realized_plan</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>service_conditions</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the part was used while the signals were recorded (installation, load spectrum, environment, duration).</td>
+</tr>
+<tr>
+<td><code>evaluated_entity</code> <em>(narrowed)</em></td>
+<td><a href="../core/#workpiece">Workpiece</a> (ref.)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>The slot to specify the Entity about which the DataGeneratingActivity produced information.</td>
+</tr>
+<tr>
+<td><code>realized_plan</code> <em>(narrowed)</em></td>
+<td><a href="../core/#procedure">Procedure</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The slot to specify the Plan (i.e. directive information or procedure) that was realized by an Activity.</td>
+</tr>
+<tr>
+<td><code>has_quantitative_attribute</code> <em>(narrowed)</em></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..* rec.</td>
+<td></td>
+<td>The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plans-procedures-and-configurations">Plans: procedures and configurations</h2>
+<p>Templates (standard procedures, standard configurations) and the run nodes based on them.</p>
+<h3 id="sensorconfiguration">SensorConfiguration</h3>
+<p>is_a <a href="../core/#deviceconfiguration">DeviceConfiguration</a> · mixins <a href="../core/#calibrationmixin">CalibrationMixin</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/SensorConfiguration/">schema reference</a></p>
+<p>Settings of a sensor for one run or as standard configuration (cameras, pyrometers, thermocouples, scanners, electrical acquisition, gas analysers).</p>
+<p><small>Mappings: close <code>pmd:PMD_0060006</code></small></p>
+<p>Has every slot of <a href="../core/#deviceconfiguration">DeviceConfiguration</a>, and the slots of its mixins.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  DeviceConfiguration &lt;|-- SensorConfiguration
+  CalibrationMixin &lt;|.. SensorConfiguration
+  class CalibrationMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+  SensorConfiguration *-- "0..1" LocationInPart : sensor_position
+  SensorConfiguration *-- "0..1" FringeProjectionSettings : fringe_projection</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sensor_mounting</code></td>
+<td><a href="#sensormountingenum">SensorMountingEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the sensor is mounted relative to the heat source (coaxial, paraxial leading or trailing, fixed in the chamber, hand-held).</td>
+</tr>
+<tr>
+<td><code>viewing_angle</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>deg</code></td>
+<td>Angle between the sensor axis and the surface normal (or the beam axis).<br/><small>Mappings: broad <code>pmd:PMD_0001035</code></small></td>
+</tr>
+<tr>
+<td><code>sensor_distance</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Distance between the sensor and the measured surface.<br/><small>Mappings: broad <code>pmd:PMD_0000141</code></small></td>
+</tr>
+<tr>
+<td><code>sampling_rate</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Hz</code></td>
+<td>Sampling or frame rate of the sensor.<br/><small>Mappings: close <code>pmd:PMD_0025007</code></small></td>
+</tr>
+<tr>
+<td><code>signal_filter</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Digital or analogue filter applied to the signal before evaluation (type, pass band or cut-off, e.g. band-pass ±50 Hz around the spindle frequency), and offset removal.</td>
+</tr>
+<tr>
+<td><code>signal_evaluation_window</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Part of the signal over which a reported value is averaged (e.g. steady part of the cut, without entry and exit).</td>
+</tr>
+<tr>
+<td><code>exposure_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>us</code></td>
+<td>Exposure or integration time of a camera or thermal sensor.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>image_resolution</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Image size in pixels (width × height) as recorded.</td>
+</tr>
+<tr>
+<td><code>pixel_size</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um/{px}</code></td>
+<td>Size of one pixel on the object (spatial calibration).<br/><small>Mappings: broad <code>pmd:PMD_0040001</code></small></td>
+</tr>
+<tr>
+<td><code>bit_depth</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Bit depth of the recorded images or signals.</td>
+</tr>
+<tr>
+<td><code>spectral_band</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>nm</code></td>
+<td>Wavelength band of the sensor or of its band-pass filter (lower and upper bound).<br/><small>Mappings: broad <code>pmd:PMD_0080065</code></small></td>
+</tr>
+<tr>
+<td><code>optical_filter</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Filters in the optical path (band-pass, neutral density, laser-line blocking).</td>
+</tr>
+<tr>
+<td><code>emissivity</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Emissivity assumed for temperature conversion (not needed for two-colour pyrometry).<br/><small>Mappings: close <code>pmd:PMD_0080071</code></small></td>
+</tr>
+<tr>
+<td><code>pyrometer_mode</code></td>
+<td><a href="#pyrometermodeenum">PyrometerModeEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>One-colour or two-colour (ratio) measurement.</td>
+</tr>
+<tr>
+<td><code>measuring_range</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Measuring range of the sensor (lower and upper bound), e.g. a calibrated temperature range.</td>
+</tr>
+<tr>
+<td><code>thermocouple_type</code></td>
+<td><a href="#thermocoupletypeenum">ThermocoupleTypeEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Thermocouple type (K, J, N, S, ...).</td>
+</tr>
+<tr>
+<td><code>sensor_position</code></td>
+<td><a href="../core/#locationinpart">LocationInPart</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Position of a contact sensor on the substrate or part, in the workpiece frame.<br/><small>Mappings: related <code>obo:RO_0001025</code></small></td>
+</tr>
+<tr>
+<td><code>electrical_measuring_points</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Where voltage is tapped and current is measured (e.g. torch neck to workpiece ground; power-source terminals).</td>
+</tr>
+<tr>
+<td><code>current_sensor_type</code></td>
+<td><a href="#currentsensorenum">CurrentSensorEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Kind of current sensor (Hall sensor, clamp meter, shunt, machine-internal).</td>
+</tr>
+<tr>
+<td><code>points_per_profile</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of points per scanner profile.</td>
+</tr>
+<tr>
+<td><code>profile_spacing</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Distance between consecutive profiles along the path.<br/><small>Mappings: broad <code>pmd:PMD_0000141</code></small></td>
+</tr>
+<tr>
+<td><code>scan_interval_layers</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Every how many layers a geometry scan is taken.</td>
+</tr>
+<tr>
+<td><code>scan_mode</code></td>
+<td><a href="#scanmodeenum">ScanModeEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Whether deposition stops for the scan (stop-and-scan) or the scan runs during deposition (on the fly).</td>
+</tr>
+<tr>
+<td><code>evaluation_threshold</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Threshold or segmentation setting used to derive sizes from images.</td>
+</tr>
+<tr>
+<td><code>gas_sampling_point</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Where the atmosphere is sampled (chamber, near the deposit, exhaust).<br/><small>Mappings: related <code>obo:RO_0001025</code></small></td>
+</tr>
+<tr>
+<td><code>fringe_projection</code></td>
+<td><a href="#fringeprojectionsettings">FringeProjectionSettings</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Settings of a fringe-projection (structured-light) measurement made with this sensor.</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#sensorconfiguration">SensorConfiguration</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#sensorconfiguration">SensorConfiguration</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>SensorConfiguration-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/SensorConfiguration-001.yaml"><code>tests/data/valid/SensorConfiguration-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># The standard configuration of a two-colour pyrometer, kept in the registry. A run states</span>
+<span class="c1"># only what it changes (based_on this record), e.g. a different sampling rate.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:config/pyrometer-2c-std</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Two-colour</span><span class="nv"> </span><span class="s">pyrometer,</span><span class="nv"> </span><span class="s">standard</span><span class="nv"> </span><span class="s">set-up"</span>
+<span class="nt">template_version</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="nt">template_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="nt">configures</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:machine/pyrometer-2c-01</span>
+<span class="nt">sensor_mounting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">paraxial_trailing</span>
+<span class="nt">pyrometer_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">two_colour</span>
+<span class="nt">viewing_angle</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">45</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">DEG</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Angle</span><span class="p p-Indicator">}</span>
+<span class="nt">sensor_distance</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">300</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Length</span><span class="p p-Indicator">}</span>
+<span class="nt">sampling_rate</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1000</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">HZ</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Frequency</span><span class="p p-Indicator">}</span>
+<span class="nt">signal_filter</span><span class="p">:</span><span class="w"> </span><span class="s">"moving</span><span class="nv"> </span><span class="s">average</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">5</span><span class="nv"> </span><span class="s">samples"</span>
+<span class="nt">calibration_date</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-09-01T09:00:00+02:00"</span>
+<span class="nt">calibration_method</span><span class="p">:</span><span class="w"> </span><span class="s">"black-body</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">three</span><span class="nv"> </span><span class="s">temperatures"</span>
+<span class="nt">calibration_reference</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">docs/pyrometer-2c-01-calibration-2026.pdf</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"Calibration</span><span class="nv"> </span><span class="s">certificate</span><span class="nv"> </span><span class="s">2026"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+</details>
+<h2 id="parts-of-records">Parts of records</h2>
+<p>Records without an IRI of their own. They are written in place, inside the record that holds them.</p>
+<h3 id="machinelog">MachineLog</h3>
+<p>class_uri <code>dp_mse:MachineLog</code> · <a href="../../elements/MachineLog/">schema reference</a></p>
+<p>The record a machine writes itself during a run (chamber pressure, temperatures, beam or laser state, phase durations, recoater and powder-dosing sensors), kept as exported and with the list of its variables. Inlined in a ProcessMonitoring.</p>
+<p><small>Mappings: broad <code>obo:IAO_0001000</code></small></p>
+<p>Held by: <code>machine_logs</code> of <a href="#processmonitoring">ProcessMonitoring</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log_source</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>The system that wrote the log (machine control, monitoring module of the machine maker, external acquisition) and its software version.</td>
+</tr>
+<tr>
+<td><code>logged_variable</code></td>
+<td><code>string</code></td>
+<td>0..*</td>
+<td></td>
+<td>One variable of the log with its name in the file, the quantity it stands for, unit and sampling interval; one entry per variable.<br/><small>Mappings: broad <code>pmd:PMD_0000992</code></small></td>
+</tr>
+<tr>
+<td><code>log_index</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>What the log entries are indexed by (time stamp, layer number or both) and which clock gives the time stamps.</td>
+</tr>
+<tr>
+<td><code>log_file</code></td>
+<td><a href="../../elements/Document/">Document</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The log file as exported from the machine, unchanged, with its format.<br/><small>Mappings: broad <code>obo:IAO_0000310</code></small></td>
+</tr>
+</tbody>
+</table>
+<p>Used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoring-002.yaml"><code>ProcessMonitoring-002.yaml</code></a>.</p>
+<h3 id="statisticalmonitoring">StatisticalMonitoring</h3>
+<p>class_uri <code>dp_mse:StatisticalMonitoring</code> · <a href="../../elements/StatisticalMonitoring/">schema reference</a></p>
+<p>Evaluation of monitored signals against a control region learnt from reference runs, raising alarms during the run. Inlined in a ProcessMonitoring; the alarms are derived results.</p>
+<p>Held by: <code>statistical_monitoring</code> of <a href="#processmonitoring">ProcessMonitoring</a>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  StatisticalMonitoring --&gt; "*" Dataset : reference_runs
+  StatisticalMonitoring *-- "*" ProcessEvent : raised_alarms</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>monitored_signals</code></td>
+<td><code>string</code></td>
+<td>0..*</td>
+<td></td>
+<td>The signals or features the monitor evaluates (slot names or variables of the machine log).</td>
+</tr>
+<tr>
+<td><code>monitoring_method</code></td>
+<td><a href="../../elements/DefinedTerm/">DefinedTerm</a> (inlined)<br/>values: <a href="#monitoringmethodenum">MonitoringMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Method that turns the signals into alarms, from the list of monitoring methods (control chart, one-class classifier, fixed threshold), with its settings.<br/><small>Mappings: related <code>pmd:PMD_0000821</code></small></td>
+</tr>
+<tr>
+<td><code>reference_runs</code></td>
+<td><a href="../../elements/Dataset/">Dataset</a> (ref.)</td>
+<td>0..*</td>
+<td></td>
+<td>The in-control runs of the same product from which the control region was learnt.</td>
+</tr>
+<tr>
+<td><code>control_limit</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>The limit at which an alarm is raised, with the false-alarm rate (Type I error) it was set for and how it was checked (e.g. leave-one-out cross-validation).</td>
+</tr>
+<tr>
+<td><code>raised_alarms</code></td>
+<td><a href="../core/#processevent">ProcessEvent</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>The alarms the monitor raised, each located by layer or time, with event type monitoring alarm.<br/><small>Mappings: broad <code>obo:BFO_0000035</code></small></td>
+</tr>
+</tbody>
+</table>
+<p>Used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/ProcessMonitoring-002.yaml"><code>ProcessMonitoring-002.yaml</code></a>.</p>
+<h3 id="fringeprojectionsettings">FringeProjectionSettings</h3>
+<p>class_uri <code>dp_mse:FringeProjectionSettings</code> · <a href="../../elements/FringeProjectionSettings/">schema reference</a></p>
+<p>Inlined settings of a fringe-projection (structured-light) measurement, held by the sensor configuration. Working distance, filter band and exposure reuse SensorConfiguration terms.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000611</code></small></p>
+<p>Held by: <code>fringe_projection</code> of <a href="#sensorconfiguration">SensorConfiguration</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projection_wavelength</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>nm</code></td>
+<td>Peak wavelength of the projected light (e.g. a green LED at 525 nm, chosen against the self-radiation of hot parts).<br/><small>Mappings: broad <code>pmd:PMD_0080065</code></small></td>
+</tr>
+<tr>
+<td><code>fringe_sequence</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Projected pattern sequence (e.g. multi-frequency phase shift with the number of frequencies and images), exposure series for high dynamic range, and adaptations to changing illumination.</td>
+</tr>
+<tr>
+<td><code>camera_lens_type</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Lens type of each camera and of the projector (telecentric or entocentric), with focal length or magnification.</td>
+</tr>
+<tr>
+<td><code>triangulation_angle</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>deg</code></td>
+<td>Angle between the projection and the viewing direction.<br/><small>Mappings: broad <code>pmd:PMD_0001035</code></small></td>
+</tr>
+<tr>
+<td><code>protective_window</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Window between sensor and hot object (material, thickness), and whether its refraction is part of the calibration model.</td>
+</tr>
+<tr>
+<td><code>verification_measurement</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Measurement of a reference artefact that verifies the calibrated system (e.g. a sphere of known radius, with fitted radius, standard deviation of the residuals and outlier rule).<br/><small>Mappings: related <code>pmd:PMD_0001039</code></small></td>
+</tr>
+</tbody>
+</table>
+<h2 id="vocabularies">Vocabularies</h2>
+<p>Enumerations of this module. A slot with an enumeration as range accepts only these values. A term slot (range <code>DefinedTerm</code>) with <em>values:</em> recommends them but stays open: give <code>id</code> and <code>title</code> of the term. Every value of an attribute-type vocabulary has the IRI <code>dp_mse_vocab:&lt;value&gt;</code>; use it as <code>type</code> of a generic attribute.</p>
+<h3 id="currentsensorenum">CurrentSensorEnum</h3>
+<p>Kind of current sensor.</p>
+<p>Used by: <code>current_sensor_type</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hall_sensor</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clamp_meter</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shunt</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>machine_internal</code></td>
+<td>Measured by the machine or power source itself.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="monitoringmethodenum">MonitoringMethodEnum</h3>
+<p>Methods that turn monitored signals into alarms.</p>
+<p>Used by: <code>monitoring_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+<th>Mappings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>control_chart</code></td>
+<td>Control chart on one or several signals (Shewhart, CUSUM, EWMA, Hotelling T²) with limits from the spread of in-control data under a distribution assumption.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>one_class_classifier</code></td>
+<td>Classifier trained on in-control data only (support vector data description, one-class support vector machine); any point outside the learnt region is out of control. Needs no distribution assumption.</td>
+<td>broad <code>pmd:PMD_0000821</code></td>
+</tr>
+<tr>
+<td><code>fixed_threshold</code></td>
+<td>Fixed limit on a signal or feature, set by hand or from a specification.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="pyrometermodeenum">PyrometerModeEnum</h3>
+<p>One-colour or two-colour measurement.</p>
+<p>Used by: <code>pyrometer_mode</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>one_colour</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>two_colour</code></td>
+<td>Ratio pyrometry.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scanmodeenum">ScanModeEnum</h3>
+<p>Whether deposition stops for the scan or the scan runs during deposition.</p>
+<p>Used by: <code>scan_mode</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stop_and_scan</code></td>
+<td>Deposition stops for the scan.</td>
+</tr>
+<tr>
+<td><code>on_the_fly</code></td>
+<td>The scan runs during deposition.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensormountingenum">SensorMountingEnum</h3>
+<p>How the sensor is mounted relative to the heat source.</p>
+<p>Used by: <code>sensor_mounting</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coaxial</code></td>
+<td>Coaxial with the heat source.</td>
+</tr>
+<tr>
+<td><code>paraxial_leading</code></td>
+<td>Paraxial, ahead of the heat source.</td>
+</tr>
+<tr>
+<td><code>paraxial_trailing</code></td>
+<td>Paraxial, behind the heat source.</td>
+</tr>
+<tr>
+<td><code>fixed_in_chamber</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hand_held</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="thermocoupletypeenum">ThermocoupleTypeEnum</h3>
+<p>Thermocouple type.</p>
+<p>Used by: <code>thermocouple_type</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type_k</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_j</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_n</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_t</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_e</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_r</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_s</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_b</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>type_c</code></td>
+<td>Tungsten-rhenium (type C).</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED REFERENCE -->
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tabs.link", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+<script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/latest/overview/" rel="canonical"/>
+<link href="../dp-mse-users/" rel="prev"/>
+<link href="../design-patterns/" rel="next"/>
+<link href="../images/dp_mse-logo-light.svg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Overview - DCAT_AP_Plus_Material_Science_Engineering</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../stylesheets/extra.css" rel="stylesheet"/>
+<link href="../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../css/pandas-dataframe.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#overview">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-header__button md-logo" data-md-component="logo" href=".." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../images/dp_mse-logo-dark.svg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            DCAT_AP_Plus_Material_Science_Engineering
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="blue-grey" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="blue-grey" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-nav__button md-logo" data-md-component="logo" href=".." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../images/dp_mse-logo-dark.svg"/>
+</a>
+    DCAT_AP_Plus_Material_Science_Engineering
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../dp-mse-users/">
+<span class="md-ellipsis">
+    
+  
+    Intended users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Understanding the model
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the model
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-dp_mse">
+<span class="md-ellipsis">
+      
+        What is dp_MSE?
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#where-dp_mse-sits">
+<span class="md-ellipsis">
+      
+        Where dp_MSE sits
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#three-kinds-of-records">
+<span class="md-ellipsis">
+      
+        Three kinds of records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-dp_mse-adds-to-dcat-ap">
+<span class="md-ellipsis">
+      
+        What dp_MSE adds to DCAT-AP+
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#six-modules">
+<span class="md-ellipsis">
+      
+        Six modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#registry-and-records">
+<span class="md-ellipsis">
+      
+        Registry and records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-life-of-a-part-in-records">
+<span class="md-ellipsis">
+      
+        The life of a part, in records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#further-reading">
+<span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../design-patterns/">
+<span class="md-ellipsis">
+    
+  
+    Design patterns
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/core/">
+<span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/deposition/">
+<span class="md-ellipsis">
+    
+  
+    Deposition
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/processing/">
+<span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/monitoring/">
+<span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/characterization/">
+<span class="md-ellipsis">
+    
+  
+    Characterization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/simulation/">
+<span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Working with data
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Working with data
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../working-with-data/">
+<span class="md-ellipsis">
+    
+  
+    Records and queries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../working-with-data/use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../how-to-extend/">
+<span class="md-ellipsis">
+    
+  
+    How to extend
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elements/">
+<span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-dp_mse">
+<span class="md-ellipsis">
+      
+        What is dp_MSE?
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#where-dp_mse-sits">
+<span class="md-ellipsis">
+      
+        Where dp_MSE sits
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#three-kinds-of-records">
+<span class="md-ellipsis">
+      
+        Three kinds of records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-dp_mse-adds-to-dcat-ap">
+<span class="md-ellipsis">
+      
+        What dp_MSE adds to DCAT-AP+
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#six-modules">
+<span class="md-ellipsis">
+      
+        Six modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#registry-and-records">
+<span class="md-ellipsis">
+      
+        Registry and records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-life-of-a-part-in-records">
+<span class="md-ellipsis">
+      
+        The life of a part, in records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#further-reading">
+<span class="md-ellipsis">
+      
+        Further reading
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="overview">Overview</h1>
+<h2 id="what-is-dp_mse">What is dp_MSE?</h2>
+<p>dp_MSE is a <strong>profile</strong> of DCAT-AP+. A profile takes a general standard and narrows and extends it for one field. dp_MSE does this for materials science and engineering:</p>
+<ul>
+<li>it adds classes for manufacturing, monitoring, testing and simulation steps;</li>
+<li>it adds slots for the settings of those steps;</li>
+<li>it adds vocabularies for kinds of devices, materials, processes and measured properties.</li>
+</ul>
+<p>Everything else, such as datasets, distributions, agents and licences, comes unchanged from DCAT-AP+ and DCAT-AP.</p>
+<p>The central question of dp_MSE is: <strong>how was this dataset created?</strong> The answer is a small provenance graph:</p>
+<ul>
+<li>the dataset;</li>
+<li>the activity that generated it;</li>
+<li>the plan the activity followed;</li>
+<li>the devices and materials it used;</li>
+<li>the thing or step it evaluated;</li>
+<li>through <code>derived_from</code> and <code>was_generated_by</code>, the whole process chain behind that thing.</li>
+</ul>
+<h2 id="where-dp_mse-sits">Where dp_MSE sits</h2>
+<pre class="mermaid"><code>flowchart TB
+  dcatap["DCAT-AP 3&lt;br/&gt;&lt;i&gt;datasets for catalogues&lt;/i&gt;"]
+  plus["DCAT-AP+&lt;br/&gt;&lt;i&gt;generating activity, evaluated entity,&lt;br/&gt;devices, plans, attributes&lt;/i&gt;"]
+  core["dp_MSE core&lt;br/&gt;&lt;i&gt;process step, templates, registry,&lt;br/&gt;materials, workpieces, specimens, Quantity&lt;/i&gt;"]
+  dep["deposition"]
+  proc["processing"]
+  mon["monitoring"]
+  char["characterization"]
+  sim["simulation"]
+  chem["chem-dcat-ap"]
+  cat["CoreMeta4Cat"]
+  m4i["metadata4ing&lt;br/&gt;&lt;i&gt;processing-step pattern&lt;/i&gt;"]
+  pmd["PMDco, QUDT, OBO&lt;br/&gt;&lt;i&gt;mappings and units&lt;/i&gt;"]
+
+  dcatap --&gt; plus --&gt; core
+  core --&gt; dep &amp; proc &amp; mon &amp; char &amp; sim
+  plus --&gt; chem --&gt; cat
+  m4i -. "pattern adopted" .-&gt; core
+  pmd -. "mappings" .-&gt; core</code></pre>
+<p>dp_MSE stands next to <a href="https://github.com/nfdi-de/chem-dcat-ap">chem-dcat-ap</a> and <a href="https://nfdi4cat.github.io/CoreMeta4Cat/">CoreMeta4Cat</a>. They extend DCAT-AP+ in the same way for chemistry and catalysis. The structure of this documentation follows CoreMeta4Cat.</p>
+<h2 id="three-kinds-of-records">Three kinds of records</h2>
+<p>Every dp_MSE record is one of three kinds:</p>
+<ul>
+<li><strong>datasets</strong>, what was published;</li>
+<li><strong>activities</strong>, what happened;</li>
+<li><strong>things</strong>, what was used, made or examined.</li>
+</ul>
+<p>Plans (procedures and device configurations) describe how an activity was meant to be carried out.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class ProcessMonitoringDataset
+  class CharacterizationDataset
+  class SimulationDataset
+  class ProcessMonitoring
+  class Characterization
+  class Simulation
+  class ManufacturingProcess
+  class Procedure
+  class DeviceConfiguration
+  class Machine
+  class Tool
+  class Material
+  class Workpiece
+  class Specimen
+
+  ProcessMonitoringDataset --&gt; ProcessMonitoring : was_generated_by
+  CharacterizationDataset --&gt; Characterization : was_generated_by
+  SimulationDataset --&gt; Simulation : was_generated_by
+
+  ProcessMonitoring --&gt; ManufacturingProcess : evaluated_activity
+  Characterization --&gt; Specimen : evaluated_entity
+  Characterization --&gt; Workpiece : evaluated_entity
+  SimulationDataset ..&gt; ManufacturingProcess : is_about_activity
+
+  ManufacturingProcess --&gt; Procedure : realized_plan
+  ManufacturingProcess --&gt; DeviceConfiguration : uses_configuration
+  ManufacturingProcess --&gt; Machine : used_machine
+  ManufacturingProcess --&gt; Tool : used_tool
+  ManufacturingProcess --&gt; Material : used_material
+  ManufacturingProcess --&gt; Workpiece : used_workpiece / generated_item
+  ManufacturingProcess --&gt; ManufacturingProcess : precedes
+
+  Specimen --&gt; Workpiece : derived_from
+  Workpiece --&gt; Workpiece : derived_from
+  Workpiece --&gt; Material : made_of
+  DeviceConfiguration --&gt; Machine : configures
+  Procedure --&gt; Procedure : based_on
+  Tool --&gt; Machine : part_of</code></pre>
+<p>All activities share one description of a process step (<a href="../design-patterns/#pattern-1-the-process-step">pattern 1</a>). So <code>Characterization</code> and <code>Simulation</code> also have <code>realized_plan</code>, <code>used_machine</code> and <code>uses_configuration</code>; the picture leaves them out to stay readable.</p>
+<h2 id="what-dp_mse-adds-to-dcat-ap">What dp_MSE adds to DCAT-AP+</h2>
+<p>Every dp_MSE class narrows a DCAT-AP+ class and keeps its RDF class:</p>
+<table>
+<thead>
+<tr>
+<th>dp_MSE</th>
+<th>narrows (DCAT-AP+)</th>
+<th>RDF class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ManufacturingProcess</code></td>
+<td><code>EvaluatedActivity</code></td>
+<td><code>prov:Activity</code></td>
+</tr>
+<tr>
+<td><code>ProcessMonitoring</code>, <code>ServiceMonitoring</code>, <code>Characterization</code>, <code>Simulation</code></td>
+<td><code>DataGeneratingActivity</code></td>
+<td><code>prov:Activity</code></td>
+</tr>
+<tr>
+<td><code>Procedure</code> and all procedure classes, <code>DeviceConfiguration</code>, <code>ExperimentalDesign</code></td>
+<td><code>Plan</code></td>
+<td><code>prov:Plan</code></td>
+</tr>
+<tr>
+<td><code>Machine</code>, <code>Tool</code>, <code>IntegratedSensor</code></td>
+<td><code>Device</code></td>
+<td><code>prov:Agent</code></td>
+</tr>
+<tr>
+<td><code>Material</code></td>
+<td><code>Entity</code></td>
+<td><code>prov:Entity</code></td>
+</tr>
+<tr>
+<td><code>Workpiece</code>, <code>Specimen</code></td>
+<td><code>EvaluatedEntity</code></td>
+<td><code>prov:Entity</code></td>
+</tr>
+<tr>
+<td><code>ProcessMonitoringDataset</code>, <code>CharacterizationDataset</code>, <code>SimulationDataset</code></td>
+<td><code>Dataset</code></td>
+<td><code>dcat:Dataset</code></td>
+</tr>
+<tr>
+<td><code>Quantity</code></td>
+<td><code>QuantitativeAttribute</code></td>
+<td><code>qudt:Quantity</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Activities:</strong></p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class Activity {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class EvaluatedActivity {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class DataGeneratingActivity {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class ProcessStepMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+
+  Activity &lt;|-- EvaluatedActivity
+  Activity &lt;|-- DataGeneratingActivity
+  EvaluatedActivity &lt;|-- ManufacturingProcess
+  ManufacturingProcess &lt;|-- DEDDeposition
+  DataGeneratingActivity &lt;|-- ProcessMonitoring
+  DataGeneratingActivity &lt;|-- ServiceMonitoring
+  DataGeneratingActivity &lt;|-- Characterization
+  DataGeneratingActivity &lt;|-- Simulation
+  Characterization &lt;|-- TensileTest
+  ProcessStepMixin &lt;|.. ManufacturingProcess
+  ProcessStepMixin &lt;|.. ProcessMonitoring
+  ProcessStepMixin &lt;|.. Characterization
+  ProcessStepMixin &lt;|.. Simulation</code></pre>
+<p><strong>Plans:</strong></p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class Plan {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class TemplateMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+
+  Plan &lt;|-- Procedure
+  Plan &lt;|-- DeviceConfiguration
+  Plan &lt;|-- ExperimentalDesign
+  Procedure &lt;|-- DEDProcedure
+  Procedure &lt;|-- PBFProcedure
+  Procedure &lt;|-- HeatTreatmentProcedure
+  Procedure &lt;|-- MachiningProcedure
+  Procedure &lt;|-- HardnessTestProcedure
+  Procedure &lt;|-- SimulationProcedure
+  DeviceConfiguration &lt;|-- SensorConfiguration
+  TemplateMixin &lt;|.. Procedure
+  TemplateMixin &lt;|.. DeviceConfiguration</code></pre>
+<p><strong>Devices and things:</strong></p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class Device {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class Entity {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class EvaluatedEntity {
+    &lt;&lt;DCAT-AP+&gt;&gt;
+  }
+  class EquipmentMixin {
+    &lt;&lt;mixin&gt;&gt;
+  }
+
+  Device &lt;|-- Machine
+  Device &lt;|-- Tool
+  Tool &lt;|-- CuttingTool
+  EquipmentMixin &lt;|.. Machine
+  EquipmentMixin &lt;|.. Tool
+  Entity &lt;|-- EvaluatedEntity
+  Entity &lt;|-- Material
+  Material &lt;|-- Lubricant
+  EvaluatedEntity &lt;|-- Workpiece
+  EvaluatedEntity &lt;|-- Specimen</code></pre>
+<p>The diagram of plans shows a few of the 32 procedure classes. The module pages list them all.</p>
+<p>A <strong>mixin</strong> is a bundle of slots that several classes share. <code>ProcessStepMixin</code> gives every activity the process-step slots, and <code>TemplateMixin</code> gives every plan the template slots. The deposition module bundles its settings by topic in the same way: path, atmosphere, thermal management, arc, laser, electron beam, wire feed and powder feed.</p>
+<h2 id="six-modules">Six modules</h2>
+<p>The schema is split into six files. They import each other in one direction only:</p>
+<pre class="mermaid"><code>flowchart BT
+  core["dp_mse_core"]
+  dep["dp_mse_deposition"]
+  proc["dp_mse_processing"]
+  mon["dp_mse_monitoring"]
+  char["dp_mse_characterization"]
+  sim["dp_mse_simulation"]
+  top["dp_mse.yaml&lt;br/&gt;&lt;i&gt;imports all modules&lt;/i&gt;"]
+  plus["DCAT-AP+ (pinned copy)"]
+
+  core --&gt; plus
+  dep --&gt; core
+  proc --&gt; core
+  mon --&gt; core
+  char --&gt; core
+  sim --&gt; core
+  top --&gt; dep &amp; proc &amp; mon &amp; char &amp; sim</code></pre>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Holds</th>
+<th>Examples of classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../modules/core/">Core</a></td>
+<td>the process step, templates, registry records, values, composition, events, experimental designs</td>
+<td><code>ManufacturingProcess</code>, <code>Procedure</code>, <code>Machine</code>, <code>Material</code>, <code>Workpiece</code>, <code>Specimen</code>, <code>Quantity</code>, <code>Registry</code></td>
+</tr>
+<tr>
+<td><a href="../modules/deposition/">Deposition</a></td>
+<td>plans and runs of additive deposition, setting bundles, per-layer and per-region overrides</td>
+<td><code>DEDDeposition</code>, <code>WAAMProcedure</code>, <code>LaserDEDProcedure</code>, <code>PBFProcedure</code>, <code>LayerBlock</code>, <code>MaterialFeed</code></td>
+</tr>
+<tr>
+<td><a href="../modules/processing/">Processing</a></td>
+<td>plans of the other manufacturing steps, their tools</td>
+<td><code>HeatTreatmentProcedure</code>, <code>MachiningProcedure</code>, <code>GrindingProcedure</code>, <code>CuttingTool</code>, <code>SurfaceTreatmentProcedure</code></td>
+</tr>
+<tr>
+<td><a href="../modules/monitoring/">Monitoring</a></td>
+<td>recording signals during manufacturing or in service</td>
+<td><code>ProcessMonitoring</code>, <code>SensorConfiguration</code>, <code>MachineLog</code>, <code>StatisticalMonitoring</code>, <code>ServiceMonitoring</code></td>
+</tr>
+<tr>
+<td><a href="../modules/characterization/">Characterization</a></td>
+<td>tests and measurements, with their procedures</td>
+<td><code>Characterization</code>, <code>TensileTestProcedure</code>, <code>HardnessTestProcedure</code>, <code>DiffractionProcedure</code>, <code>ResidualStressResult</code></td>
+</tr>
+<tr>
+<td><a href="../modules/simulation/">Simulation</a></td>
+<td>simulations, model chains, calibrations</td>
+<td><code>Simulation</code>, <code>SimulationProcedure</code>, <code>ModelCalibration</code>, <code>SimulationCoupling</code></td>
+</tr>
+</tbody>
+</table>
+<p>In numbers, the profile has:</p>
+<ul>
+<li>about 100 classes, most of them procedures, setting bundles and parts of records;</li>
+<li>about 600 slots;</li>
+<li>about 110 enumerations, five of them attribute-type vocabularies.</li>
+</ul>
+<p>Most slots are settings that a form shows only when they apply.</p>
+<p>A module can use everything from <code>core</code> but nothing from a sibling module. When a record points to a record of another module, its range is the common base class. For example, <code>blend_verification</code> (processing) points to an <code>Activity</code>, not to a <code>Characterization</code>.</p>
+<h2 id="registry-and-records">Registry and records</h2>
+<p>dp_MSE separates what is described <strong>once</strong> from what is described <strong>per measurement</strong>:</p>
+<pre class="mermaid"><code>flowchart LR
+  subgraph REG["Registry (described once)"]
+    direction TB
+    pool["Machine pool&lt;br/&gt;Machine"]
+    tools["Tool list&lt;br/&gt;Tool, CuttingTool"]
+    lots["Material lots&lt;br/&gt;Material, Lubricant"]
+    sops["SOPs&lt;br/&gt;procedure templates"]
+    stdcfg["Standard configurations&lt;br/&gt;DeviceConfiguration templates"]
+    chain["Process chain&lt;br/&gt;ManufacturingProcess,&lt;br/&gt;Workpiece, Specimen"]
+    doe["Experimental designs"]
+  end
+  subgraph REC["Dataset record (per measurement)"]
+    direction TB
+    ds["Dataset"]
+    act["generating activity"]
+    runplan["plan as run&lt;br/&gt;(differences only)"]
+    runcfg["configuration as run&lt;br/&gt;(differences only)"]
+    ds --&gt; act
+    act --&gt; runplan
+    act --&gt; runcfg
+  end
+  act -. "used_machine, used_tool" .-&gt; pool
+  act -. "used_tool" .-&gt; tools
+  act -. "evaluated_entity / activity" .-&gt; chain
+  runplan -. based_on .-&gt; sops
+  runcfg -. based_on .-&gt; stdcfg
+  chain -. "used_material, made_of" .-&gt; lots
+  chain -. "part_of_design" .-&gt; doe</code></pre>
+<p>The <strong>registry</strong> holds the machine pool, the tool list, the material lots, the SOPs and standard configurations, and the workpieces, specimens and steps of the process chains. Datasets reference these entries by IRI. Only the <em>run nodes</em>, the plan and the configuration as they were used, are written into the record itself.</p>
+<div class="admonition warning">
+<p class="admonition-title">One rule matters more than the others</p>
+<p>Settings of a run are never written onto a shared record such as a machine. They go into the run's own configuration or plan node. Otherwise two runs would leave two different settings on one machine, and neither run could be reconstructed.</p>
+</div>
+<h2 id="the-life-of-a-part-in-records">The life of a part, in records</h2>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>Record</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wire lot arrives</td>
+<td><code>Material</code> in the registry</td>
+<td>core</td>
+</tr>
+<tr>
+<td>SOP is written</td>
+<td><code>WAAMProcedure</code> template in the registry</td>
+<td>deposition</td>
+</tr>
+<tr>
+<td>Wall is built</td>
+<td><code>DEDDeposition</code> with a run node <code>based_on</code> the SOP; <code>Workpiece</code> "as built"</td>
+<td>deposition, core</td>
+</tr>
+<tr>
+<td>Temperatures are recorded during the build</td>
+<td><code>ProcessMonitoringDataset</code> → <code>ProcessMonitoring</code> evaluating the build</td>
+<td>monitoring</td>
+</tr>
+<tr>
+<td>Wall is stress-relieved</td>
+<td><code>ManufacturingProcess</code> with a <code>HeatTreatmentProcedure</code>; new <code>Workpiece</code> "stress-relieved", <code>derived_from</code> the as-built one</td>
+<td>processing, core</td>
+</tr>
+<tr>
+<td>Specimens are cut</td>
+<td><code>ManufacturingProcess</code> with a <code>SpecimenPreparationProcedure</code>; <code>Specimen</code> records with location and orientation</td>
+<td>processing, core</td>
+</tr>
+<tr>
+<td>Tensile test</td>
+<td><code>CharacterizationDataset</code> → <code>TensileTest</code> evaluating the specimen</td>
+<td>characterization</td>
+</tr>
+<tr>
+<td>Distortion is simulated</td>
+<td><code>SimulationDataset</code> about the build, with a <code>SimulationProcedure</code> and a referenced <code>ModelCalibration</code></td>
+<td>simulation</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../working-with-data/use-cases/">use cases</a> work through such chains with validated files.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="../design-patterns/">Design patterns</a>: the recurring solutions behind the model.</li>
+<li><a href="../getting-started/">Getting started</a>: a first record, validated and converted.</li>
+<li><a href="../elements/">Schema reference</a>: every element with all its properties.</li>
+</ul>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.tabs.link", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+</body>
+</html>
