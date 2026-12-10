@@ -1,0 +1,72 @@
+# Exercise 5 (monitoring module): the dataset of signals recorded during a build.
+id: monitoring-build-signals
+title: "Monitoring a build: the signals recorded while the wall grew"
+module: monitoring
+classes:
+  ProcessMonitoringDataset:
+    slots: [id, title, description, keyword, is_about_activity, was_generated_by]
+    show: [title, description, is_about_activity, was_generated_by]
+  ProcessMonitoring:
+    slots: [id, title, evaluated_activity, started_at_time, ended_at_time, used_machine,
+            uses_configuration, investigated_property]
+    show: [evaluated_activity, used_machine, investigated_property]
+  DeviceConfiguration:
+    slots: [id, title, based_on, configures, sampling_rate]
+    show: [based_on, sampling_rate]
+  DEDDeposition:
+    slots: [id, title]
+    show: [title]
+  Machine:
+    slots: [id, title, type]
+    show: [title]
+start:
+  nodes:
+    - class: ProcessMonitoringDataset
+checks:
+  - node: ProcessMonitoringDataset
+    filled: [title, description]
+    label: "Give the dataset a title and a description"
+  - edge: [ProcessMonitoringDataset, is_about_activity, DEDDeposition]
+    existing: true
+    label: "Pick the build from the registry (is_about_activity)"
+  - edge: [ProcessMonitoringDataset, was_generated_by, ProcessMonitoring]
+    label: "Add the recording that produced the data (was_generated_by)"
+  - edge: [ProcessMonitoring, evaluated_activity, DEDDeposition]
+    existing: true
+    label: "The recording observes the same build (evaluated_activity)"
+  - node: ProcessMonitoring
+    filled: [investigated_property]
+    label: "Pick what was measured (investigated_property)"
+  - edge: [ProcessMonitoring, used_machine, Machine]
+    existing: true
+    label: "Pick the pyrometer from the registry (used_machine)"
+  - edge: [DeviceConfiguration, based_on, DeviceConfiguration]
+    existing: true
+    label: "Add the pyrometer set-up as run, based on its standard"
+  - node: DeviceConfiguration
+    filled: [based_on, sampling_rate]
+    label: "State only the changed setting: 100 Hz"
+solution:
+  - class: ProcessMonitoringDataset
+    record:
+      id: ex:dataset/waam-2026-001-monitoring
+      title: ["Process monitoring of WAAM wall 2026-001"]
+      description:
+        - "Pyrometer surface temperature recorded during deposition of wall 2026-001."
+      is_about_activity: [ex:run/waam-2026-001]
+      was_generated_by:
+        - id: ex:dataset/waam-2026-001-monitoring/activity
+          title: ["Recording of process signals"]
+          evaluated_activity: [ex:run/waam-2026-001]
+          started_at_time: "2026-11-03T09:10:00+01:00"
+          ended_at_time: "2026-11-03T11:15:00+01:00"
+          used_machine: [ex:machine/optris-ct-01]
+          uses_configuration:
+            - id: ex:dataset/waam-2026-001-monitoring/activity/config
+              title: "Pyrometer set-up for run waam-2026-001"
+              based_on: ex:config/optris-ct-std
+              configures: ex:machine/optris-ct-01
+              sampling_rate:
+                - {value: 100, unit: unit:HZ, has_quantity_type: quantitykind:Frequency}
+          investigated_property:
+            - {id: ex:vocab/surface-temperature, title: "surface temperature"}

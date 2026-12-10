@@ -1,0 +1,70 @@
+# Exercise 1 (core module): new records in the registry.
+# Format: see trainer/src/pattern.js. Checked by scripts/gen_trainer_schema.py.
+id: core-registry
+title: "Registry records: a new WAAM cell and a new wire lot"
+module: core
+classes:
+  Registry:
+    slots: [machines, tools, materials]
+    show: [machines, tools, materials]
+  Machine:
+    slots: [id, title, type, manufacturer, model_name, has_part]
+    show: [title, type]
+  Tool:
+    slots: [id, title, type, is_consumable]
+    show: [title, type]
+  Material:
+    slots: [id, title, type, material_designation, lot_number, wire_diameter]
+    show: [title, type, lot_number]
+start:
+  nodes:
+    - class: Registry
+checks:
+  - edge: [Registry, machines, Machine]
+    label: "Add WAAM cell 2 to the machine pool (machines)"
+  - node: Machine
+    filled: [title, type]
+    label: "Give the cell a title and pick its type from the list"
+  - edge: [Machine, has_part, Machine]
+    label: "The new power source is a part of the cell (has_part, by IRI)"
+    hint: "Add the power source to machines as well, then link has_part of the cell
+      to it."
+  - node: Machine
+    filled: [title, type, manufacturer, model_name]
+    label: "Describe the power source: manufacturer and model"
+  - edge: [Registry, tools, Tool]
+    label: "Add the contact tip to the tool list (tools)"
+  - node: Tool
+    filled: [type, is_consumable]
+    label: "Mark the contact tip as consumable"
+  - edge: [Registry, materials, Material]
+    label: "Add the wire lot (materials)"
+  - node: Material
+    filled: [type, lot_number, wire_diameter]
+    label: "Give the lot its type, lot number and wire diameter"
+solution:
+  - class: Registry
+    record:
+      machines:
+        - id: ex:machine/waam-cell-02
+          title: "WAAM cell 2"
+          type: {id: ex:vocab/waam-cell, title: "WAAM cell"}
+          has_part: [ex:machine/fronius-tps-500i]
+        - id: ex:machine/fronius-tps-500i
+          title: "Welding power source of cell 2"
+          type: {id: ex:vocab/welding-power-source, title: "welding power source"}
+          manufacturer: "Fronius"
+          model_name: "TPS 500i"
+      tools:
+        - id: ex:tool/contact-tip-12-cell-02
+          title: "Contact tip 1.2 mm, CuCrZr, cell 2"
+          type: {id: ex:vocab/contact-tip, title: "contact tip"}
+          is_consumable: true
+      materials:
+        - id: ex:material/wire-er70s6-lot-4712
+          title: ["ER70S-6 wire, lot 4712"]
+          type: {id: ex:vocab/wire, title: "wire feedstock"}
+          material_designation: "EN ISO 14341-A G 42 3 M21 3Si1"
+          lot_number: "4712"
+          wire_diameter:
+            - {value: 1.2, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter}
