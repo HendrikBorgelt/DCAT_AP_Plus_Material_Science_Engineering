@@ -1,0 +1,85 @@
+/* Page layout around the training workspace (docs/training/).
+ *
+ * Three states:
+ *   1. On the page: pages with a workspace drop the max width of the content column, so the
+ *      workspace gets the whole width next to the site navigation. It is about as high as the
+ *      window, so the task, the canvas and the checklist fit without scrolling.
+ *   2. Focus mode (button in the workspace): the workspace covers the window below the site
+ *      header. The header (search, colour switch) stays.
+ *   3. Focus mode with the site navigation open ("☰ Site"): the navigation slides in over the
+ *      workspace as a drawer; Escape or a click beside it closes it again.
+ * Classes: html.dpmse-focus, html.dpmse-nav-open, .dpmse-trainer--focus (set by the workspace).
+ * The rules use :has(), so they apply only to pages with a workspace, also after Material's
+ * instant navigation.
+ */
+
+/* 1. On the page */
+.md-main__inner:has(.dpmse-trainer) {
+  max-width: none;
+}
+
+.md-typeset .dpmse-trainer {
+  display: block;
+  margin: 1.2em 0;
+}
+
+.md-typeset .dpmse-trainer--mounted {
+  height: clamp(34rem, calc(100vh - 6rem), 72rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .2rem;
+  overflow: hidden;
+}
+
+/* Before the module is loaded (or without JavaScript), the task text is shown as it is */
+.md-typeset .dpmse-trainer:not(.dpmse-trainer--mounted) {
+  padding: .6rem 1rem;
+  border-left: .2rem solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+}
+
+.dpmse-trainer__error {
+  color: var(--md-typeset-del-color, #c62828);
+}
+
+/* 2. Focus mode */
+html.dpmse-focus {
+  overflow: hidden;
+}
+
+html.dpmse-focus .md-typeset .dpmse-trainer--focus {
+  position: fixed;
+  inset: 2.4rem 0 0 0;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  z-index: 3;
+}
+
+/* 3. The site navigation as a drawer over the workspace (wide screens; on narrow screens
+   Material's own drawer is used) */
+@media screen and (min-width: 76.25em) {
+  html.dpmse-focus .md-sidebar--primary {
+    position: fixed;
+    top: 2.4rem;
+    left: 0;
+    bottom: 0;
+    width: 15rem;
+    height: auto !important;
+    padding-top: .6rem;
+    z-index: 4;
+    background: var(--md-default-bg-color);
+    box-shadow: var(--md-shadow-z3);
+    transform: translateX(-105%);
+    transition: transform 250ms cubic-bezier(.1, .7, .1, 1);
+  }
+
+  html.dpmse-focus.dpmse-nav-open .md-sidebar--primary {
+    transform: none;
+  }
+
+  html.dpmse-focus .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: 100% !important;
+    max-height: none;
+  }
+}

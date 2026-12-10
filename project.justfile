@@ -9,3 +9,15 @@
 [group('model development')]
 gen-module-docs:
   uv run python scripts/gen_module_docs.py
+
+# Regenerate the class data of the training workspace (docs/training/schema/dp_mse.json)
+# and check the exercises in docs/training/patterns/ (exit 1 on problems)
+[group('model development')]
+gen-trainer-schema:
+  uv run python scripts/gen_trainer_schema.py
+
+# Rebuild the training workspace from trainer/ into docs/training/app/ (needs Node.js).
+# The built files are committed, so the docs build itself needs no Node.js.
+[group('model development')]
+build-trainer:
+  cd trainer && npm ci && npm run build

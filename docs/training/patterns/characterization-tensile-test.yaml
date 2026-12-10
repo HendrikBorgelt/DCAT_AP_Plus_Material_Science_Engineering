@@ -1,0 +1,77 @@
+# Exercise 6 (characterization module): the dataset of a tensile test.
+id: characterization-tensile-test
+title: "A tensile test: dataset, test, specimen"
+module: characterization
+classes:
+  CharacterizationDataset:
+    slots: [id, title, description, keyword, is_about_entity, was_generated_by]
+    show: [title, description, is_about_entity, was_generated_by]
+  TensileTest:
+    slots: [id, title, type, evaluated_entity, started_at_time, used_machine, used_tool,
+            realized_plan, investigated_property, test_validity]
+    show: [type, evaluated_entity, realized_plan, used_machine, investigated_property]
+  TensileTestProcedure:
+    slots: [id, title, based_on, test_rate, test_temperature]
+    show: [based_on]
+  Specimen:
+    slots: [id, title, type, derived_from, specimen_orientation, surface_condition]
+    show: [title]
+  Machine:
+    slots: [id, title, type]
+    show: [title]
+  Tool:
+    slots: [id, title, type]
+    show: [title]
+start:
+  nodes:
+    - class: CharacterizationDataset
+checks:
+  - node: CharacterizationDataset
+    filled: [title, description]
+    label: "Give the dataset a title and a description"
+  - edge: [CharacterizationDataset, is_about_entity, Specimen]
+    existing: true
+    label: "Pick specimen V1 from the registry (is_about_entity)"
+  - edge: [CharacterizationDataset, was_generated_by, TensileTest]
+    label: "Add the tensile test that produced the data (was_generated_by)"
+  - edge: [TensileTest, evaluated_entity, Specimen]
+    existing: true
+    label: "The test examines the same specimen (evaluated_entity)"
+  - edge: [TensileTest, realized_plan, TensileTestProcedure]
+    label: "Add the procedure as run (realized_plan)"
+  - edge: [TensileTestProcedure, based_on, TensileTestProcedure]
+    existing: true
+    label: "The SOP is used unchanged: the plan only points to it (based_on)"
+  - edge: [TensileTest, used_machine, Machine]
+    existing: true
+    label: "Pick the testing machine (used_machine)"
+  - node: TensileTest
+    filled: [investigated_property]
+    label: "Pick the properties that were determined (investigated_property)"
+solution:
+  - class: CharacterizationDataset
+    record:
+      id: ex:dataset/wall-2026-001-V1-tensile
+      title: ["Tensile test of specimen V1 from wall 2026-001"]
+      description:
+        - "Room-temperature tensile test of a specimen taken along the build direction."
+      is_about_entity: [ex:specimen/wall-2026-001-V1]
+      was_generated_by:
+        - id: ex:dataset/wall-2026-001-V1-tensile/activity
+          record_type: TensileTest
+          title: ["Tensile test"]
+          type: {id: ex:vocab/tensile-test, title: "tensile test"}
+          evaluated_entity: [ex:specimen/wall-2026-001-V1]
+          started_at_time: "2026-11-09T14:02:00+01:00"
+          used_machine: [ex:machine/instron-5585h]
+          used_tool: [ex:tool/extensometer-01]
+          realized_plan:
+            id: ex:dataset/wall-2026-001-V1-tensile/activity/plan
+            title: "Tensile test procedure as run"
+            based_on: ex:sop/tensile-iso6892-rt-v1
+          investigated_property:
+            - id: ex:vocab/ultimate-tensile-strength
+              title: "ultimate tensile strength"
+            - {id: ex:vocab/yield-strength, title: "yield strength"}
+            - id: ex:vocab/elongation-after-fracture
+              title: "elongation after fracture"

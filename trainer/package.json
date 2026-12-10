@@ -1,0 +1,21 @@
+{
+  "name": "dp-mse-trainer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Training workspace of the dp_MSE documentation: fill limited patterns of the profile in a node graph.",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch --mode development"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.10.0",
+    "js-yaml": "^4.1.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.4"
+  }
+}

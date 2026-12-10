@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mkdocs",
+      "runtimeExecutable": "C:/Users/BorgeltH/AppData/Local/Temp/claude/s/503019195047/scratchpad/venv-win/Scripts/mkdocs.exe",
+      "runtimeArgs": ["serve", "-a", "127.0.0.1:8017", "--livereload"],
+      "port": 8017
+    }
+  ]
+}

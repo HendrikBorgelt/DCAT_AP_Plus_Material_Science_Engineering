@@ -1,0 +1,67 @@
+# Exercise 4 (processing module): a heat treatment that follows an existing SOP and
+# makes a new material state.
+id: processing-heat-treatment
+title: "A heat treatment: a new state of the wall"
+module: processing
+classes:
+  ManufacturingProcess:
+    slots: [id, title, type, started_at_time, ended_at_time, used_machine,
+            used_workpiece, generated_item, realized_plan]
+    show: [title, type, used_workpiece, realized_plan, generated_item]
+  HeatTreatmentProcedure:
+    slots: [id, title, based_on, furnace_atmosphere, treatment_segments]
+    show: [based_on]
+  HeatTreatmentSegment:
+    show: [segment_kind, target_temperature, holding_time]
+  Workpiece:
+    slots: [id, title, type, derived_from, was_generated_by]
+    show: [title, type, derived_from]
+  Machine:
+    slots: [id, title, type]
+    show: [title]
+start:
+  nodes:
+    - class: ManufacturingProcess
+checks:
+  - node: ManufacturingProcess
+    filled: [title, type]
+    label: "Give the step a title and pick its type (stress-relief annealing)"
+  - edge: [ManufacturingProcess, used_workpiece, Workpiece]
+    existing: true
+    label: "Pick the as-built wall 2026-001 from the registry (used_workpiece)"
+  - edge: [ManufacturingProcess, realized_plan, HeatTreatmentProcedure]
+    label: "Add the procedure as run (realized_plan)"
+  - edge: [HeatTreatmentProcedure, based_on, HeatTreatmentProcedure]
+    existing: true
+    label: "…based on an existing SOP: its segments come with it (based_on)"
+  - edge: [ManufacturingProcess, used_machine, Machine]
+    existing: true
+    label: "Pick the furnace from the registry (used_machine)"
+  - edge: [ManufacturingProcess, generated_item, Workpiece]
+    label: "A new state of the wall comes out (generated_item)"
+  - edge: [Workpiece, derived_from, Workpiece]
+    existing: true
+    label: "The new state is derived_from the as-built wall"
+solution:
+  - class: ManufacturingProcess
+    record:
+      id: ex:run/heat-treatment-2026-001
+      title: ["Stress relief of wall 2026-001"]
+      type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+      started_at_time: "2026-11-12T08:00:00+01:00"
+      ended_at_time: "2026-11-12T14:10:00+01:00"
+      used_machine: [ex:machine/furnace-01]
+      used_workpiece: [ex:workpiece/wall-2026-001]
+      realized_plan:
+        id: ex:run/heat-treatment-2026-001/plan
+        record_type: HeatTreatmentProcedure
+        title: "Stress relief as run"
+        based_on: ex:sop/stress-relief-600c-v2
+      generated_item: [ex:workpiece/wall-2026-001-sr]
+  - class: Workpiece
+    record:
+      id: ex:workpiece/wall-2026-001-sr
+      title: ["Wall 2026-001, stress-relieved"]
+      type: {id: ex:vocab/thin-wall, title: "wall"}
+      derived_from: ex:workpiece/wall-2026-001
+      was_generated_by: [ex:run/heat-treatment-2026-001]
