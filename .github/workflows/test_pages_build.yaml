@@ -60,6 +60,8 @@ jobs:
       - name: Build documentation
         run: |
           just gen-doc
+          # Class data for the training pages; fails on broken exercises
+          uv run python scripts/gen_trainer_schema.py
           uv run mkdocs build -d site
           touch site/.nojekyll
 

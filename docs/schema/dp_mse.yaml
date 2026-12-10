@@ -2238,8 +2238,9 @@ enums:
     name: EquipmentAttributeTypeEnum
     definition_uri: https://w3id.org/HendrikBorgelt/dp_MSE/EquipmentAttributeTypeEnum
     description: 'Types for the generic attributes of a Machine, Tool or IntegratedSensor
-      (technical data that describe the device, not a run). A generic attribute states
-      its type as `type: {id: dp_mse_vocab:<value>}`.'
+      and of their device configurations: technical data and set-up values of the
+      device, not settings of the process. A generic attribute states its type as
+      `type: {id: dp_mse_vocab:<value>}`.'
     from_schema: https://w3id.org/HendrikBorgelt/dp_MSE/core
     permissible_values:
       number_of_axes:
@@ -2878,6 +2879,27 @@ enums:
           ucum_code:
             tag: ucum_code
             value: /K
+      tool_overhang_length:
+        text: tool_overhang_length
+        description: Length by which a tool, such as a boring bar, projects from its
+          clamping. It governs the stiffness of the set-up, and with it vibration
+          and chatter.
+        meaning: dp_mse_vocab:tool_overhang_length
+        annotations:
+          group:
+            tag: group
+            value: DeviceConfiguration
+          value_range:
+            tag: value_range
+            value: Quantity
+          typical_unit:
+            tag: typical_unit
+            value: mm
+          ucum_code:
+            tag: ucum_code
+            value: mm
+        broad_mappings:
+        - pmd:PMD_0040001
   EventTypeEnum:
     name: EventTypeEnum
     definition_uri: https://w3id.org/HendrikBorgelt/dp_MSE/EventTypeEnum
@@ -7291,6 +7313,27 @@ enums:
           group:
             tag: group
             value: SpecimenPreparationProcedure
+          value_range:
+            tag: value_range
+            value: Quantity
+          typical_unit:
+            tag: typical_unit
+            value: mm
+          ucum_code:
+            tag: ucum_code
+            value: mm
+        broad_mappings:
+        - pmd:PMD_0040001
+      feed_per_revolution:
+        text: feed_per_revolution
+        description: Feed of the tool per revolution of the workpiece or the spindle
+          in a cutting step (turning, boring, drilling). For deep rolling, use the
+          named setting rolling_feed.
+        meaning: dp_mse_vocab:feed_per_revolution
+        annotations:
+          group:
+            tag: group
+            value: MachiningProcedure
           value_range:
             tag: value_range
             value: Quantity

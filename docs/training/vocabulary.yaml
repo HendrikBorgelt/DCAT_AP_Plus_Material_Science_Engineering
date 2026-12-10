@@ -1,0 +1,57 @@
+# Vocabulary of the training pages: what the drop-down lists of the workspace offer.
+#
+# Most of it is collected by scripts/gen_trainer_schema.py from the example records in
+# tests/data/valid/: the terms used per slot (type, investigated_property, ...), the
+# units used per quantity kind, and the usual quantity kind of each quantity slot. This
+# file adds symbols and labels of units, and terms the examples lack.
+
+# QUDT units: symbol, label and the quantity kinds they are offered for (in addition to
+# what the examples use them for)
+units:
+  unit:MilliM: {symbol: "mm", label: "millimetre", kinds: [Length, Diameter]}
+  unit:MicroM: {symbol: "µm", label: "micrometre", kinds: [Length, Diameter]}
+  unit:M: {symbol: "m", label: "metre", kinds: [Length]}
+  unit:DEG_C: {symbol: "°C", label: "degree Celsius", kinds: [Temperature]}
+  unit:K: {symbol: "K", label: "kelvin", kinds: [Temperature]}
+  unit:SEC: {symbol: "s", label: "second", kinds: [Time]}
+  unit:MIN: {symbol: "min", label: "minute", kinds: [Time]}
+  unit:HR: {symbol: "h", label: "hour", kinds: [Time]}
+  unit:HZ: {symbol: "Hz", label: "hertz", kinds: [Frequency]}
+  unit:KiloHZ: {symbol: "kHz", label: "kilohertz", kinds: [Frequency]}
+  unit:M-PER-MIN: {symbol: "m/min", label: "metre per minute", kinds: [Speed]}
+  unit:MilliM-PER-MIN:
+    {symbol: "mm/min", label: "millimetre per minute", kinds: [Speed]}
+  unit:MilliM-PER-SEC: {symbol: "mm/s", label: "millimetre per second", kinds: [Speed]}
+  unit:L-PER-MIN: {symbol: "L/min", label: "litre per minute", kinds: [VolumeFlowRate]}
+  unit:GM-PER-MIN: {symbol: "g/min", label: "gram per minute", kinds: [MassFlowRate]}
+  unit:N: {symbol: "N", label: "newton", kinds: [Force]}
+  unit:KiloN: {symbol: "kN", label: "kilonewton", kinds: [Force]}
+  unit:MegaPA: {symbol: "MPa", label: "megapascal", kinds: [Stress, Pressure]}
+  unit:V: {symbol: "V", label: "volt", kinds: [Voltage]}
+  unit:KiloV: {symbol: "kV", label: "kilovolt", kinds: [Voltage]}
+  unit:A: {symbol: "A", label: "ampere", kinds: [ElectricCurrent]}
+  unit:MilliA: {symbol: "mA", label: "milliampere", kinds: [ElectricCurrent]}
+  unit:W: {symbol: "W", label: "watt", kinds: [Power]}
+  unit:KiloW: {symbol: "kW", label: "kilowatt", kinds: [Power]}
+  unit:GM: {symbol: "g", label: "gram", kinds: [Mass]}
+  unit:KiloGM: {symbol: "kg", label: "kilogram", kinds: [Mass]}
+  unit:DEG: {symbol: "°", label: "degree (angle)", kinds: [Angle]}
+  unit:REV-PER-MIN:
+    {symbol: "rpm", label: "revolution per minute", kinds: [AngularVelocity]}
+  unit:PERCENT: {symbol: "%", label: "percent", kinds: [MassFraction, Dimensionless]}
+  unit:PPM:
+    {symbol: "ppm", label: "parts per million", kinds: [MassFraction, MoleFraction]}
+  unit:UNITLESS: {symbol: "", label: "unitless", kinds: [Dimensionless, Emissivity]}
+
+# Usual quantity kind of quantity slots that the example records do not use
+quantity_kinds:
+  wire_diameter: Diameter
+
+# Terms per slot that the example records do not use (id and title)
+terms:
+  investigated_property:
+    - {id: ex:vocab/surface-temperature, title: "surface temperature"}
+    - {id: ex:vocab/arc-voltage, title: "arc voltage"}
+    - {id: ex:vocab/welding-current, title: "welding current"}
+    - {id: ex:vocab/wire-feed-speed, title: "wire feed speed"}
+    - {id: dp_mse_vocab:temperature_field, title: "temperature field"}

@@ -1,0 +1,68 @@
+# Exercise 7 (simulation module): the dataset of a thermomechanical simulation.
+id: simulation-distortion
+title: "A simulation: distortion of a WAAM wall"
+module: simulation
+classes:
+  SimulationDataset:
+    slots: [id, title, description, is_about_activity, was_generated_by]
+    show: [title, description, is_about_activity, was_generated_by]
+  Simulation:
+    slots: [id, title, started_at_time, ended_at_time, realized_plan,
+            investigated_property]
+    show: [title, realized_plan, investigated_property]
+  SimulationProcedure:
+    slots: [id, title, based_on, model_kind, simulation_software, heat_source_model,
+            discretisation, time_step, boundary_conditions, model_calibrations]
+    show: [based_on, time_step]
+  ModelCalibration:
+    slots: [id, title, calibrated_model]
+    show: [title]
+  DEDDeposition:
+    slots: [id, title]
+    show: [title]
+start:
+  nodes:
+    - class: SimulationDataset
+checks:
+  - node: SimulationDataset
+    filled: [title, description]
+    label: "Give the dataset a title and a description"
+  - edge: [SimulationDataset, is_about_activity, DEDDeposition]
+    existing: true
+    label: "Pick the build of wall 2026-002 from the registry (is_about_activity)"
+  - edge: [SimulationDataset, was_generated_by, Simulation]
+    label: "Add the simulation run (was_generated_by)"
+  - edge: [Simulation, realized_plan, SimulationProcedure]
+    label: "Add the model as run (realized_plan)"
+  - edge: [SimulationProcedure, based_on, SimulationProcedure]
+    existing: true
+    label: "…based on the model template in the registry (based_on)"
+  - node: SimulationProcedure
+    filled: [based_on, time_step]
+    label: "State only what differs from the template: a time step of 0.1 s"
+  - node: Simulation
+    filled: [investigated_property]
+    label: "Pick the computed properties (investigated_property)"
+solution:
+  - class: SimulationDataset
+    record:
+      id: ex:dataset/wall-2026-002-distortion-sim
+      title: ["Simulated distortion of wall 2026-002"]
+      description:
+        - "Thermomechanical finite-element simulation of the deposition of wall
+          2026-002."
+      is_about_activity: [ex:run/waam-2026-002]
+      was_generated_by:
+        - id: ex:dataset/wall-2026-002-distortion-sim/activity
+          title: ["Thermomechanical simulation of wall 2026-002"]
+          started_at_time: "2026-12-05T14:00:00+01:00"
+          ended_at_time: "2026-12-05T21:20:00+01:00"
+          realized_plan:
+            id: ex:dataset/wall-2026-002-distortion-sim/activity/plan
+            title: "Thermomechanical FE model, as run"
+            based_on: ex:sop/waam-wall-tm-fe-v1
+            time_step:
+              - {value: 0.1, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+          investigated_property:
+            - {id: dp_mse_vocab:distortion, title: "distortion"}
+            - {id: dp_mse_vocab:residual_stress, title: "residual stress"}

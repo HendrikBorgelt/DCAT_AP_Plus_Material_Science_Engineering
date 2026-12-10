@@ -1,0 +1,63 @@
+# Exercise 3 (processing module): a heat-treatment SOP, written once as a template.
+id: processing-heat-treatment-sop
+title: "A heat-treatment SOP: the segments, written once"
+module: processing
+classes:
+  HeatTreatmentProcedure:
+    slots: [id, title, type, template_version, template_status, treatment_designation,
+            furnace_atmosphere, treatment_segments]
+    show: [title, type, template_version, template_status, treatment_segments]
+  HeatTreatmentSegment:
+    show: [segment_kind, target_temperature, holding_time]
+start:
+  nodes:
+    - class: HeatTreatmentProcedure
+checks:
+  - node: HeatTreatmentProcedure
+    filled: [title, type]
+    label: "Give the SOP a title and pick its type"
+  - node: HeatTreatmentProcedure
+    filled: [template_version, template_status]
+    label: "It is a template: version 1, status active"
+  - node: HeatTreatmentProcedure
+    filled: [furnace_atmosphere]
+    label: "The furnace runs under argon (furnace_atmosphere)"
+  - edge: [HeatTreatmentProcedure, treatment_segments, HeatTreatmentSegment]
+    label: "Describe the treatment as segments (treatment_segments)"
+  - node: HeatTreatmentSegment
+    values: {segment_kind: heating}
+    filled: [target_temperature]
+    label: "Heating to 650 °C"
+  - node: HeatTreatmentSegment
+    values: {segment_kind: holding}
+    filled: [target_temperature, holding_time]
+    label: "Holding at 650 °C for 1 h"
+  - node: HeatTreatmentSegment
+    values: {segment_kind: cooling}
+    filled: [cooling_medium]
+    label: "Cooling in the furnace"
+solution:
+  - class: HeatTreatmentProcedure
+    record:
+      id: ex:sop/stress-relief-650c-v1
+      title: "SOP stress relief 650 °C, 1 h"
+      type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+      template_version: "1"
+      template_status: active
+      furnace_atmosphere:
+        - value: "argon"
+      treatment_segments:
+        - segment_kind: heating
+          target_temperature:
+            - value: 650
+              unit: unit:DEG_C
+              has_quantity_type: quantitykind:Temperature
+        - segment_kind: holding
+          target_temperature:
+            - value: 650
+              unit: unit:DEG_C
+              has_quantity_type: quantitykind:Temperature
+          holding_time:
+            - {value: 1, unit: unit:HR, has_quantity_type: quantitykind:Time}
+        - segment_kind: cooling
+          cooling_medium: furnace

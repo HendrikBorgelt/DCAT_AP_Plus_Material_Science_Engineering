@@ -63,7 +63,12 @@ theme:
 # for adding extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
 extra_css:
   - stylesheets/extra.css
-extra_javascript: []
+  # Page layout around the training workspace (wide page, focus mode); docs/training/
+  - stylesheets/trainer-page.css
+extra_javascript:
+  # Small loader; it loads the workspace (docs/training/app/, built from trainer/) only on
+  # pages that contain one.
+  - js/trainer-loader.js
 
 plugins:
   - search
@@ -134,6 +139,17 @@ nav:
   - Working with data:
     - Records and queries: working-with-data/index.md
     - Use cases: working-with-data/use-cases.md
+  # Exercises in the graph workspace (trainer/); one pattern file per exercise in
+  # docs/training/patterns/, checked by scripts/gen_trainer_schema.py.
+  - Training:
+    - How it works: training/index.md
+    - 1 Registry records: training/core-registry.md
+    - 2 A WAAM build: training/deposition-waam-build.md
+    - 3 A heat-treatment SOP: training/processing-heat-treatment-sop.md
+    - 4 A heat treatment: training/processing-heat-treatment.md
+    - 5 Monitoring a build: training/monitoring-build-signals.md
+    - 6 A tensile test: training/characterization-tensile-test.md
+    - 7 A simulation: training/simulation-distortion.md
   - Contributing:
     - How to extend: how-to-extend.md
   - Schema: elements/index.md
