@@ -1,0 +1,86 @@
+# Exercise 2 (deposition module): one WAAM build, its plan as run and its set-up.
+id: deposition-waam-build
+title: "A WAAM build: the run, its plan and its set-up"
+module: deposition
+classes:
+  DEDDeposition:
+    slots: [id, title, type, started_at_time, ended_at_time, used_machine, used_tool,
+            used_material, realized_plan, uses_configuration, generated_item]
+    show: [title, type, used_machine, used_material, realized_plan]
+  WAAMProcedure:
+    slots: [id, title, based_on, number_of_layers, interpass_temperature, travel_speed,
+            wire_feed_speed]
+    show: [based_on, number_of_layers]
+  DeviceConfiguration:
+    slots: [id, title, based_on, configures]
+    show: [based_on, configures]
+  Machine:
+    slots: [id, title, type]
+    show: [title, type]
+  Material:
+    slots: [id, title, type]
+    show: [title, type]
+  Tool:
+    slots: [id, title, type]
+    show: [title, type]
+  Workpiece:
+    slots: [id, title, type]
+    show: [title, type]
+start:
+  nodes:
+    - class: DEDDeposition
+checks:
+  - node: DEDDeposition
+    filled: [title, type]
+    label: "Give the build a title and pick its type"
+  - edge: [DEDDeposition, used_machine, Machine]
+    existing: true
+    label: "Pick WAAM cell 1 from the registry (used_machine)"
+  - edge: [DEDDeposition, used_material, Material]
+    existing: true
+    label: "Pick the wire lot and the plate (used_material)"
+  - edge: [DEDDeposition, realized_plan, WAAMProcedure]
+    label: "Add the procedure as run (realized_plan, written in place)"
+  - edge: [WAAMProcedure, based_on, WAAMProcedure]
+    existing: true
+    label: "…based on the SOP in the registry (based_on)"
+  - node: WAAMProcedure
+    filled: [based_on, number_of_layers]
+    label: "State only what differs from the SOP: 44 layers"
+  - edge: [DEDDeposition, uses_configuration, DeviceConfiguration]
+    label: "Add the power-source set-up as run (uses_configuration)"
+  - edge: [DeviceConfiguration, based_on, DeviceConfiguration]
+    existing: true
+    label: "…based on the standard configuration (based_on)"
+  - node: Workpiece
+    filled: [title, type]
+    label: "Describe the new wall (generated_item): a new record"
+solution:
+  - class: DEDDeposition
+    record:
+      id: ex:run/waam-2026-004
+      title: ["Deposition of wall 2026-004"]
+      type:
+        id: ex:vocab/gmaw-waam
+        title: "GMAW-based wire arc additive manufacturing"
+      started_at_time: "2026-11-10T09:05:00+01:00"
+      ended_at_time: "2026-11-10T11:20:00+01:00"
+      used_machine: [ex:machine/waam-cell-01]
+      used_material: [ex:material/wire-er70s6-lot-4711, ex:material/plate-s235jr-0815]
+      realized_plan:
+        id: ex:run/waam-2026-004/plan
+        record_type: WAAMProcedure
+        title: "Procedure as run for waam-2026-004"
+        based_on: ex:sop/waam-er70s6-pulse-v2
+        number_of_layers: 44
+      uses_configuration:
+        - id: ex:run/waam-2026-004/config
+          title: "Power source set-up for run waam-2026-004"
+          based_on: ex:config/titan-xq-400-std
+          configures: ex:machine/ewm-titan-xq-400
+      generated_item: [ex:workpiece/wall-2026-004]
+  - class: Workpiece
+    record:
+      id: ex:workpiece/wall-2026-004
+      title: ["Wall 2026-004"]
+      type: {id: ex:vocab/thin-wall, title: "wall"}

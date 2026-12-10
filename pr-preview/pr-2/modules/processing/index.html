@@ -1,0 +1,3847 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/modules/processing/" rel="canonical"/>
+<link href="../deposition/" rel="prev"/>
+<link href="../monitoring/" rel="next"/>
+<link href="../../images/dp_mse-logo-light.svg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Processing - DCAT_AP_Plus_Material_Science_Engineering</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../stylesheets/extra.css" rel="stylesheet"/>
+<link href="../../stylesheets/trainer-page.css" rel="stylesheet"/>
+<link href="../../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../../css/pandas-dataframe.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#processing-module">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-header__button md-logo" data-md-component="logo" href="../.." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../../images/dp_mse-logo-dark.svg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            DCAT_AP_Plus_Material_Science_Engineering
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Processing
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="blue-grey" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="blue-grey" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../../images/dp_mse-logo-dark.svg"/>
+</a>
+    DCAT_AP_Plus_Material_Science_Engineering
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dp-mse-users/">
+<span class="md-ellipsis">
+    
+  
+    Intended users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Understanding the model
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the model
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../design-patterns/">
+<span class="md-ellipsis">
+    
+  
+    Design patterns
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../core/">
+<span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../deposition/">
+<span class="md-ellipsis">
+    
+  
+    Deposition
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#every-step-is-a-manufacturingprocess">
+<span class="md-ellipsis">
+      
+        Every step is a ManufacturingProcess
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heat-treatment-as-a-sequence-of-segments">
+<span class="md-ellipsis">
+      
+        Heat treatment as a sequence of segments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machining-grinding-and-their-tools">
+<span class="md-ellipsis">
+      
+        Machining, grinding and their tools
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#preparing-feedstock-and-specimens">
+<span class="md-ellipsis">
+      
+        Preparing feedstock and specimens
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#classes-at-a-glance">
+<span class="md-ellipsis">
+      
+        Classes at a glance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#plans-procedures-and-configurations">
+<span class="md-ellipsis">
+      
+        Plans: procedures and configurations
+      
+    </span>
+</a>
+<nav aria-label="Plans: procedures and configurations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#foamproductionprocedure">
+<span class="md-ellipsis">
+      
+        FoamProductionProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coextrusionprocedure">
+<span class="md-ellipsis">
+      
+        CoExtrusionProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hotformingprocedure">
+<span class="md-ellipsis">
+      
+        HotFormingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machiningprocedure">
+<span class="md-ellipsis">
+      
+        MachiningProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingprocedure">
+<span class="md-ellipsis">
+      
+        GrindingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#centrifugalcastingprocedure">
+<span class="md-ellipsis">
+      
+        CentrifugalCastingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#powdermetallurgyprocedure">
+<span class="md-ellipsis">
+      
+        PowderMetallurgyProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#surfacetreatmentprocedure">
+<span class="md-ellipsis">
+      
+        SurfaceTreatmentProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#feedstockpreparationprocedure">
+<span class="md-ellipsis">
+      
+        FeedstockPreparationProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#specimenpreparationprocedure">
+<span class="md-ellipsis">
+      
+        SpecimenPreparationProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heattreatmentprocedure">
+<span class="md-ellipsis">
+      
+        HeatTreatmentProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debindingsinteringprocedure">
+<span class="md-ellipsis">
+      
+        DebindingSinteringProcedure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#equipment-materials-and-parts">
+<span class="md-ellipsis">
+      
+        Equipment, materials and parts
+      
+    </span>
+</a>
+<nav aria-label="Equipment, materials and parts" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cuttingtool">
+<span class="md-ellipsis">
+      
+        CuttingTool
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parts-of-records">
+<span class="md-ellipsis">
+      
+        Parts of records
+      
+    </span>
+</a>
+<nav aria-label="Parts of records" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingwheel">
+<span class="md-ellipsis">
+      
+        GrindingWheel
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dressingspecification">
+<span class="md-ellipsis">
+      
+        DressingSpecification
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#casehardeningspecification">
+<span class="md-ellipsis">
+      
+        CaseHardeningSpecification
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heattreatmentsegment">
+<span class="md-ellipsis">
+      
+        HeatTreatmentSegment
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vocabularies">
+<span class="md-ellipsis">
+      
+        Vocabularies
+      
+    </span>
+</a>
+<nav aria-label="Vocabularies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#billetpreparationenum">
+<span class="md-ellipsis">
+      
+        BilletPreparationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#casehardeningvariantenum">
+<span class="md-ellipsis">
+      
+        CaseHardeningVariantEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#castingorientationenum">
+<span class="md-ellipsis">
+      
+        CastingOrientationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coextrusionvariantenum">
+<span class="md-ellipsis">
+      
+        CoExtrusionVariantEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#consolidationenum">
+<span class="md-ellipsis">
+      
+        ConsolidationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coolingmediumenum">
+<span class="md-ellipsis">
+      
+        CoolingMediumEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debindingmethodenum">
+<span class="md-ellipsis">
+      
+        DebindingMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#extractionmethodenum">
+<span class="md-ellipsis">
+      
+        ExtractionMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#facesheetbondingenum">
+<span class="md-ellipsis">
+      
+        FaceSheetBondingEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#formingkindenum">
+<span class="md-ellipsis">
+      
+        FormingKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingkinematicsenum">
+<span class="md-ellipsis">
+      
+        GrindingKinematicsEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingvariantenum">
+<span class="md-ellipsis">
+      
+        GrindingVariantEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heatingmethodenum">
+<span class="md-ellipsis">
+      
+        HeatingMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layerprocessenum">
+<span class="md-ellipsis">
+      
+        LayerProcessEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machiningkindenum">
+<span class="md-ellipsis">
+      
+        MachiningKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mountingenum">
+<span class="md-ellipsis">
+      
+        MountingEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#preparationkindenum">
+<span class="md-ellipsis">
+      
+        PreparationKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processingattributetypeenum">
+<span class="md-ellipsis">
+      
+        ProcessingAttributeTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#segmentkindenum">
+<span class="md-ellipsis">
+      
+        SegmentKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#surfacetreatmentenum">
+<span class="md-ellipsis">
+      
+        SurfaceTreatmentEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#treatmentloadenum">
+<span class="md-ellipsis">
+      
+        TreatmentLoadEnum
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../monitoring/">
+<span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../characterization/">
+<span class="md-ellipsis">
+    
+  
+    Characterization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../simulation/">
+<span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Working with data
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Working with data
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../working-with-data/">
+<span class="md-ellipsis">
+    
+  
+    Records and queries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../working-with-data/use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Training
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Training
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/">
+<span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/core-registry/">
+<span class="md-ellipsis">
+    
+  
+    1 Registry records
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/deposition-waam-build/">
+<span class="md-ellipsis">
+    
+  
+    2 A WAAM build
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/processing-heat-treatment-sop/">
+<span class="md-ellipsis">
+    
+  
+    3 A heat-treatment SOP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/processing-heat-treatment/">
+<span class="md-ellipsis">
+    
+  
+    4 A heat treatment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/monitoring-build-signals/">
+<span class="md-ellipsis">
+    
+  
+    5 Monitoring a build
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/characterization-tensile-test/">
+<span class="md-ellipsis">
+    
+  
+    6 A tensile test
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../training/simulation-distortion/">
+<span class="md-ellipsis">
+    
+  
+    7 A simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how-to-extend/">
+<span class="md-ellipsis">
+    
+  
+    How to extend
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../elements/">
+<span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#every-step-is-a-manufacturingprocess">
+<span class="md-ellipsis">
+      
+        Every step is a ManufacturingProcess
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heat-treatment-as-a-sequence-of-segments">
+<span class="md-ellipsis">
+      
+        Heat treatment as a sequence of segments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machining-grinding-and-their-tools">
+<span class="md-ellipsis">
+      
+        Machining, grinding and their tools
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#preparing-feedstock-and-specimens">
+<span class="md-ellipsis">
+      
+        Preparing feedstock and specimens
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#classes-at-a-glance">
+<span class="md-ellipsis">
+      
+        Classes at a glance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#plans-procedures-and-configurations">
+<span class="md-ellipsis">
+      
+        Plans: procedures and configurations
+      
+    </span>
+</a>
+<nav aria-label="Plans: procedures and configurations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#foamproductionprocedure">
+<span class="md-ellipsis">
+      
+        FoamProductionProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coextrusionprocedure">
+<span class="md-ellipsis">
+      
+        CoExtrusionProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hotformingprocedure">
+<span class="md-ellipsis">
+      
+        HotFormingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machiningprocedure">
+<span class="md-ellipsis">
+      
+        MachiningProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingprocedure">
+<span class="md-ellipsis">
+      
+        GrindingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#centrifugalcastingprocedure">
+<span class="md-ellipsis">
+      
+        CentrifugalCastingProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#powdermetallurgyprocedure">
+<span class="md-ellipsis">
+      
+        PowderMetallurgyProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#surfacetreatmentprocedure">
+<span class="md-ellipsis">
+      
+        SurfaceTreatmentProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#feedstockpreparationprocedure">
+<span class="md-ellipsis">
+      
+        FeedstockPreparationProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#specimenpreparationprocedure">
+<span class="md-ellipsis">
+      
+        SpecimenPreparationProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heattreatmentprocedure">
+<span class="md-ellipsis">
+      
+        HeatTreatmentProcedure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debindingsinteringprocedure">
+<span class="md-ellipsis">
+      
+        DebindingSinteringProcedure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#equipment-materials-and-parts">
+<span class="md-ellipsis">
+      
+        Equipment, materials and parts
+      
+    </span>
+</a>
+<nav aria-label="Equipment, materials and parts" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cuttingtool">
+<span class="md-ellipsis">
+      
+        CuttingTool
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#parts-of-records">
+<span class="md-ellipsis">
+      
+        Parts of records
+      
+    </span>
+</a>
+<nav aria-label="Parts of records" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingwheel">
+<span class="md-ellipsis">
+      
+        GrindingWheel
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dressingspecification">
+<span class="md-ellipsis">
+      
+        DressingSpecification
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#casehardeningspecification">
+<span class="md-ellipsis">
+      
+        CaseHardeningSpecification
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heattreatmentsegment">
+<span class="md-ellipsis">
+      
+        HeatTreatmentSegment
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vocabularies">
+<span class="md-ellipsis">
+      
+        Vocabularies
+      
+    </span>
+</a>
+<nav aria-label="Vocabularies" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#billetpreparationenum">
+<span class="md-ellipsis">
+      
+        BilletPreparationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#casehardeningvariantenum">
+<span class="md-ellipsis">
+      
+        CaseHardeningVariantEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#castingorientationenum">
+<span class="md-ellipsis">
+      
+        CastingOrientationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coextrusionvariantenum">
+<span class="md-ellipsis">
+      
+        CoExtrusionVariantEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#consolidationenum">
+<span class="md-ellipsis">
+      
+        ConsolidationEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coolingmediumenum">
+<span class="md-ellipsis">
+      
+        CoolingMediumEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debindingmethodenum">
+<span class="md-ellipsis">
+      
+        DebindingMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#extractionmethodenum">
+<span class="md-ellipsis">
+      
+        ExtractionMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#facesheetbondingenum">
+<span class="md-ellipsis">
+      
+        FaceSheetBondingEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#formingkindenum">
+<span class="md-ellipsis">
+      
+        FormingKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingkinematicsenum">
+<span class="md-ellipsis">
+      
+        GrindingKinematicsEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#grindingvariantenum">
+<span class="md-ellipsis">
+      
+        GrindingVariantEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#heatingmethodenum">
+<span class="md-ellipsis">
+      
+        HeatingMethodEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layerprocessenum">
+<span class="md-ellipsis">
+      
+        LayerProcessEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#machiningkindenum">
+<span class="md-ellipsis">
+      
+        MachiningKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mountingenum">
+<span class="md-ellipsis">
+      
+        MountingEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#preparationkindenum">
+<span class="md-ellipsis">
+      
+        PreparationKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#processingattributetypeenum">
+<span class="md-ellipsis">
+      
+        ProcessingAttributeTypeEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#segmentkindenum">
+<span class="md-ellipsis">
+      
+        SegmentKindEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#surfacetreatmentenum">
+<span class="md-ellipsis">
+      
+        SurfaceTreatmentEnum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#treatmentloadenum">
+<span class="md-ellipsis">
+      
+        TreatmentLoadEnum
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="processing-module">Processing module</h1>
+<p>The processing module holds the plans of the other steps of a process chain, before and after deposition:</p>
+<ul>
+<li>heat treatment, including case hardening, debinding and sintering;</li>
+<li>machining and grinding, with cutting tools, grinding wheels and dressing;</li>
+<li>hot forming and co-extrusion, centrifugal casting, powder metallurgy and foam production;</li>
+<li>surface treatment: peening, deep rolling, texturing, grinding variants, coating;</li>
+<li>feedstock preparation (blending, milling, sieving, drying) and specimen preparation (extraction, grinding and polishing, mounting, etching).</li>
+</ul>
+<p>Schema file: <code>src/dp_mse/schema/dp_mse_processing.yaml</code>.</p>
+<h2 id="every-step-is-a-manufacturingprocess">Every step is a ManufacturingProcess</h2>
+<p>The module defines <strong>procedures, not activities</strong>. A heat treatment, a milling operation or the cutting of specimens is recorded as a <a href="../core/#manufacturingprocess"><code>ManufacturingProcess</code></a>. Its <code>realized_plan</code> is a run node of the matching procedure, with <code>record_type</code> naming the class (<a href="../../design-patterns/#pattern-1-the-process-step">pattern 1</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/heat-treatment-2026-002</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Stress</span><span class="nv"> </span><span class="s">relief</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">2026-002"</span><span class="p p-Indicator">]</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/stress-relief-annealing</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"stress</span><span class="nv"> </span><span class="s">relief</span><span class="nv"> </span><span class="s">annealing"</span><span class="p p-Indicator">}</span>
+<span class="nt">used_workpiece</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">workpiece/wall-2026-002</span><span class="p p-Indicator">]</span>
+<span class="nt">generated_item</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">workpiece/wall-2026-002-sr</span><span class="p p-Indicator">]</span>
+<span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HeatTreatmentProcedure</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/heat-treatment-2026-002/procedure</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Stress</span><span class="nv"> </span><span class="s">relief</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">run"</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/stress-relief-600c-v1</span>
+</code></pre></div>
+<p>Most of these steps change the material, so they generate a <strong>new workpiece record</strong> <code>derived_from</code> the one they used (<a href="../../design-patterns/#pattern-4-process-chains-and-material-states">pattern 4</a>).</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class Procedure
+  class HeatTreatmentProcedure
+  class DebindingSinteringProcedure
+  class HeatTreatmentSegment
+  class CaseHardeningSpecification
+  class MachiningProcedure
+  class GrindingProcedure
+  class GrindingWheel
+  class DressingSpecification
+  class Tool
+  class CuttingTool
+  class SurfaceTreatmentProcedure
+  class SpecimenPreparationProcedure
+  class FeedstockPreparationProcedure
+
+  Procedure &lt;|-- HeatTreatmentProcedure
+  HeatTreatmentProcedure &lt;|-- DebindingSinteringProcedure
+  HeatTreatmentProcedure *-- "*" HeatTreatmentSegment : treatment_segments
+  HeatTreatmentProcedure *-- "0..1" CaseHardeningSpecification : case_hardening
+  Procedure &lt;|-- MachiningProcedure
+  Procedure &lt;|-- GrindingProcedure
+  GrindingProcedure *-- "0..1" GrindingWheel : grinding_wheel
+  GrindingProcedure *-- "0..1" DressingSpecification : dressing
+  Tool &lt;|-- CuttingTool
+  Procedure &lt;|-- SurfaceTreatmentProcedure
+  Procedure &lt;|-- SpecimenPreparationProcedure
+  Procedure &lt;|-- FeedstockPreparationProcedure</code></pre>
+<p>The other procedures are not drawn: hot forming, co-extrusion, centrifugal casting, powder metallurgy and foam production. They are flat classes <code>is_a Procedure</code> with their own settings.</p>
+<h2 id="heat-treatment-as-a-sequence-of-segments">Heat treatment as a sequence of segments</h2>
+<p>A heat treatment is an <strong>ordered list</strong> of <code>HeatTreatmentSegment</code> entries, and the order of the list is the order of the treatment. Each segment has:</p>
+<ul>
+<li>a kind (<code>heating</code>, <code>holding</code>, <code>cooling</code>, <code>quenching</code>);</li>
+<li>a target temperature, a rate, a holding time and a cooling medium.</li>
+</ul>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/HeatTreatmentProcedure-001.yaml"><code>HeatTreatmentProcedure-001.yaml</code></a> shows solution annealing and ageing of 17-4PH (H900) in six segments. The procedure also records:</p>
+<ul>
+<li><code>treatment_designation</code>, e.g. "H900";</li>
+<li><code>furnace_atmosphere</code>;</li>
+<li><code>treatment_load</code>: whether the whole part, a section or individual specimens were treated. This decides which record gets the new state;</li>
+<li>for case hardening, <code>case_hardening</code>: the specified outcome (variant, case depth with its threshold hardness, target surface hardness). The time-temperature schedule stays in the segments.</li>
+</ul>
+<p><code>DebindingSinteringProcedure</code> is a heat treatment with a debinding stage first: method, atmosphere, temperature and expected shrinkage.</p>
+<h2 id="machining-grinding-and-their-tools">Machining, grinding and their tools</h2>
+<p><code>MachiningProcedure</code> names the <code>machining_kind</code> (face milling, slot milling, turning, hard turning, skive hobbing, weld re-contouring, …). It records how the part was held (<code>fixturing</code>), how it was re-located after deposition (<code>relocation_method</code>) and its temperature at the start. The <strong>cutting parameters</strong> are generic attributes typed from <a href="#processingattributetypeenum">ProcessingAttributeTypeEnum</a>: <code>cutting_speed</code>, <code>feed_per_tooth</code>, <code>feed_per_revolution</code>, <code>depth_of_cut</code>, <code>width_of_cut</code>, <code>milling_mode</code>, <code>coolant_type</code>. They are therefore matched by type when a run changes them (<a href="../../design-patterns/#pattern-5-named-settings-and-generic-attributes">pattern 5</a>).</p>
+<p>The <strong>cutting tool</strong> is not part of the procedure. It is a registry record, <code>CuttingTool</code> (a <code>Tool</code>), and the machining step references it with <code>used_tool</code>. It describes:</p>
+<ul>
+<li>the tool kind, diameter and number of cutting edges;</li>
+<li>the cutting material and coating;</li>
+<li>the measured edge radius and the geometry model;</li>
+<li>the tool's state at the start (new, reground, used);</li>
+<li>the exchange rule and the bending stiffness.</li>
+</ul>
+<p><code>GrindingProcedure</code> holds the grinding kinematics, the coolant supply and two parts of its own:</p>
+<ul>
+<li>the <code>GrindingWheel</code>: abrasive, grain size, concentration, bond, shape and dimensions;</li>
+<li>the <code>DressingSpecification</code>: dressing tool, depth, feed, speed and interval.</li>
+</ul>
+<h2 id="preparing-feedstock-and-specimens">Preparing feedstock and specimens</h2>
+<ul>
+<li><strong><code>FeedstockPreparationProcedure</code></strong> blends, mills, sieves or dries powders. <code>blend_verification</code> points to the activity that checked the result, e.g. a composition analysis.</li>
+<li><strong><code>SpecimenPreparationProcedure</code></strong> covers how specimens and sections are made:<ul>
+<li>extraction method and material removed;</li>
+<li>grinding and polishing sequence;</li>
+<li>mounting;</li>
+<li>etchant and etching time, or electrolytic voltage.</li>
+</ul>
+</li>
+</ul>
+<p>Where and in which orientation a specimen was taken is recorded on the <a href="../core/#specimen"><code>Specimen</code></a> itself.</p>
+<hr/>
+<div class="admonition abstract">
+<p class="admonition-title">Reference</p>
+<p>Everything below is generated from the schema: the classes of this module, grouped by kind, then its vocabularies. To change it, edit the schema and run <code>just gen-module-docs</code>.</p>
+</div>
+<!-- BEGIN GENERATED REFERENCE -->
+<!-- Generated by scripts/gen_module_docs.py from the schema and tests/data/valid/. Edit the schema, not this block. -->
+<h2 id="classes-at-a-glance">Classes at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Kind</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#foamproductionprocedure">FoamProductionProcedure</a></td>
+<td>plan</td>
+<td>Plan of foam production by powder compact foaming or melt routes.</td>
+</tr>
+<tr>
+<td><a href="#coextrusionprocedure">CoExtrusionProcedure</a></td>
+<td>plan</td>
+<td>Plan of a co-extrusion of a hybrid profile.</td>
+</tr>
+<tr>
+<td><a href="#hotformingprocedure">HotFormingProcedure</a></td>
+<td>plan</td>
+<td>Plan of a hot-forming step in a hybrid process chain (die forging, cross-wedge rolling, extrusion).</td>
+</tr>
+<tr>
+<td><a href="#machiningprocedure">MachiningProcedure</a></td>
+<td>plan</td>
+<td>Plan of a milling, turning or re-contouring step inside a build or a process chain.</td>
+</tr>
+<tr>
+<td><a href="#grindingprocedure">GrindingProcedure</a></td>
+<td>plan</td>
+<td>Plan of a grinding step or grinding test.</td>
+</tr>
+<tr>
+<td><a href="#centrifugalcastingprocedure">CentrifugalCastingProcedure</a></td>
+<td>plan</td>
+<td>Plan of centrifugal casting of a graded composite.</td>
+</tr>
+<tr>
+<td><a href="#powdermetallurgyprocedure">PowderMetallurgyProcedure</a></td>
+<td>plan</td>
+<td>Plan of a powder-metallurgy route (pressing and sintering, spark plasma sintering, oil impregnation).</td>
+</tr>
+<tr>
+<td><a href="#surfacetreatmentprocedure">SurfaceTreatmentProcedure</a></td>
+<td>plan</td>
+<td>Plan of a surface treatment of a functional surface (shot peening, micro peening, deep rolling, microtexturing, finishing to a target roughness, thin coatings).</td>
+</tr>
+<tr>
+<td><a href="#feedstockpreparationprocedure">FeedstockPreparationProcedure</a></td>
+<td>plan</td>
+<td>Plan of a feedstock preparation step — blending, milling, sieving, drying or baking — that produces a new material lot.</td>
+</tr>
+<tr>
+<td><a href="#specimenpreparationprocedure">SpecimenPreparationProcedure</a></td>
+<td>plan</td>
+<td>Plan of specimen extraction, machining and metallographic preparation.</td>
+</tr>
+<tr>
+<td><a href="#heattreatmentprocedure">HeatTreatmentProcedure</a></td>
+<td>plan</td>
+<td>Plan of a heat treatment as an ordered list of segments, aligned with the recipes of the PMDco heat-treatment ontology (HTO).</td>
+</tr>
+<tr>
+<td><a href="#debindingsinteringprocedure">DebindingSinteringProcedure</a></td>
+<td>plan</td>
+<td>Plan of the debinding and sintering steps of sinter-based AM (metal FFF, binder jetting).</td>
+</tr>
+<tr>
+<td><a href="#cuttingtool">CuttingTool</a></td>
+<td>registry record</td>
+<td>A cutting tool in the tool list.</td>
+</tr>
+<tr>
+<td><a href="#grindingwheel">GrindingWheel</a></td>
+<td>part of a record</td>
+<td>Inlined specification of a grinding wheel, as given by the wheel designation.</td>
+</tr>
+<tr>
+<td><a href="#dressingspecification">DressingSpecification</a></td>
+<td>part of a record</td>
+<td>Inlined record of how the wheel was trued and dressed.</td>
+</tr>
+<tr>
+<td><a href="#casehardeningspecification">CaseHardeningSpecification</a></td>
+<td>part of a record</td>
+<td>Specification of a case-hardening treatment inlined in a HeatTreatmentProcedure; the time–temperature schedule stays in the heat-treatment segments.</td>
+</tr>
+<tr>
+<td><a href="#heattreatmentsegment">HeatTreatmentSegment</a></td>
+<td>part of a record</td>
+<td>One segment of a heat-treatment recipe.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to read the tables:</strong>
+- <em>Card.</em> <code>0..1</code> = optional, one value; <code>0..*</code> = optional, a list; <code>1</code> = required; <em>rec.</em> = recommended.
+- <em>Range</em> (ref.) = give the IRI of a record kept elsewhere (usually the registry); (inlined) = write the record in place. <em>values:</em> names the vocabulary of a term slot.
+- <em>Unit</em> is the typical unit (UCUM code) as a hint for forms; every value states its own unit (QUDT) in the record.
+- <em>(narrowed)</em> marks an inherited slot whose range or cardinality the class restricts.</p>
+<h2 id="plans-procedures-and-configurations">Plans: procedures and configurations</h2>
+<p>Templates (standard procedures, standard configurations) and the run nodes based on them.</p>
+<h3 id="foamproductionprocedure">FoamProductionProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/FoamProductionProcedure/">schema reference</a></p>
+<p>Plan of foam production by powder compact foaming or melt routes.</p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>precursor_consolidation</code></td>
+<td><a href="#consolidationenum">ConsolidationEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the foamable precursor was consolidated (cold isostatic pressing, extrusion, hot pressing, powder rolling).</td>
+</tr>
+<tr>
+<td><code>precursor_relative_density</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Relative density of the consolidated precursor.<br/><small>Mappings: broad <code>pmd:PMD_0000597</code></small></td>
+</tr>
+<tr>
+<td><code>blowing_agent</code></td>
+<td><a href="../core/#material">Material</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The blowing agent lot (e.g. TiH₂), with its pre-treatment.<br/><small>Mappings: broad <code>obo:OBI_0000293</code></small></td>
+</tr>
+<tr>
+<td><code>blowing_agent_content</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Content of blowing agent in the precursor.<br/><small>Mappings: broad <code>pmd:PMD_0020102</code></small></td>
+</tr>
+<tr>
+<td><code>foaming_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Furnace or melt temperature during foaming.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>foaming_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Time the precursor is held at foaming temperature.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>face_sheet_bonding</code></td>
+<td><a href="#facesheetbondingenum">FaceSheetBondingEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How face sheets are joined to the foam core (co-extrusion, roll cladding, adhesive, in-situ foaming).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#foamproductionprocedure">FoamProductionProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#foamproductionprocedure">FoamProductionProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="coextrusionprocedure">CoExtrusionProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/CoExtrusionProcedure/">schema reference</a></p>
+<p>Plan of a co-extrusion of a hybrid profile.</p>
+<p><small>Mappings: broad <code>pmd:PMD_0000646</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coextrusion_variant</code></td>
+<td><a href="#coextrusionvariantenum">CoExtrusionVariantEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Variant of the process (direct co-extrusion of a composite billet, lateral angular co-extrusion with fed reinforcement).</td>
+</tr>
+<tr>
+<td><code>billet_preparation</code></td>
+<td><a href="#billetpreparationenum">BilletPreparationEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the composite billet was made (matrix cast around an insert, core inserted into a drilled billet, separate feeding).</td>
+</tr>
+<tr>
+<td><code>billet_preheat_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature to which the billet is preheated, with the holding time in billet_preheat_time.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>billet_preheat_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>h</code></td>
+<td>Holding time of the billet at preheat temperature.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>tool_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of the die or forming tool at the start of the process.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>container_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of the extrusion container.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>ram_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm/s</code></td>
+<td>Ram speed of the press; a schedule when it changes during the stroke.<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>extrusion_ratio</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Ratio of container to profile cross-section (value role derived, with the diameters used).</td>
+</tr>
+<tr>
+<td><code>reinforcement_content</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Volume fraction of the reinforcing element in the compound profile.<br/><small>Mappings: close <code>pmd:PMD_0020104</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#coextrusionprocedure">CoExtrusionProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#coextrusionprocedure">CoExtrusionProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hotformingprocedure">HotFormingProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/HotFormingProcedure/">schema reference</a></p>
+<p>Plan of a hot-forming step in a hybrid process chain (die forging, cross-wedge rolling, extrusion).</p>
+<p><small>Mappings: close <code>pmd:PMD_0000646</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forming_kind</code></td>
+<td><a href="#formingkindenum">FormingKindEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Kind of forming step (die forging, cross-wedge rolling, extrusion, rolling).</td>
+</tr>
+<tr>
+<td><code>workpiece_heating_method</code></td>
+<td><a href="#heatingmethodenum">HeatingMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the workpiece is heated before forming (induction, furnace, conduction).</td>
+</tr>
+<tr>
+<td><code>forming_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Workpiece temperature at the start of forming (per material when a gradient is set).<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>maximum_forming_force</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>kN</code></td>
+<td>Maximum force reached during forming (value role measured) or the press capacity used.<br/><small>Mappings: broad <code>pmd:PMD_0020200</code></small></td>
+</tr>
+<tr>
+<td><code>transfer_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Time between leaving the heating or forming step and the next step (e.g. quench), during which the material cools or recrystallises.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#hotformingprocedure">HotFormingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#hotformingprocedure">HotFormingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="machiningprocedure">MachiningProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/MachiningProcedure/">schema reference</a></p>
+<p>Plan of a milling, turning or re-contouring step inside a build or a process chain. Cutting parameters reuse cutting_speed, feed_per_tooth, depth_of_cut, width_of_cut, milling_mode and cutting_tool; clamping reuses fixturing.</p>
+<p><small>Mappings: close <code>pmd:PMD_0000822</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>machining_kind</code></td>
+<td><a href="#machiningkindenum">MachiningKindEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Kind of machining (face, slot, side or ball-end milling; turning, hard turning, cryogenic turning; skive hobbing; re-contouring of welds).</td>
+</tr>
+<tr>
+<td><code>relocation_method</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the part frame is found again after re-clamping (location pins, touch probe, face-milling a reference surface).</td>
+</tr>
+<tr>
+<td><code>workpiece_temperature_at_start</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of the part when a machining step starts inside a hybrid build, with the waiting time since the last deposition.<br/><small>Mappings: broad <code>pmd:PMD_0000967</code></small></td>
+</tr>
+<tr>
+<td><code>fixturing</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>How the substrate is clamped or fixed (clamps and their positions, jig, isolation, cooled fixture).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#machiningprocedure">MachiningProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#machiningprocedure">MachiningProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>MachiningProcedure-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/MachiningProcedure-001.yaml"><code>tests/data/valid/MachiningProcedure-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Face milling of a deposited wall to its final height. The cutting parameters have no named</span>
+<span class="c1"># slots: they are generic attributes typed from the processing vocabulary (dp_mse_vocab). The</span>
+<span class="c1"># cutting tool is referenced by the machining step (used_tool), not by the procedure.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/face-milling-wall-v1</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Face</span><span class="nv"> </span><span class="s">milling</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">deposited</span><span class="nv"> </span><span class="s">walls</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">final</span><span class="nv"> </span><span class="s">height"</span>
+<span class="nt">template_version</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="nt">template_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="nt">machining_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">face_milling</span>
+<span class="nt">fixturing</span><span class="p">:</span><span class="w"> </span><span class="s">"substrate</span><span class="nv"> </span><span class="s">plate</span><span class="nv"> </span><span class="s">clamped</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">vice,</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">vertical"</span>
+<span class="nt">relocation_method</span><span class="p">:</span><span class="w"> </span><span class="s">"touch</span><span class="nv"> </span><span class="s">probe</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">reference</span><span class="nv"> </span><span class="s">faces</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">substrate</span><span class="nv"> </span><span class="s">plate"</span>
+<span class="nt">has_quantitative_attribute</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"cutting</span><span class="nv"> </span><span class="s">speed"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">cutting_speed</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"cutting</span><span class="nv"> </span><span class="s">speed"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">180</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unit:M-PER-MIN</span>
+<span class="w">    </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quantitykind:Speed</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"feed</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">tooth"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">feed_per_tooth</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"feed</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">tooth"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.08</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unit:MilliM</span>
+<span class="w">    </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quantitykind:Length</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"depth</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">cut"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">depth_of_cut</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"depth</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">cut"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unit:MilliM</span>
+<span class="w">    </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quantitykind:Length</span>
+<span class="nt">has_qualitative_attribute</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"coolant"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">coolant_type</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"coolant</span><span class="nv"> </span><span class="s">type"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"minimum</span><span class="nv"> </span><span class="s">quantity</span><span class="nv"> </span><span class="s">lubrication"</span>
+</code></pre></div>
+</details>
+<p>Also used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/Registry-uc2-lathe-boring-bar.yaml"><code>Registry-uc2-lathe-boring-bar.yaml</code></a>.</p>
+<h3 id="grindingprocedure">GrindingProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/GrindingProcedure/">schema reference</a></p>
+<p>Plan of a grinding step or grinding test. Wheel speed reuses cutting_speed and depth of cut reuses depth_of_cut.</p>
+<p><small>Mappings: close <code>pmd:PMD_0000823</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  Procedure &lt;|-- GrindingProcedure
+  GrindingProcedure *-- "0..1" GrindingWheel : grinding_wheel
+  GrindingProcedure *-- "0..1" DressingSpecification : dressing</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grinding_kinematics</code></td>
+<td><a href="#grindingkinematicsenum">GrindingKinematicsEnum</a></td>
+<td>0..*</td>
+<td></td>
+<td>Kinematics of grinding (pendulum or creep-feed; surface, cylindrical, infeed or plunge; up or down grinding).</td>
+</tr>
+<tr>
+<td><code>grinding_wheel</code></td>
+<td><a href="#grindingwheel">GrindingWheel</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The grinding wheel used, with its specification.<br/><small>Mappings: related <code>pmd:PMD_0001998</code></small></td>
+</tr>
+<tr>
+<td><code>coolant_nozzles</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number, kind and position of the coolant nozzles.</td>
+</tr>
+<tr>
+<td><code>coolant_flow_rate</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>L/min</code></td>
+<td>Volume flow of coolant, per nozzle or in total.<br/><small>Mappings: close <code>pmd:PMD_0020226</code></small></td>
+</tr>
+<tr>
+<td><code>coolant_jet_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>m/s</code></td>
+<td>Speed of the coolant jet at the nozzle exit.<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>dressing</code></td>
+<td><a href="#dressingspecification">DressingSpecification</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Truing and dressing of the wheel before or during the step.</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#grindingprocedure">GrindingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#grindingprocedure">GrindingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="centrifugalcastingprocedure">CentrifugalCastingProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/CentrifugalCastingProcedure/">schema reference</a></p>
+<p>Plan of centrifugal casting of a graded composite. Reinforcement particles are a Material lot (particle_size_range, mixing_ratio).</p>
+<p><small>Mappings: broad <code>pmd:PMD_0000906</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>casting_orientation</code></td>
+<td><a href="#castingorientationenum">CastingOrientationEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Axis of mould rotation (horizontal or vertical).</td>
+</tr>
+<tr>
+<td><code>mould_rotation_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>{rev}/min</code></td>
+<td>Rotational speed of the mould (or the resulting G factor).<br/><small>Mappings: broad <code>pmd:PMD_0025007</code></small></td>
+</tr>
+<tr>
+<td><code>pouring_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of the melt when poured.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>mould_preheat_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of the mould before pouring.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>pouring_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Duration of pouring (or pouring rate).<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>melt_treatment</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Melt preparation before casting (flux cover, degassing agent, stirring time and speed).</td>
+</tr>
+<tr>
+<td><code>mixing_ratio</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Share of each constituent in a blend.<br/><small>Mappings: broad <code>pmd:PMD_0020102</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#centrifugalcastingprocedure">CentrifugalCastingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#centrifugalcastingprocedure">CentrifugalCastingProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="powdermetallurgyprocedure">PowderMetallurgyProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/PowderMetallurgyProcedure/">schema reference</a></p>
+<p>Plan of a powder-metallurgy route (pressing and sintering, spark plasma sintering, oil impregnation). Compaction pressure and furnace atmosphere reuse existing terms.</p>
+<p><small>Mappings: close <code>pmd:PMD_0000934</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>powder_grade</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Trade or standard designation of the PM powder or material (e.g. a pre-alloyed grade, Sint-D31 per DIN 30910-4), with admixed elements.</td>
+</tr>
+<tr>
+<td><code>sintered_density</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>g/cm3</code></td>
+<td>Density reached after sintering; the controlled variable of a PM route (value role nominal as specified, or measured).<br/><small>Mappings: close <code>pmd:PMD_0000597</code></small></td>
+</tr>
+<tr>
+<td><code>sintering_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Target temperature of sintering.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>sintering_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>min</code></td>
+<td>Holding time at sintering temperature.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>sintering_pressure</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>MPa</code></td>
+<td>Pressure applied during pressure-assisted sintering (spark plasma sintering, hot pressing).<br/><small>Mappings: broad <code>pmd:PMD_0000896</code></small></td>
+</tr>
+<tr>
+<td><code>impregnation_lubricant</code></td>
+<td><a href="../core/#lubricant">Lubricant</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>Lubricant with which the open porosity was impregnated, with the impregnation method.<br/><small>Mappings: related <code>pmd:PMD_0025026</code></small></td>
+</tr>
+<tr>
+<td><code>furnace_atmosphere</code></td>
+<td><a href="../../elements/QualitativeAttribute/">QualitativeAttribute</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Atmosphere in the furnace (air, argon, vacuum, nitrogen).<br/><small>Mappings: broad <code>pmd:PMD_0020289</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#powdermetallurgyprocedure">PowderMetallurgyProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#powdermetallurgyprocedure">PowderMetallurgyProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="surfacetreatmentprocedure">SurfaceTreatmentProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/SurfaceTreatmentProcedure/">schema reference</a></p>
+<p>Plan of a surface treatment of a functional surface (shot peening, micro peening, deep rolling, microtexturing, finishing to a target roughness, thin coatings). The kind of treatment reuses surface_treatment_kind; the duration reuses treatment_duration.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000772</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>peening_media</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Material, size range and hardness of the shot or particles (e.g. stainless beads 0.09–0.3 mm, ≈ 470 HV; Ti grade 2, 5–35 µm).<br/><small>Mappings: related <code>obo:OBI_0000293</code></small></td>
+</tr>
+<tr>
+<td><code>impact_velocity</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>m/s</code></td>
+<td>Velocity of shot or particles at impact; set through the blast-wheel speed, or computed by flow simulation (value role derived, with the model).<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>peening_distance</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Distance from blast wheel or nozzle to the treated surface.<br/><small>Mappings: broad <code>pmd:PMD_0000141</code></small></td>
+</tr>
+<tr>
+<td><code>peening_intensity</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Almen intensity of a peening process, with the strip type.</td>
+</tr>
+<tr>
+<td><code>peening_coverage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Fraction of the surface covered by impacts.<br/><small>Mappings: broad <code>pmd:PMD_0025036</code></small></td>
+</tr>
+<tr>
+<td><code>rolling_elements</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number, material and diameter of the balls or rollers of a deep-rolling tool.</td>
+</tr>
+<tr>
+<td><code>rolling_pressure</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>bar</code></td>
+<td>Pressure of a hydrostatic rolling tool (or the rolling force of a mechanical tool, stated which).<br/><small>Mappings: broad <code>pmd:PMD_0000896</code></small></td>
+</tr>
+<tr>
+<td><code>rolling_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>m/min</code></td>
+<td>Surface speed during deep rolling.<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>rolling_feed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm/{rev}</code></td>
+<td>Feed per revolution during deep rolling.<br/><small>Mappings: broad <code>pmd:PMD_0040001</code></small></td>
+</tr>
+<tr>
+<td><code>rolling_passes</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of rolling passes over the same surface.</td>
+</tr>
+<tr>
+<td><code>texture_geometry</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Geometry of a microtexture (dimple length, width and depth; orientation to a reference direction; pattern and spacing).</td>
+</tr>
+<tr>
+<td><code>target_roughness</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Roughness value the finishing must reach, with its parameter (e.g. Ra 0.14 µm required by a bearing test); value role nominal.<br/><small>Mappings: broad <code>pmd:PMD_0020308</code></small></td>
+</tr>
+<tr>
+<td><code>grinding_variant</code></td>
+<td><a href="#grindingvariantenum">GrindingVariantEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Grinding variant of the final surface (infeed or plunge grinding, longitudinal grinding), with the standard that requires it.<br/><small>Mappings: broad <code>pmd:PMD_0000823</code></small></td>
+</tr>
+<tr>
+<td><code>coating_thickness</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Thickness of a thin functional coating of the contact (e.g. DLC, silver on rolling elements).<br/><small>Mappings: broad <code>pmd:PMD_0050153</code></small></td>
+</tr>
+<tr>
+<td><code>surface_treatment_kind</code></td>
+<td><a href="#surfacetreatmentenum">SurfaceTreatmentEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Surface treatment applied to the part or specimen (pickling, shot peening, micro peening, laser shock peening, rolling, microtexturing, finishing to a target roughness).</td>
+</tr>
+<tr>
+<td><code>treatment_duration</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>h</code></td>
+<td>Duration of blending, milling, sieving or drying, or of a surface treatment (e.g. blasting time).<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#surfacetreatmentprocedure">SurfaceTreatmentProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#surfacetreatmentprocedure">SurfaceTreatmentProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feedstockpreparationprocedure">FeedstockPreparationProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/FeedstockPreparationProcedure/">schema reference</a></p>
+<p>Plan of a feedstock preparation step — blending, milling, sieving, drying or baking — that produces a new material lot.</p>
+<p><small>Mappings: broad <code>obo:IAO_0000104</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preparation_kind</code></td>
+<td><a href="#preparationkindenum">PreparationKindEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Kind of preparation (blending, ball milling, sieving, drying, baking).</td>
+</tr>
+<tr>
+<td><code>mixing_ratio</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Share of each constituent in a blend.<br/><small>Mappings: broad <code>pmd:PMD_0020102</code></small></td>
+</tr>
+<tr>
+<td><code>rotation_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>{rev}/min</code></td>
+<td>Rotation speed of a tumbler, mixer or ball mill.<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>treatment_duration</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>h</code></td>
+<td>Duration of blending, milling, sieving or drying, or of a surface treatment (e.g. blasting time).<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>treatment_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of drying or baking.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>treatment_atmosphere</code></td>
+<td><a href="../../elements/QualitativeAttribute/">QualitativeAttribute</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Atmosphere of the preparation (air, argon, vacuum).<br/><small>Mappings: broad <code>pmd:PMD_0020289</code></small></td>
+</tr>
+<tr>
+<td><code>retained_size_fraction</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Size fraction kept after sieving (lower and upper bound, or mesh designation).<br/><small>Mappings: broad <code>pmd:PMD_0050051</code></small></td>
+</tr>
+<tr>
+<td><code>blend_verification</code></td>
+<td><a href="../../elements/Activity/">Activity</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The measurement that checked the composition of the blend (e.g. XRF).<br/><small>Mappings: related <code>obo:OBI_0000070</code></small></td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#feedstockpreparationprocedure">FeedstockPreparationProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#feedstockpreparationprocedure">FeedstockPreparationProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="specimenpreparationprocedure">SpecimenPreparationProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/SpecimenPreparationProcedure/">schema reference</a></p>
+<p>Plan of specimen extraction, machining and metallographic preparation.</p>
+<p><small>Mappings: broad <code>obo:IAO_0000104</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extraction_method</code></td>
+<td><a href="#extractionmethodenum">ExtractionMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the specimen was cut out (wire EDM, water jet, saw, milling, turning).<br/><small>Mappings: broad <code>pmd:PMD_0000614</code></small></td>
+</tr>
+<tr>
+<td><code>material_removed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Material removed from the as-built surface by machining (or the final thickness).<br/><small>Mappings: broad <code>pmd:PMD_0050153</code></small></td>
+</tr>
+<tr>
+<td><code>grinding_polishing_sequence</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Grinding and polishing steps with abrasive sizes, down to the final polish (e.g. SiC 180–2500, diamond 3/1 µm, 0.05 µm silica).</td>
+</tr>
+<tr>
+<td><code>mounting_method</code></td>
+<td><a href="#mountingenum">MountingEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Embedding of the section (hot, cold, none).<br/><small>Mappings: related <code>pmd:PMD_0020191</code></small></td>
+</tr>
+<tr>
+<td><code>etchant</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Etchant by composition and, where used, eponym (e.g. Kalling's No. 2, Kroll's, nital 3 %, 10 % oxalic acid electrolytic).<br/><small>Mappings: broad <code>pmd:PMD_0020229</code></small></td>
+</tr>
+<tr>
+<td><code>etching_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>s</code></td>
+<td>Duration of etching.<br/><small>Mappings: close <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>electrolytic_voltage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>V</code></td>
+<td>Voltage of electrolytic etching or electropolishing.<br/><small>Mappings: broad <code>pmd:PMD_0000619</code></small></td>
+</tr>
+<tr>
+<td><code>surface_treatment_kind</code></td>
+<td><a href="#surfacetreatmentenum">SurfaceTreatmentEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Surface treatment applied to the part or specimen (pickling, shot peening, micro peening, laser shock peening, rolling, microtexturing, finishing to a target roughness).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#specimenpreparationprocedure">SpecimenPreparationProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#specimenpreparationprocedure">SpecimenPreparationProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="heattreatmentprocedure">HeatTreatmentProcedure</h3>
+<p>is_a <a href="../core/#procedure">Procedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/HeatTreatmentProcedure/">schema reference</a></p>
+<p>Plan of a heat treatment as an ordered list of segments, aligned with the recipes of the PMDco heat-treatment ontology (HTO).</p>
+<p><small>Mappings: close <code>pmd:PMD_0060008</code></small></p>
+<p>Has every slot of <a href="../core/#procedure">Procedure</a>.</p>
+<p>Specialised by: <a href="#debindingsinteringprocedure">DebindingSinteringProcedure</a>.</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  Procedure &lt;|-- HeatTreatmentProcedure
+  HeatTreatmentProcedure *-- "*" HeatTreatmentSegment : treatment_segments
+  HeatTreatmentProcedure *-- "0..1" CaseHardeningSpecification : case_hardening</code></pre>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>treatment_designation</code></td>
+<td><a href="../../elements/DefinedTerm/">DefinedTerm</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Designation of the treatment (e.g. solution treatment, H900, stress relief), with the standard that defines it.<br/><small>Mappings: broad <code>obo:IAO_0020000</code></small></td>
+</tr>
+<tr>
+<td><code>treatment_segments</code></td>
+<td><a href="#heattreatmentsegment">HeatTreatmentSegment</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>The heating, holding, cooling and quenching segments in order.<br/><small>Mappings: broad <code>obo:BFO_0000051</code></small></td>
+</tr>
+<tr>
+<td><code>furnace_atmosphere</code></td>
+<td><a href="../../elements/QualitativeAttribute/">QualitativeAttribute</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Atmosphere in the furnace (air, argon, vacuum, nitrogen).<br/><small>Mappings: broad <code>pmd:PMD_0020289</code></small></td>
+</tr>
+<tr>
+<td><code>treatment_load</code></td>
+<td><a href="#treatmentloadenum">TreatmentLoadEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>What was treated (whole part, section, individual specimens); decides which entity gets the new state.</td>
+</tr>
+<tr>
+<td><code>case_hardening</code></td>
+<td><a href="#casehardeningspecification">CaseHardeningSpecification</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>The specified outcome of a case-hardening treatment; the time-temperature schedule stays in treatment_segments.</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#heattreatmentprocedure">HeatTreatmentProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#heattreatmentprocedure">HeatTreatmentProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Example: <code>HeatTreatmentProcedure-001.yaml</code></summary>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/HeatTreatmentProcedure-001.yaml"><code>tests/data/valid/HeatTreatmentProcedure-001.yaml</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Solution annealing and ageing of 17-4PH (condition H900) as an ordered list of segments.</span>
+<span class="c1"># The order of the list is the order of the treatment.</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/ht-17-4ph-h900-v1</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"17-4PH</span><span class="nv"> </span><span class="s">solution</span><span class="nv"> </span><span class="s">annealing</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">ageing,</span><span class="nv"> </span><span class="s">H900"</span>
+<span class="nt">template_version</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="nt">template_status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<span class="nt">treatment_designation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">vocab/h900</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"H900"</span><span class="p p-Indicator">}</span>
+<span class="nt">treatment_load</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">whole_part</span>
+<span class="nt">furnace_atmosphere</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"argon"</span>
+<span class="nt">treatment_segments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">segment_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heating</span>
+<span class="w">    </span><span class="nt">target_temperature</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1040</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">DEG_C</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Temperature</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">segment_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">holding</span>
+<span class="w">    </span><span class="nt">target_temperature</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1040</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">DEG_C</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Temperature</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">holding_time</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">HR</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Time</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">segment_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quenching</span>
+<span class="w">    </span><span class="nt">cooling_medium</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">air</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">segment_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heating</span>
+<span class="w">    </span><span class="nt">target_temperature</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">482</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">DEG_C</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Temperature</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">segment_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">holding</span>
+<span class="w">    </span><span class="nt">target_temperature</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">482</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">DEG_C</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Temperature</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">holding_time</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">HR</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Time</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">segment_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cooling</span>
+<span class="w">    </span><span class="nt">cooling_medium</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">air</span>
+</code></pre></div>
+</details>
+<h3 id="debindingsinteringprocedure">DebindingSinteringProcedure</h3>
+<p>is_a <a href="#heattreatmentprocedure">HeatTreatmentProcedure</a> · class_uri <code>prov:Plan</code> · <a href="../../elements/DebindingSinteringProcedure/">schema reference</a></p>
+<p>Plan of the debinding and sintering steps of sinter-based AM (metal FFF, binder jetting). The sintering profile uses treatment_segments and furnace_atmosphere of HeatTreatmentProcedure.</p>
+<p><small>Mappings: related <code>pmd:PMD_0000934</code></small></p>
+<p>Has every slot of <a href="#heattreatmentprocedure">HeatTreatmentProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>debinding_method</code></td>
+<td><a href="#debindingmethodenum">DebindingMethodEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>How the binder is removed (catalytic, thermal, solvent), with the agent.</td>
+</tr>
+<tr>
+<td><code>debinding_atmosphere</code></td>
+<td><a href="../../elements/QualitativeAttribute/">QualitativeAttribute</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Gas atmosphere during debinding (e.g. N₂ with acid vapour).<br/><small>Mappings: broad <code>pmd:PMD_0020289</code></small></td>
+</tr>
+<tr>
+<td><code>debinding_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature of the debinding step.<br/><small>Mappings: close <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>expected_shrinkage</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>%</code></td>
+<td>Linear shrinkage expected during sintering, per direction when anisotropic (scaling applied in the design).</td>
+</tr>
+<tr>
+<td><code>based_on</code> <em>(narrowed)</em></td>
+<td><a href="#debindingsinteringprocedure">DebindingSinteringProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The template this one derives from. Every setting stated here overrides the setting of the same slot in the template; every setting not stated is inherited. Chains are allowed (institute SOP -&gt; group variant -&gt; run).</td>
+</tr>
+<tr>
+<td><code>previous_version</code> <em>(narrowed)</em></td>
+<td><a href="#debindingsinteringprocedure">DebindingSinteringProcedure</a> (ref.)</td>
+<td>0..1</td>
+<td></td>
+<td>The previous version of the same template (version history, not a variant).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="equipment-materials-and-parts">Equipment, materials and parts</h2>
+<p>Records with an IRI of their own, kept in the registry and referenced from activities.</p>
+<h3 id="cuttingtool">CuttingTool</h3>
+<p>is_a <a href="../core/#tool">Tool</a> · class_uri <code>prov:Agent</code> · <a href="../../elements/CuttingTool/">schema reference</a></p>
+<p>A cutting tool in the tool list. It is a consumable (is_consumable); its use history belongs to each step or test that uses it. Referenced by cutting_tool.</p>
+<p><small>Mappings: close <code>pmd:PMD_0001998</code></small></p>
+<p>Has every slot of <a href="../core/#tool">Tool</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tool_kind</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Kind and designation of the tool (end mill, ball-end mill, face mill, turning insert with ISO code, hob).</td>
+</tr>
+<tr>
+<td><code>tool_diameter</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Nominal diameter of the tool, with tolerance where given.<br/><small>Mappings: close <code>pmd:PMD_0050051</code></small></td>
+</tr>
+<tr>
+<td><code>number_of_cutting_edges</code></td>
+<td><code>integer</code></td>
+<td>0..1</td>
+<td></td>
+<td>Number of cutting edges (teeth, flutes).</td>
+</tr>
+<tr>
+<td><code>cutting_material</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Cutting material of the edges (cemented carbide, cBN, PCD, HSS, ceramic).</td>
+</tr>
+<tr>
+<td><code>tool_coating</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Coating of the cutting edges (e.g. multilayer TiCN, TiAlN, none).<br/><small>Mappings: related <code>pmd:PMD_0000563</code></small></td>
+</tr>
+<tr>
+<td><code>measured_edge_radius</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>um</code></td>
+<td>Cutting-edge radius measured on the tool, with the instrument.<br/><small>Mappings: close <code>pmd:PMD_0080061</code></small></td>
+</tr>
+<tr>
+<td><code>tool_geometry_model</code></td>
+<td><a href="../../elements/Document/">Document</a> (inlined)</td>
+<td>0..1</td>
+<td></td>
+<td>Measured or CAD model of the cutting edges (e.g. from an optical tool-measuring machine), used as simulation input.</td>
+</tr>
+<tr>
+<td><code>tool_state_at_start</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>State of the tool at the start of a step or test (new; used, with prior cutting length or number of tests; reground).</td>
+</tr>
+<tr>
+<td><code>tool_exchange_rule</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Rule for changing the tool (new tool per test; after n parameter sets; at a wear limit).</td>
+</tr>
+<tr>
+<td><code>tool_bending_stiffness</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>N/um</code></td>
+<td>Bending stiffness of the clamped tool, with the method (e.g. soft collision in the machine).<br/><small>Mappings: close <code>pmd:PMD_0000949</code></small></td>
+</tr>
+<tr>
+<td><code>is_consumable</code> <em>(narrowed)</em></td>
+<td><code>boolean</code></td>
+<td>0..1</td>
+<td></td>
+<td>True for tools that wear and are replaced (contact tip, nozzle, cutting insert).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="parts-of-records">Parts of records</h2>
+<p>Records without an IRI of their own. They are written in place, inside the record that holds them.</p>
+<h3 id="grindingwheel">GrindingWheel</h3>
+<p>class_uri <code>dp_mse:GrindingWheel</code> · <a href="../../elements/GrindingWheel/">schema reference</a></p>
+<p>Inlined specification of a grinding wheel, as given by the wheel designation.</p>
+<p><small>Mappings: related <code>pmd:PMD_0001998</code></small></p>
+<p>Held by: <code>grinding_wheel</code> of <a href="#grindingprocedure">GrindingProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abrasive_type</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Abrasive (corundum, silicon carbide, cBN, diamond).</td>
+</tr>
+<tr>
+<td><code>grain_size_designation</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Abrasive grain size by its designation (FEPA F80; D54, D33 for superabrasives).<br/><small>Mappings: broad <code>pmd:PMD_0020243</code></small></td>
+</tr>
+<tr>
+<td><code>grain_concentration</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Concentration of superabrasive grains (e.g. C100) or structure number of a conventional wheel.</td>
+</tr>
+<tr>
+<td><code>wheel_bond</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Bond of the wheel (vitrified, resin, metal, hybrid).</td>
+</tr>
+<tr>
+<td><code>wheel_shape</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Shape code of the wheel (e.g. 1A1).</td>
+</tr>
+<tr>
+<td><code>wheel_dimensions</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Diameter × width × bore of the wheel (mm).<br/><small>Mappings: broad <code>pmd:PMD_0050051</code></small></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dressingspecification">DressingSpecification</h3>
+<p>class_uri <code>dp_mse:DressingSpecification</code> · <a href="../../elements/DressingSpecification/">schema reference</a></p>
+<p>Inlined record of how the wheel was trued and dressed.</p>
+<p>Held by: <code>dressing</code> of <a href="#grindingprocedure">GrindingProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dressing_tool</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>Truing and dressing tools (fixed single-point diamond with its carat, CVD disc, corundum block, diamond roller).</td>
+</tr>
+<tr>
+<td><code>dressing_depth</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Depth of cut in dressing (ae).<br/><small>Mappings: broad <code>pmd:PMD_0001046</code></small></td>
+</tr>
+<tr>
+<td><code>dressing_feed_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm/min</code></td>
+<td>Feed speed of the dressing tool (vf).<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>dressing_speed</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>m/s</code></td>
+<td>Speed of the wheel or dressing roller during dressing.<br/><small>Mappings: broad <code>pmd:PMD_0080011</code></small></td>
+</tr>
+<tr>
+<td><code>dressing_interval</code></td>
+<td><code>string</code></td>
+<td>0..1</td>
+<td></td>
+<td>When dressing is done (before each workpiece, after n passes, at a set schedule).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="casehardeningspecification">CaseHardeningSpecification</h3>
+<p>class_uri <code>dp_mse:CaseHardeningSpecification</code> · <a href="../../elements/CaseHardeningSpecification/">schema reference</a></p>
+<p>Specification of a case-hardening treatment inlined in a HeatTreatmentProcedure; the time–temperature schedule stays in the heat-treatment segments.</p>
+<p><small>Mappings: related <code>hto:HTO_0000072</code></small></p>
+<p>Held by: <code>case_hardening</code> of <a href="#heattreatmentprocedure">HeatTreatmentProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>case_hardening_variant</code></td>
+<td><a href="#casehardeningvariantenum">CaseHardeningVariantEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Variant of the treatment (gas carburising, low-pressure carburising, carbonitriding, induction hardening).<br/><small>Mappings: broad <code>hto:HTO_0000072</code></small></td>
+</tr>
+<tr>
+<td><code>case_hardening_depth</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>mm</code></td>
+<td>Depth at which the hardness falls to the threshold hardness; target (nominal, e.g. 0.8 + 0.2 mm) or measured.<br/><small>Mappings: broad <code>pmd:PMD_0001046</code></small></td>
+</tr>
+<tr>
+<td><code>case_depth_threshold_hardness</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Hardness that defines the case depth (e.g. 550 HV1 in CHD550HV1), with the hardness scale.<br/><small>Mappings: broad <code>pmd:PMD_0000773</code></small></td>
+</tr>
+<tr>
+<td><code>target_surface_hardness</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td></td>
+<td>Specified surface hardness after hardening and tempering, with scale and tolerance.<br/><small>Mappings: close <code>mech:MECH_0002010</code></small></td>
+</tr>
+</tbody>
+</table>
+<h3 id="heattreatmentsegment">HeatTreatmentSegment</h3>
+<p>class_uri <code>dp_mse:HeatTreatmentSegment</code> · <a href="../../elements/HeatTreatmentSegment/">schema reference</a></p>
+<p>One segment of a heat-treatment recipe.</p>
+<p><small>Mappings: broad <code>pmd:PMD_0060008</code></small></p>
+<p>Held by: <code>treatment_segments</code> of <a href="#heattreatmentprocedure">HeatTreatmentProcedure</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Card.</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>segment_kind</code></td>
+<td><a href="#segmentkindenum">SegmentKindEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Kind of segment (heating, holding, cooling, quenching).</td>
+</tr>
+<tr>
+<td><code>target_temperature</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>Cel</code></td>
+<td>Temperature to be reached or held in the segment.<br/><small>Mappings: exact <code>hto:HTO_0000006</code></small></td>
+</tr>
+<tr>
+<td><code>temperature_change_rate</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>K/min</code></td>
+<td>Heating or cooling rate prescribed for the segment.<br/><small>Mappings: exact <code>hto:HTO_0000003</code></small></td>
+</tr>
+<tr>
+<td><code>holding_time</code></td>
+<td><a href="../core/#quantity">Quantity</a> (inlined)</td>
+<td>0..*</td>
+<td><code>h</code></td>
+<td>Duration of a holding segment.<br/><small>Mappings: exact <code>hto:HTO_0000008</code></small></td>
+</tr>
+<tr>
+<td><code>cooling_medium</code></td>
+<td><a href="#coolingmediumenum">CoolingMediumEnum</a></td>
+<td>0..1</td>
+<td></td>
+<td>Medium of a cooling or quenching segment (water, oil, air, furnace, gas).</td>
+</tr>
+</tbody>
+</table>
+<p>Used in <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/HeatTreatmentProcedure-001.yaml"><code>HeatTreatmentProcedure-001.yaml</code></a>.</p>
+<h2 id="vocabularies">Vocabularies</h2>
+<p>Enumerations of this module. A slot with an enumeration as range accepts only these values. A term slot (range <code>DefinedTerm</code>) with <em>values:</em> recommends them but stays open: give <code>id</code> and <code>title</code> of the term. Every value of an attribute-type vocabulary has the IRI <code>dp_mse_vocab:&lt;value&gt;</code>; use it as <code>type</code> of a generic attribute.</p>
+<h3 id="billetpreparationenum">BilletPreparationEnum</h3>
+<p>How the composite billet was made.</p>
+<p>Used by: <code>billet_preparation</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cast_around_insert</code></td>
+<td>The matrix was cast around an insert.</td>
+</tr>
+<tr>
+<td><code>core_inserted_into_drilled_billet</code></td>
+<td>A core was inserted into a drilled billet.</td>
+</tr>
+<tr>
+<td><code>separate_feeding</code></td>
+<td>Matrix and reinforcement are fed separately.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="casehardeningvariantenum">CaseHardeningVariantEnum</h3>
+<p>Variant of the treatment.</p>
+<p>Used by: <code>case_hardening_variant</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gas_carburising</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>low_pressure_carburising</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>carbonitriding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>induction_hardening</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="castingorientationenum">CastingOrientationEnum</h3>
+<p>Axis of mould rotation.</p>
+<p>Used by: <code>casting_orientation</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>horizontal</code></td>
+<td>Horizontal axis of mould rotation.</td>
+</tr>
+<tr>
+<td><code>vertical</code></td>
+<td>Vertical axis of mould rotation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="coextrusionvariantenum">CoExtrusionVariantEnum</h3>
+<p>Variant of the process.</p>
+<p>Used by: <code>coextrusion_variant</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>direct_coextrusion</code></td>
+<td>Direct co-extrusion of a composite billet.</td>
+</tr>
+<tr>
+<td><code>lateral_angular_coextrusion</code></td>
+<td>Lateral angular co-extrusion with fed reinforcement.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="consolidationenum">ConsolidationEnum</h3>
+<p>How the foamable precursor was consolidated.</p>
+<p>Used by: <code>precursor_consolidation</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cold_isostatic_pressing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>extrusion</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hot_pressing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>powder_rolling</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="coolingmediumenum">CoolingMediumEnum</h3>
+<p>Medium of a cooling or quenching segment.</p>
+<p>Used by: <code>cooling_medium</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>water</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>oil</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>air</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>furnace</code></td>
+<td>Cooling in the furnace.</td>
+</tr>
+<tr>
+<td><code>gas</code></td>
+<td>Gas quenching.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="debindingmethodenum">DebindingMethodEnum</h3>
+<p>How the binder is removed, with the agent.</p>
+<p>Used by: <code>debinding_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalytic</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>thermal</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>solvent</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="extractionmethodenum">ExtractionMethodEnum</h3>
+<p>How the specimen was cut out.</p>
+<p>Used by: <code>extraction_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wire_edm</code></td>
+<td>Wire electrical discharge machining.</td>
+</tr>
+<tr>
+<td><code>water_jet</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>saw</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>milling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>turning</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="facesheetbondingenum">FaceSheetBondingEnum</h3>
+<p>How face sheets are joined to the foam core.</p>
+<p>Used by: <code>face_sheet_bonding</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>co_extrusion</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>roll_cladding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>adhesive</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>in_situ_foaming</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="formingkindenum">FormingKindEnum</h3>
+<p>Kind of forming step.</p>
+<p>Used by: <code>forming_kind</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>die_forging</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cross_wedge_rolling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>extrusion</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rolling</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="grindingkinematicsenum">GrindingKinematicsEnum</h3>
+<p>Kinematics of grinding.</p>
+<p>Used by: <code>grinding_kinematics</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pendulum_grinding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>creep_feed_grinding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>surface_grinding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cylindrical_grinding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>plunge_grinding</code></td>
+<td>Plunge (infeed) grinding.</td>
+</tr>
+<tr>
+<td><code>up_grinding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>down_grinding</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="grindingvariantenum">GrindingVariantEnum</h3>
+<p>Grinding variant of the final surface, with the standard that requires it.</p>
+<p>Used by: <code>grinding_variant</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plunge_grinding</code></td>
+<td>Plunge (infeed) grinding.</td>
+</tr>
+<tr>
+<td><code>longitudinal_grinding</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="heatingmethodenum">HeatingMethodEnum</h3>
+<p>How the workpiece is heated before forming.</p>
+<p>Used by: <code>workpiece_heating_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>induction</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>furnace</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>conduction</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layerprocessenum">LayerProcessEnum</h3>
+<p>Process used for a layer.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tape_casting</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>screen_printing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>plasma_spraying</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>eb_pvd</code></td>
+<td>Electron-beam physical vapour deposition.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="machiningkindenum">MachiningKindEnum</h3>
+<p>Kind of machining.</p>
+<p>Used by: <code>machining_kind</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>face_milling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>slot_milling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>side_milling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ball_end_milling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>turning</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hard_turning</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cryogenic_turning</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>skive_hobbing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>weld_recontouring</code></td>
+<td>Re-contouring of welds or deposits.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mountingenum">MountingEnum</h3>
+<p>Embedding of the section.</p>
+<p>Used by: <code>mounting_method</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hot</code></td>
+<td>Hot embedding.</td>
+</tr>
+<tr>
+<td><code>cold</code></td>
+<td>Cold embedding.</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Not embedded.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="preparationkindenum">PreparationKindEnum</h3>
+<p>Kind of preparation.</p>
+<p>Used by: <code>preparation_kind</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blending</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ball_milling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sieving</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drying</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>baking</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="processingattributetypeenum">ProcessingAttributeTypeEnum</h3>
+<p>Types for the generic attributes of processing plans: porous-metal routes, layer and coating processes for graded layers, machining, grinding, heat treatment, feedstock and specimen preparation.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+<th>Kind</th>
+<th>Typical unit</th>
+<th>Mappings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>space_holder_material</code></td>
+<td>Material of the space holder (e.g. PMMA, NaCl, carbamide) and how it is removed.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>space_holder_size_fraction</code></td>
+<td>Particle size fraction of the space holder (lower and upper bound).</td>
+<td>quantity</td>
+<td>µm</td>
+<td>broad <code>pmd:PMD_0050051</code></td>
+</tr>
+<tr>
+<td><code>space_holder_volume_fraction</code></td>
+<td>Volume fraction of space holder in the powder mixture.</td>
+<td>quantity</td>
+<td>vol%</td>
+<td>close <code>pmd:PMD_0020104</code></td>
+</tr>
+<tr>
+<td><code>compaction_pressure</code></td>
+<td>Pressure used to compact the powder or powder–holder mixture.</td>
+<td>quantity</td>
+<td>MPa</td>
+<td>close <code>pmd:PMD_0000896</code></td>
+</tr>
+<tr>
+<td><code>sheet_compression_ratio</code></td>
+<td>Thickness reduction applied to a porous sheet to set its porosity.</td>
+<td>quantity</td>
+<td>%</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cell_size_ppi</code></td>
+<td>Nominal cell size class of a purchased foam in pores per inch.</td>
+<td>quantity</td>
+<td>pores per inch</td>
+<td></td>
+</tr>
+<tr>
+<td><code>coolant_type</code></td>
+<td>Cooling lubricant of a machining or grinding step (dry, emulsion, mineral oil, minimum quantity lubrication, cryogenic CO₂ or LN₂), with product name where given.</td>
+<td>quantity</td>
+<td></td>
+<td>related <code>pmd:PMD_0025026</code></td>
+</tr>
+<tr>
+<td><code>feed_speed</code></td>
+<td>Feed speed of the workpiece, table or tool (vw, vf).</td>
+<td>quantity</td>
+<td>mm/min</td>
+<td>broad <code>pmd:PMD_0080011</code></td>
+</tr>
+<tr>
+<td><code>layer_process_kind</code></td>
+<td>Process used for a layer (tape casting, screen printing, plasma spraying, EB-PVD).</td>
+<td>quantity</td>
+<td></td>
+<td>broad <code>pmd:PMD_0000563</code></td>
+</tr>
+<tr>
+<td><code>firing_temperature</code></td>
+<td>Co-firing or sintering temperature of a layer stack.</td>
+<td>quantity</td>
+<td>°C</td>
+<td>close <code>hto:HTO_0000006</code></td>
+</tr>
+<tr>
+<td><code>layer_mass_ratio</code></td>
+<td>Mass ratio of the constituents in one layer of a graded stack.</td>
+<td>quantity</td>
+<td>wt%</td>
+<td>broad <code>pmd:PMD_0020102</code></td>
+</tr>
+<tr>
+<td><code>ball_to_powder_ratio</code></td>
+<td>Mass ratio of milling balls to powder.</td>
+<td>quantity</td>
+<td></td>
+<td>related <code>pmd:PMD_0020102</code></td>
+</tr>
+<tr>
+<td><code>depth_of_cut</code></td>
+<td>Depth of cut of the final machining pass.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0001046</code></td>
+</tr>
+<tr>
+<td><code>cutting_speed</code></td>
+<td>Cutting speed of a machining step.</td>
+<td>quantity</td>
+<td>m/min</td>
+<td>broad <code>pmd:PMD_0080011</code></td>
+</tr>
+<tr>
+<td><code>feed_per_tooth</code></td>
+<td>Feed per tooth of a milling step.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>feed_per_revolution</code></td>
+<td>Feed of the tool per revolution of the workpiece or the spindle in a cutting step (turning, boring, drilling). For deep rolling, use the named setting rolling_feed.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0040001</code></td>
+</tr>
+<tr>
+<td><code>width_of_cut</code></td>
+<td>Radial width of cut of a milling step.</td>
+<td>quantity</td>
+<td>mm</td>
+<td>broad <code>pmd:PMD_0050154</code></td>
+</tr>
+<tr>
+<td><code>milling_mode</code></td>
+<td>Up or down milling, dry or with coolant.</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cutting_tool</code></td>
+<td>Cutting tool (type, diameter, number of teeth, helix, rake and clearance angles, coating, measured cutting-edge radius). Details and use history in CuttingTool (machining).</td>
+<td>quantity</td>
+<td></td>
+<td>broad <code>pmd:PMD_0000602</code></td>
+</tr>
+<tr>
+<td><code>temperature_control_point</code></td>
+<td>Where the controlling or recording thermocouple sat (furnace, load).</td>
+<td>quantity</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="segmentkindenum">SegmentKindEnum</h3>
+<p>Kind of segment.</p>
+<p>Used by: <code>segment_kind</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>heating</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>holding</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cooling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quenching</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="surfacetreatmentenum">SurfaceTreatmentEnum</h3>
+<p>Surface treatment applied to the part or specimen.</p>
+<p>Used by: <code>surface_treatment_kind</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pickling</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shot_peening</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>micro_peening</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>laser_shock_peening</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>deep_rolling</code></td>
+<td>Deep (or hydrostatic) rolling.</td>
+</tr>
+<tr>
+<td><code>microtexturing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>finishing_to_target_roughness</code></td>
+<td>Finishing to a target roughness (see target_roughness).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="treatmentloadenum">TreatmentLoadEnum</h3>
+<p>What was treated; decides which entity gets the new state.</p>
+<p>Used by: <code>treatment_load</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whole_part</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>individual_specimens</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED REFERENCE -->
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tabs.link", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+<script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../js/trainer-loader.js"></script>
+</body>
+</html>

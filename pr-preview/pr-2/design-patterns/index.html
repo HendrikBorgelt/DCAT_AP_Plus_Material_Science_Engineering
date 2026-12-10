@@ -1,0 +1,1606 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://HendrikBorgelt.github.io/DCAT_AP_Plus_Material_Science_Engineering/design-patterns/" rel="canonical"/>
+<link href="../overview/" rel="prev"/>
+<link href="../modules/core/" rel="next"/>
+<link href="../images/dp_mse-logo-light.svg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Design patterns - DCAT_AP_Plus_Material_Science_Engineering</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../stylesheets/extra.css" rel="stylesheet"/>
+<link href="../stylesheets/trainer-page.css" rel="stylesheet"/>
+<link href="../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../css/pandas-dataframe.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#design-patterns">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-header__button md-logo" data-md-component="logo" href=".." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../images/dp_mse-logo-dark.svg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            DCAT_AP_Plus_Material_Science_Engineering
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Design patterns
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="blue-grey" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="blue-grey" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="DCAT_AP_Plus_Material_Science_Engineering" class="md-nav__button md-logo" data-md-component="logo" href=".." title="DCAT_AP_Plus_Material_Science_Engineering">
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_light_mode" src="../images/dp_mse-logo-light.svg"/>
+<img alt="DCAT_AP_Plus_Material_Science_Engineering logo" id="logo_dark_mode" src="../images/dp_mse-logo-dark.svg"/>
+</a>
+    DCAT_AP_Plus_Material_Science_Engineering
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../dp-mse-users/">
+<span class="md-ellipsis">
+    
+  
+    Intended users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Understanding the model
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the model
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../overview/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Design patterns
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Design patterns
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reading-guide">
+<span class="md-ellipsis">
+      
+        Reading guide
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-1-the-process-step">
+<span class="md-ellipsis">
+      
+        Pattern 1: The process step
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-2-registry-records-and-parts-of-records">
+<span class="md-ellipsis">
+      
+        Pattern 2: Registry records and parts of records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-3-templates-and-run-nodes">
+<span class="md-ellipsis">
+      
+        Pattern 3: Templates and run nodes
+      
+    </span>
+</a>
+<nav aria-label="Pattern 3: Templates and run nodes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#resolving-effective-settings-in-sparql">
+<span class="md-ellipsis">
+      
+        Resolving effective settings in SPARQL
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-4-process-chains-and-material-states">
+<span class="md-ellipsis">
+      
+        Pattern 4: Process chains and material states
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-5-named-settings-and-generic-attributes">
+<span class="md-ellipsis">
+      
+        Pattern 5: Named settings and generic attributes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-6-values">
+<span class="md-ellipsis">
+      
+        Pattern 6: Values
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-7-terms-and-vocabularies">
+<span class="md-ellipsis">
+      
+        Pattern 7: Terms and vocabularies
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-8-subclasses-in-lists">
+<span class="md-ellipsis">
+      
+        Pattern 8: Subclasses in lists
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-9-setting-bundles-and-overrides-inside-a-plan">
+<span class="md-ellipsis">
+      
+        Pattern 9: Setting bundles and overrides inside a plan
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-10-metadata-and-data">
+<span class="md-ellipsis">
+      
+        Pattern 10: Metadata and data
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-11-experimental-designs">
+<span class="md-ellipsis">
+      
+        Pattern 11: Experimental designs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#in-rdf">
+<span class="md-ellipsis">
+      
+        In RDF
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/core/">
+<span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/deposition/">
+<span class="md-ellipsis">
+    
+  
+    Deposition
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/processing/">
+<span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/monitoring/">
+<span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/characterization/">
+<span class="md-ellipsis">
+    
+  
+    Characterization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../modules/simulation/">
+<span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Working with data
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Working with data
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../working-with-data/">
+<span class="md-ellipsis">
+    
+  
+    Records and queries
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../working-with-data/use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Training
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Training
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/">
+<span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/core-registry/">
+<span class="md-ellipsis">
+    
+  
+    1 Registry records
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/deposition-waam-build/">
+<span class="md-ellipsis">
+    
+  
+    2 A WAAM build
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/processing-heat-treatment-sop/">
+<span class="md-ellipsis">
+    
+  
+    3 A heat-treatment SOP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/processing-heat-treatment/">
+<span class="md-ellipsis">
+    
+  
+    4 A heat treatment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/monitoring-build-signals/">
+<span class="md-ellipsis">
+    
+  
+    5 Monitoring a build
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/characterization-tensile-test/">
+<span class="md-ellipsis">
+    
+  
+    6 A tensile test
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../training/simulation-distortion/">
+<span class="md-ellipsis">
+    
+  
+    7 A simulation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../how-to-extend/">
+<span class="md-ellipsis">
+    
+  
+    How to extend
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elements/">
+<span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reading-guide">
+<span class="md-ellipsis">
+      
+        Reading guide
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-1-the-process-step">
+<span class="md-ellipsis">
+      
+        Pattern 1: The process step
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-2-registry-records-and-parts-of-records">
+<span class="md-ellipsis">
+      
+        Pattern 2: Registry records and parts of records
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-3-templates-and-run-nodes">
+<span class="md-ellipsis">
+      
+        Pattern 3: Templates and run nodes
+      
+    </span>
+</a>
+<nav aria-label="Pattern 3: Templates and run nodes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#resolving-effective-settings-in-sparql">
+<span class="md-ellipsis">
+      
+        Resolving effective settings in SPARQL
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-4-process-chains-and-material-states">
+<span class="md-ellipsis">
+      
+        Pattern 4: Process chains and material states
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-5-named-settings-and-generic-attributes">
+<span class="md-ellipsis">
+      
+        Pattern 5: Named settings and generic attributes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-6-values">
+<span class="md-ellipsis">
+      
+        Pattern 6: Values
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-7-terms-and-vocabularies">
+<span class="md-ellipsis">
+      
+        Pattern 7: Terms and vocabularies
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-8-subclasses-in-lists">
+<span class="md-ellipsis">
+      
+        Pattern 8: Subclasses in lists
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-9-setting-bundles-and-overrides-inside-a-plan">
+<span class="md-ellipsis">
+      
+        Pattern 9: Setting bundles and overrides inside a plan
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-10-metadata-and-data">
+<span class="md-ellipsis">
+      
+        Pattern 10: Metadata and data
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pattern-11-experimental-designs">
+<span class="md-ellipsis">
+      
+        Pattern 11: Experimental designs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#in-rdf">
+<span class="md-ellipsis">
+      
+        In RDF
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="design-patterns">Design patterns</h1>
+<p>dp_MSE has about 100 classes, but they follow a small number of patterns. Once you know the patterns, every module reads the same way. This page explains each pattern, why it was chosen and how it looks in a record.</p>
+<h2 id="reading-guide">Reading guide</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Question it answers</th>
+<th>Main classes and slots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#pattern-1-the-process-step">1. The process step</a></td>
+<td>How is any step described?</td>
+<td><code>ProcessStepMixin</code>, <code>realized_plan</code>, <code>evaluated_entity</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-2-registry-records-and-parts-of-records">2. Registry records and parts of records</a></td>
+<td>What gets an IRI, what is written in place?</td>
+<td><code>Registry</code>, <code>id</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-3-templates-and-run-nodes">3. Templates and run nodes</a></td>
+<td>How do SOPs and runs relate?</td>
+<td><code>TemplateMixin</code>, <code>based_on</code>, <code>previous_version</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-4-process-chains-and-material-states">4. Process chains and material states</a></td>
+<td>How is a part followed through its steps?</td>
+<td><code>precedes</code>, <code>generated_item</code>, <code>derived_from</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-5-named-settings-and-generic-attributes">5. Named settings and generic attributes</a></td>
+<td>Where does a setting go?</td>
+<td>named slots, <code>has_quantitative_attribute</code>, attribute types</td>
+</tr>
+<tr>
+<td><a href="#pattern-6-values">6. Values</a></td>
+<td>How is a number recorded?</td>
+<td><code>Quantity</code>, <code>value_role</code>, <code>Derivation</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-7-terms-and-vocabularies">7. Terms and vocabularies</a></td>
+<td>How are kinds and properties named?</td>
+<td><code>DefinedTerm</code>, enumerations, <code>dp_mse_vocab:</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-8-subclasses-in-lists">8. Subclasses in lists</a></td>
+<td>How does a list hold several kinds of records?</td>
+<td><code>record_type</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-9-setting-bundles-and-overrides-inside-a-plan">9. Setting bundles and overrides inside a plan</a></td>
+<td>How do settings change per layer or region?</td>
+<td>mixins, <code>LayerBlock</code>, <code>ExposureParameterSet</code>, <code>MaterialFeed</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-10-metadata-and-data">10. Metadata and data</a></td>
+<td>What belongs in the record, what in the file?</td>
+<td><code>investigated_property</code>, <code>MachineLog</code>, <code>ResidualStressResult</code></td>
+</tr>
+<tr>
+<td><a href="#pattern-11-experimental-designs">11. Experimental designs</a></td>
+<td>How are the runs of a study linked?</td>
+<td><code>ExperimentalDesign</code>, <code>part_of_design</code></td>
+</tr>
+</tbody>
+</table>
+<p>At the end, <a href="#in-rdf">In RDF</a> shows which standard terms the slots become.</p>
+<hr/>
+<h2 id="pattern-1-the-process-step">Pattern 1: The process step</h2>
+<p>Every activity answers the same questions, whatever the technique. A WAAM build, a heat treatment, a tensile test, a cutting-force recording and a simulation are described with the same form. dp_MSE takes this <em>processing step</em> pattern from <a href="https://w3id.org/nfdi4ing/metadata4ing">metadata4ing</a>.</p>
+<pre class="mermaid"><code>flowchart LR
+  step(["any activity"])
+  kind["what kind?&lt;br/&gt;type"]
+  when["when?&lt;br/&gt;started_at_time, ended_at_time"]
+  machine["with which machine?&lt;br/&gt;used_machine"]
+  tool["with which tools?&lt;br/&gt;used_tool"]
+  config["configured how?&lt;br/&gt;uses_configuration"]
+  plan["following which plan?&lt;br/&gt;realized_plan"]
+  io["on or from what?&lt;br/&gt;used_material, used_workpiece, generated_item,&lt;br/&gt;evaluated_entity, evaluated_activity"]
+  order["in which order?&lt;br/&gt;precedes"]
+
+  step --- kind
+  step --- when
+  step --- machine
+  step --- tool
+  step --- config
+  step --- plan
+  step --- io
+  step --- order</code></pre>
+<p>The slots come from the mixin <code>ProcessStepMixin</code> (time, order, machine, tools, configuration, machine condition) and from DCAT-AP+ (<code>realized_plan</code>, <code>evaluated_entity</code>, <code>evaluated_activity</code>).</p>
+<p>There are two kinds of activities:</p>
+<ul>
+<li><strong><code>ManufacturingProcess</code></strong> changes or makes things: deposition, heat treatment, machining, cutting specimens. It uses materials and workpieces and generates workpieces or specimens. In DCAT-AP+ terms it is an <em>evaluated activity</em>, because other activities can observe it.</li>
+<li><strong>Data-generating activities</strong> produce datasets:<ul>
+<li><code>ProcessMonitoring</code> evaluates a manufacturing step (<code>evaluated_activity</code>);</li>
+<li><code>ServiceMonitoring</code> and <code>Characterization</code> evaluate a thing (<code>evaluated_entity</code>);</li>
+<li><code>Simulation</code> computes what a step or a material would do.</li>
+</ul>
+</li>
+</ul>
+<p><strong>There is no activity class per technique.</strong> A heat treatment is a <code>ManufacturingProcess</code> whose <code>realized_plan</code> is a <code>HeatTreatmentProcedure</code>. The plan carries the technique-specific settings, and the activity's <code>type</code> term names the process. Only two activities have subclasses: <code>DEDDeposition</code> (run-level facts such as deposition time, events and deposition efficiency) and <code>TensileTest</code>. This keeps the number of classes small: a new technique needs a procedure class, not also an activity class.</p>
+<h2 id="pattern-2-registry-records-and-parts-of-records">Pattern 2: Registry records and parts of records</h2>
+<p>dp_MSE has two kinds of structured records:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Registry record</th>
+<th>Part of a record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Has an IRI (<code>id</code>)</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Lives</td>
+<td>once, in the registry (or in a dataset record that others reference)</td>
+<td>inside the record that holds it</td>
+</tr>
+<tr>
+<td>Is used from elsewhere</td>
+<td>by IRI: <code>used_machine: [ex:machine/lathe-01]</code></td>
+<td>never</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td><code>Machine</code>, <code>Tool</code>, <code>Material</code>, <code>Workpiece</code>, <code>Specimen</code>, procedure templates, <code>ExperimentalDesign</code>, <code>ModelCalibration</code></td>
+<td><code>Quantity</code>, <code>LocationInPart</code>, <code>LayerBlock</code>, <code>MaterialFeed</code>, <code>HeatTreatmentSegment</code>, <code>ProcessEvent</code>, <code>Derivation</code></td>
+</tr>
+<tr>
+<td>In RDF</td>
+<td>an IRI node</td>
+<td>a blank node</td>
+</tr>
+</tbody>
+</table>
+<p>The reference tables on the module pages mark every slot: <em>(ref.)</em> means "give the IRI", <em>(inlined)</em> means "write it here".</p>
+<p>The <strong>registry</strong> (<code>Registry</code>) is a container for shared records: machine pool, tool list, material lots, SOPs, standard configurations, workpieces, specimens, process steps and experimental designs. A project can keep one registry file or several. What matters is that every record has one IRI that all datasets use.</p>
+<div class="admonition warning">
+<p class="admonition-title">Run settings never go onto shared records</p>
+<p>A machine is shared by many runs. If a run wrote its settings onto the machine record, the next run would overwrite them or add a second value, and neither run could be reconstructed. Settings of a run go into the run's own plan node (<code>realized_plan</code>) or configuration node (<code>uses_configuration</code>).</p>
+</div>
+<h2 id="pattern-3-templates-and-run-nodes">Pattern 3: Templates and run nodes</h2>
+<p>Most runs follow an SOP and change a few settings. dp_MSE records exactly that:</p>
+<ul>
+<li><strong>Templates</strong> are procedures and device configurations in the registry. They carry the mixin <code>TemplateMixin</code>: <code>template_version</code>, <code>previous_version</code>, <code>template_status</code> (<code>draft</code>, <code>active</code>, <code>retired</code>) and <code>document_reference</code>.</li>
+<li>A template can be <strong>based on</strong> another template, e.g. a group variant on an institute SOP.</li>
+<li>A <strong>run node</strong> is the plan or configuration as it was used in one run. It is written inside the activity, is <code>based_on</code> a template, and states <strong>only what differs</strong>.</li>
+<li>The <strong>effective value</strong> of a setting is the value stated closest to the run.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+  sop["&lt;b&gt;Institute SOP v2&lt;/b&gt;&lt;br/&gt;wire feed 8 m/min&lt;br/&gt;travel 0.4 m/min&lt;br/&gt;oscillation&lt;br/&gt;interpass ≤ 400 °C&lt;br/&gt;40 layers"]
+  grp["&lt;b&gt;Group B variant&lt;/b&gt;&lt;br/&gt;travel 0.5 m/min&lt;br/&gt;bidirectional&lt;br/&gt;fixed dwell 120 s"]
+  run["&lt;b&gt;Run waam-2026-002&lt;/b&gt;&lt;br/&gt;50 layers&lt;br/&gt;CNC program"]
+  eff["&lt;b&gt;Effective settings&lt;/b&gt;&lt;br/&gt;wire feed 8 m/min ← SOP&lt;br/&gt;travel 0.5 m/min ← group&lt;br/&gt;bidirectional ← group&lt;br/&gt;fixed dwell 120 s ← group&lt;br/&gt;50 layers ← run&lt;br/&gt;interpass ≤ 400 °C ← SOP ⚠"]
+  run -- based_on --&gt; grp -- based_on --&gt; sop
+  run ==&gt; eff</code></pre>
+<p>In the record, the run node holds only two settings:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/waam-2026-002/procedure</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Procedure</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">waam-2026-002"</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/waam-er70s6-pulse-v2-groupB</span>
+<span class="w">  </span><span class="nt">number_of_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+<span class="w">  </span><span class="nt">toolpath_program</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">files/wall_220x6x85_bidir.mpf</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"CNC</span><span class="nv"> </span><span class="s">program"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p><strong>Rules:</strong></p>
+<ul>
+<li><strong>A setting stated on a node replaces the same setting of every template further up.</strong> This includes list-valued settings: a list is one setting, and the list closest to the run says which entries apply. When a run changes the speed of one of two wire feeds, the run node lists both feeds (<a href="../working-with-data/use-cases/#uc3">UC3</a>). An entry of a material-feed list that leaves details out takes them from the entry for the same material further up.</li>
+<li><strong>Run nodes have their own IRI</strong> (<code>…/procedure</code>), so a later dataset can point to exactly this plan.</li>
+<li><strong>A new version of a template gets a new record</strong> with <code>previous_version</code> pointing to the old one. Older runs keep pointing to the version they used, so their records stay correct.</li>
+<li><strong>The status decides what a form offers:</strong> <code>active</code> templates for new runs, <code>draft</code> only to their authors, <code>retired</code> only for reading old records.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Open: removing an inherited setting</p>
+<p>In the example above, the group variant switched from a temperature-triggered dwell to a fixed dwell time. Yet the SOP's interpass limit of 400 °C is still inherited. dp_MSE has no way yet to say "this setting does not apply any more". The two candidates are an explicit "not applicable" marker on named slots, or rules that tie dependent settings together, such as dwell logic and interpass temperature.</p>
+</div>
+<h3 id="resolving-effective-settings-in-sparql">Resolving effective settings in SPARQL</h3>
+<p>In RDF, <code>based_on</code> becomes <code>prov:wasDerivedFrom</code>, and every named setting has its own property in the <code>dp_mse:</code> namespace. The effective settings of a run node are then one query:</p>
+<div class="highlight"><pre><span></span><code><span class="c"># Effective named settings of a run node: for every setting, the value stated closest to the run.</span>
+<span class="k">PREFIX</span> <span class="nn">prov</span><span class="p">:</span>   <span class="nl">&lt;http://www.w3.org/ns/prov#&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">qudt</span><span class="p">:</span>   <span class="nl">&lt;http://qudt.org/schema/qudt/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">dp_mse</span><span class="p">:</span> <span class="nl">&lt;https://w3id.org/HendrikBorgelt/dp_MSE/&gt;</span>
+
+<span class="k">SELECT</span> <span class="nv">?setting</span> <span class="nv">?value</span> <span class="nv">?unit</span> <span class="nv">?source</span>
+<span class="k">WHERE</span> <span class="p">{</span>
+  <span class="k">VALUES</span> <span class="nv">?run_node</span> <span class="p">{</span> <span class="nl">&lt;http://example.org/run/tandem-2026-003/procedure&gt;</span> <span class="p">}</span>
+
+  <span class="nv">?run_node</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">wasDerivedFrom</span><span class="o">*</span> <span class="nv">?source</span> <span class="p">.</span>
+  <span class="nv">?source</span> <span class="nv">?setting</span> <span class="nv">?object</span> <span class="p">.</span>
+  <span class="k">FILTER</span> <span class="p">(</span><span class="nf">STRSTARTS</span><span class="p">(</span><span class="nf">STR</span><span class="p">(</span><span class="nv">?setting</span><span class="p">),</span> <span class="nf">STR</span><span class="p">(</span><span class="nn">dp_mse</span><span class="p">:)))</span>
+  <span class="k">FILTER</span> <span class="p">(</span><span class="nv">?setting</span> <span class="k">NOT IN</span> <span class="p">(</span><span class="nn">dp_mse</span><span class="p">:</span><span class="nt">record_type</span><span class="p">,</span> <span class="nn">dp_mse</span><span class="p">:</span><span class="nt">template_status</span><span class="p">,</span> <span class="nn">dp_mse</span><span class="p">:</span><span class="nt">template_version</span><span class="p">,</span>
+                           <span class="nn">dp_mse</span><span class="p">:</span><span class="nt">configures</span><span class="p">))</span>
+  <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?object</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">value</span> <span class="nv">?number</span> <span class="p">.</span> <span class="p">}</span>
+  <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?object</span> <span class="nn">qudt</span><span class="p">:</span><span class="nt">unit</span> <span class="nv">?unit</span> <span class="p">.</span> <span class="p">}</span>
+  <span class="k">BIND</span> <span class="p">(</span><span class="nf">COALESCE</span><span class="p">(</span><span class="nv">?number</span><span class="p">,</span> <span class="nv">?object</span><span class="p">)</span> <span class="k">AS</span> <span class="nv">?value</span><span class="p">)</span>
+
+  <span class="c"># keep only the closest statement: no node between the run and ?source states the setting</span>
+  <span class="k">FILTER</span> <span class="nf">NOT EXISTS</span> <span class="p">{</span>
+    <span class="nv">?run_node</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">wasDerivedFrom</span><span class="o">*</span> <span class="nv">?closer</span> <span class="p">.</span>
+    <span class="nv">?closer</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">wasDerivedFrom</span><span class="o">+</span> <span class="nv">?source</span> <span class="p">.</span>
+    <span class="nv">?closer</span> <span class="nv">?setting</span> <span class="nv">?other</span> <span class="p">.</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">ORDER BY</span> <span class="nv">?setting</span>
+</code></pre></div>
+<p>Generic attributes (<a href="#pattern-5-named-settings-and-generic-attributes">pattern 5</a>) all use the same property (<code>dcterms:relation</code>). For them, "the same setting" means the same attribute type (<code>dcterms:type</code>), or the same title when there is no type:</p>
+<div class="highlight"><pre><span></span><code><span class="k">PREFIX</span> <span class="nn">prov</span><span class="p">:</span>    <span class="nl">&lt;http://www.w3.org/ns/prov#&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">dcterms</span><span class="p">:</span> <span class="nl">&lt;http://purl.org/dc/terms/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">qudt</span><span class="p">:</span>    <span class="nl">&lt;http://qudt.org/schema/qudt/&gt;</span>
+
+<span class="k">SELECT</span> <span class="nv">?setting</span> <span class="nv">?value</span> <span class="nv">?unit</span> <span class="nv">?source</span>
+<span class="k">WHERE</span> <span class="p">{</span>
+  <span class="k">VALUES</span> <span class="nv">?run_node</span> <span class="p">{</span> <span class="nl">&lt;http://example.org/run/boring-2026-017/procedure&gt;</span> <span class="p">}</span>
+
+  <span class="nv">?run_node</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">wasDerivedFrom</span><span class="o">*</span> <span class="nv">?source</span> <span class="p">.</span>
+  <span class="nv">?source</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">relation</span> <span class="nv">?attribute</span> <span class="p">.</span>
+  <span class="nv">?attribute</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">value</span> <span class="nv">?value</span> <span class="p">.</span>
+  <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?attribute</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">type</span> <span class="nv">?type</span> <span class="p">.</span> <span class="p">}</span>
+  <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?attribute</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">title</span> <span class="nv">?title</span> <span class="p">.</span> <span class="p">}</span>
+  <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?attribute</span> <span class="nn">qudt</span><span class="p">:</span><span class="nt">unit</span> <span class="nv">?unit</span> <span class="p">.</span> <span class="p">}</span>
+  <span class="k">BIND</span> <span class="p">(</span><span class="nf">COALESCE</span><span class="p">(</span><span class="nv">?type</span><span class="p">,</span> <span class="nv">?title</span><span class="p">)</span> <span class="k">AS</span> <span class="nv">?setting</span><span class="p">)</span>
+
+  <span class="k">FILTER</span> <span class="nf">NOT EXISTS</span> <span class="p">{</span>
+    <span class="nv">?run_node</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">wasDerivedFrom</span><span class="o">*</span> <span class="nv">?closer</span> <span class="p">.</span>
+    <span class="nv">?closer</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">wasDerivedFrom</span><span class="o">+</span> <span class="nv">?source</span> <span class="p">.</span>
+    <span class="nv">?closer</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">relation</span> <span class="nv">?other</span> <span class="p">.</span>
+    <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?other</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">type</span> <span class="nv">?other_type</span> <span class="p">.</span> <span class="p">}</span>
+    <span class="k">OPTIONAL</span> <span class="p">{</span> <span class="nv">?other</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">title</span> <span class="nv">?other_title</span> <span class="p">.</span> <span class="p">}</span>
+    <span class="k">FILTER</span> <span class="p">(</span><span class="nf">COALESCE</span><span class="p">(</span><span class="nv">?other_type</span><span class="p">,</span> <span class="nv">?other_title</span><span class="p">)</span> <span class="o">=</span> <span class="nv">?setting</span><span class="p">)</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">ORDER BY</span> <span class="nv">?setting</span>
+</code></pre></div>
+<p>Both queries were run on the RDF of the use cases. The <a href="../working-with-data/use-cases/">use cases</a> show their results.</p>
+<h2 id="pattern-4-process-chains-and-material-states">Pattern 4: Process chains and material states</h2>
+<p>A part goes through several steps. dp_MSE links them in two ways:</p>
+<ul>
+<li><strong>Steps to things:</strong> a step <code>used_material</code> and <code>used_workpiece</code>, and it <code>generated_item</code> (workpieces or specimens). A thing points back with <code>was_generated_by</code>.</li>
+<li><strong>Steps to steps:</strong> <code>precedes</code> orders the steps of a chain, including measurements that happen between manufacturing steps.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TB
+  wire[("Material&lt;br/&gt;wire lot 4711")]
+  build(["DEDDeposition"])
+  wall["Workpiece&lt;br/&gt;wall, as built"]
+  ht(["ManufacturingProcess&lt;br/&gt;stress relief"])
+  wallsr["Workpiece&lt;br/&gt;wall, stress-relieved"]
+  cut(["ManufacturingProcess&lt;br/&gt;wire EDM cutting"])
+  spec["Specimen V2"]
+
+  wire -. used_material .-&gt; build
+  build -- generated_item --&gt; wall
+  build -- precedes --&gt; ht
+  wall -- used_workpiece --&gt; ht
+  ht -- generated_item --&gt; wallsr
+  wallsr -. derived_from .-&gt; wall
+  ht -- precedes --&gt; cut
+  wallsr -- used_workpiece --&gt; cut
+  cut -- generated_item --&gt; spec
+  spec -. derived_from .-&gt; wallsr</code></pre>
+<p><strong>A step that changes the material creates a new record.</strong> The stress-relieved wall is a new <code>Workpiece</code>, <code>derived_from</code> the as-built one. The specimens point to the stress-relieved state. A query for "specimens from heat-treated walls" then works without reading free text.</p>
+<table>
+<thead>
+<tr>
+<th>New record (new IRI)</th>
+<th>Same record (same IRI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>heat treatment, machining, surface treatment, repair, further deposition, joining</td>
+<td>non-destructive measurements (CT, scanning, weighing), storage, transport</td>
+</tr>
+</tbody>
+</table>
+<p>The cost is one more record per state-changing step. A form can create it automatically when such a step is recorded. <code>condition_designation</code> gives each state a readable name, e.g. "as built" or "stress-relieved". A purchased blank without a recorded history points to its material lot with <code>made_of</code>.</p>
+<h2 id="pattern-5-named-settings-and-generic-attributes">Pattern 5: Named settings and generic attributes</h2>
+<p>A setting can be recorded in two ways:</p>
+<ol>
+<li><strong>As a named slot</strong>, e.g. <code>travel_speed</code> or <code>indent_spacing</code>. A named slot has a description, a typical unit and its own RDF property (<code>dp_mse:travel_speed</code>), so forms, validation and queries know it. Named settings whose values are quantities specialise the DCAT-AP+ slot <code>has_quantitative_attribute</code>. Text-valued ones specialise <code>has_qualitative_attribute</code>. That is why they are lists.</li>
+<li><strong>As a generic attribute</strong>, i.e. an entry of <code>has_quantitative_attribute</code> or <code>has_qualitative_attribute</code>. Its <code>type</code> is a term from an <strong>attribute-type vocabulary</strong>, and it carries a readable <code>title</code>:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nt">has_quantitative_attribute</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"cutting</span><span class="nv"> </span><span class="s">speed"</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">cutting_speed</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"cutting</span><span class="nv"> </span><span class="s">speed"</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">180</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unit:M-PER-MIN</span>
+<span class="w">    </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quantitykind:Speed</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Use a named slot when the setting …</th>
+<th>Use a generic attribute when the setting …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>is reported for most runs of the technique</td>
+<td>is reported only sometimes, or only for some variants</td>
+</tr>
+<tr>
+<td>is compared across studies, or used to select data</td>
+<td>mainly documents the run</td>
+</tr>
+<tr>
+<td>is often changed in run nodes</td>
+<td>rarely changes</td>
+</tr>
+</tbody>
+</table>
+<p>Each module has an attribute-type vocabulary for settings that did not get a named slot:</p>
+<ul>
+<li><a href="../modules/core/#equipmentattributetypeenum">EquipmentAttributeTypeEnum</a> and <a href="../modules/core/#materialattributetypeenum">MaterialAttributeTypeEnum</a> (core);</li>
+<li><a href="../modules/deposition/#depositionattributetypeenum">DepositionAttributeTypeEnum</a>;</li>
+<li><a href="../modules/processing/#processingattributetypeenum">ProcessingAttributeTypeEnum</a>;</li>
+<li><a href="../modules/characterization/#characterizationattributetypeenum">CharacterizationAttributeTypeEnum</a>.</li>
+</ul>
+<p>Every value has the IRI <code>dp_mse_vocab:&lt;value&gt;</code>, a description, a typical unit and mappings to ontologies. <strong>Always give the <code>type</code> when a matching value exists.</strong> Two generic attributes are then the same setting when their types are equal, whatever their titles say. Without a type, only the title can match them, and "feed" versus "feed rate" breaks the override.</p>
+<p><a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/Material-002.yaml"><code>Material-002.yaml</code></a> shows both kinds on one powder lot:</p>
+<ul>
+<li><code>particle_size_d50</code> is a named slot;</li>
+<li>D10, D90 and flowability are generic attributes, typed <code>dp_mse_vocab:particle_size_d10</code> and so on.</li>
+</ul>
+<h2 id="pattern-6-values">Pattern 6: Values</h2>
+<p>Every number in dp_MSE is a <code>Quantity</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">interpass_temperature</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">    </span><span class="nt">lower_bound</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span>
+<span class="w">    </span><span class="nt">upper_bound</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unit:DEG_C</span>
+<span class="w">    </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quantitykind:Temperature</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code> (required)</td>
+<td>the number</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>a QUDT unit, e.g. <code>unit:MilliM</code>, <code>unit:DEG_C</code>, <code>unit:M-PER-MIN</code></td>
+</tr>
+<tr>
+<td><code>has_quantity_type</code> (required)</td>
+<td>a QUDT quantity kind, e.g. <code>quantitykind:Length</code>; it tells a wire feed <em>speed</em> from a powder <em>mass flow</em> in the same slot</td>
+</tr>
+<tr>
+<td><code>value_role</code></td>
+<td><code>specified</code> (setpoint; the default when absent), <code>nominal</code> (datasheet, certificate or design value), <code>measured</code> (copied from a measurement), <code>derived</code> (calculated; say how in <code>derivation</code>)</td>
+</tr>
+<tr>
+<td><code>lower_bound</code>, <code>upper_bound</code></td>
+<td>a tolerance or a window around the value</td>
+</tr>
+<tr>
+<td><code>reported_value</code></td>
+<td>the value as written in the source, e.g. "15.2 s/50 g"</td>
+</tr>
+<tr>
+<td><code>uncertainty</code>, <code>number_of_values</code>, <code>statistic</code></td>
+<td>for measured values: the spread, how many values, and which statistic (<code>mean</code>, <code>median</code>, <code>rms</code>, <code>minimum</code>, <code>maximum</code>, <code>single_value</code>)</td>
+</tr>
+<tr>
+<td><code>derivation</code></td>
+<td>for derived values: method, input quantities, assumed constants</td>
+</tr>
+</tbody>
+</table>
+<p>A derived value carries its own recipe:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">deposition_efficiency</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">72</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unit:PERCENT</span>
+<span class="w">    </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quantitykind:MassFraction</span>
+<span class="w">    </span><span class="nt">value_role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived</span>
+<span class="w">    </span><span class="nt">derivation</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">derivation_method</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">ex</span><span class="p p-Indicator">:</span><span class="nv">method/mass-balance</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"deposit</span><span class="nv"> </span><span class="s">mass</span><span class="nv"> </span><span class="s">over</span><span class="nv"> </span><span class="s">delivered</span><span class="nv"> </span><span class="s">powder</span><span class="nv"> </span><span class="s">mass"</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">derivation_input</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"deposit</span><span class="nv"> </span><span class="s">mass"</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">412</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">GM</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Mass</span><span class="p p-Indicator">,</span><span class="nt"> value_role</span><span class="p">:</span><span class="w"> </span><span class="nv">measured</span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"delivered</span><span class="nv"> </span><span class="s">powder</span><span class="nv"> </span><span class="s">mass"</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">572</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">GM</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Mass</span><span class="p p-Indicator">,</span><span class="nt"> value_role</span><span class="p">:</span><span class="w"> </span><span class="nv">derived</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Units on slots and units in values</p>
+<p>Each quantity slot names a <em>typical unit</em> in the schema, as a UCUM code: <code>mm</code>, <code>Cel</code>, <code>m/min</code>. It is a hint for forms. The unit that counts is the QUDT unit stated in each value.</p>
+</div>
+<h2 id="pattern-7-terms-and-vocabularies">Pattern 7: Terms and vocabularies</h2>
+<p>Kinds of things and processes, measured properties, models and methods are <strong>terms</strong>: objects with an <code>id</code> (an IRI) and a <code>title</code>. Terms are recorded as DCAT-AP+ <code>DefinedTerm</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">pyrometer</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"pyrometer"</span><span class="p p-Indicator">}</span>
+<span class="nt">investigated_property</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">residual_stress</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"residual</span><span class="nv"> </span><span class="s">stress"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>dp_MSE uses two kinds of value lists:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Closed enumeration</th>
+<th>Open vocabulary (binding)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot range</td>
+<td>the enumeration itself, e.g. <code>template_status: active</code></td>
+<td><code>DefinedTerm</code>, with a recommended binding to an enumeration</td>
+</tr>
+<tr>
+<td>Other values</td>
+<td>invalid</td>
+<td>allowed: use a term of your own with <code>id</code> and <code>title</code></td>
+</tr>
+<tr>
+<td>Used for</td>
+<td>small, stable lists: value roles, orientations, segment kinds, test validity</td>
+<td>long lists that will grow: device kinds, investigated properties, model kinds</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td><a href="../modules/core/#valueroleenum">ValueRoleEnum</a>, <a href="../modules/processing/#segmentkindenum">SegmentKindEnum</a></td>
+<td><a href="../modules/core/#devicekindenum">DeviceKindEnum</a>, <a href="../modules/core/#investigatedpropertyenum">InvestigatedPropertyEnum</a>, <a href="../modules/simulation/#modelkindenum">ModelKindEnum</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>dp_MSE gives every vocabulary value its own IRI</strong> in the namespace <code>dp_mse_vocab:</code> (<code>https://w3id.org/HendrikBorgelt/dp_MSE/vocab/</code>). Ontology terms are attached as <strong>mappings</strong>, never used as the identity:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">upslope_time</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Time over which the current rises to its process value after ignition.</span>
+<span class="w">  </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dp_mse_vocab:upslope_time</span>
+<span class="w">  </span><span class="nt">close_mappings</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hto:HTO_0000008</span>
+</code></pre></div>
+<p>Why not use the ontology terms directly?</p>
+<ul>
+<li><strong>Stability:</strong> ontologies such as PMDco are still changing. A dp_MSE IRI stays the same when a mapping target is renamed or deprecated. Only the mapping is updated.</li>
+<li><strong>Precision:</strong> a mapping says <em>how</em> close a term is: exact, close, broad, narrow or related. Many settings have only a broader ontology term, e.g. "a temperature" or "a process parameter".</li>
+<li><strong>One identity per concept:</strong> a slot (<code>dp_mse:interpass_temperature</code>) and a vocabulary value (<code>dp_mse_vocab:…</code>) never share an IRI.</li>
+</ul>
+<p>The mappings are listed next to every class, slot and value on the module pages.</p>
+<h2 id="pattern-8-subclasses-in-lists">Pattern 8: Subclasses in lists</h2>
+<p>Several slots accept a class <em>and its subclasses</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Range</th>
+<th>Holds e.g.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>realized_plan</code> of a <code>ManufacturingProcess</code> or <code>Characterization</code></td>
+<td><code>Procedure</code></td>
+<td><code>HeatTreatmentProcedure</code>, <code>HardnessTestProcedure</code>, <code>DiffractionProcedure</code></td>
+</tr>
+<tr>
+<td><code>realized_plan</code> of a <code>DEDDeposition</code></td>
+<td><code>DEDProcedure</code></td>
+<td><code>WAAMProcedure</code>, <code>LaserDEDProcedure</code></td>
+</tr>
+<tr>
+<td><code>procedures</code> of the registry</td>
+<td><code>Procedure</code></td>
+<td>every procedure class</td>
+</tr>
+<tr>
+<td><code>uses_configuration</code></td>
+<td><code>DeviceConfiguration</code></td>
+<td><code>SensorConfiguration</code></td>
+</tr>
+<tr>
+<td><code>tools</code>, <code>materials</code> of the registry</td>
+<td><code>Tool</code>, <code>Material</code></td>
+<td><code>CuttingTool</code>, <code>Lubricant</code></td>
+</tr>
+<tr>
+<td><code>was_generated_by</code> of a <code>CharacterizationDataset</code></td>
+<td><code>Characterization</code></td>
+<td><code>TensileTest</code></td>
+</tr>
+</tbody>
+</table>
+<p>Such an entry names its class in <code>record_type</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LaserDEDProcedure</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/ldded-2026-031/procedure</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/ldded-316l-wall-v1</span>
+<span class="w">  </span><span class="nt">laser_power</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1800</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">W</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Power</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>The validator then checks the entry against <code>LaserDEDProcedure</code>. Without <code>record_type</code>, the entry is read as a <code>DEDProcedure</code>, and <code>laser_power</code> would be rejected. The use-case files also give <code>record_type</code> where it repeats the range (e.g. <code>record_type: Characterization</code>). This is not required, but it makes the files easier to read.</p>
+<div class="admonition warning">
+<p class="admonition-title">In RDF, <code>record_type</code> is a plain value</p>
+<p>The converter writes the class of such an entry as a plain value, <code>dp_mse:record_type "LaserDEDProcedure"</code>, and often adds no <code>rdf:type</code>. Where it adds one, it is the <code>class_uri</code> of the class, which many classes share: every procedure class has <code>prov:Plan</code>, and machines get <code>prov:Agent</code>. To select all laser DED procedures in SPARQL, filter on <code>dp_mse:record_type</code>. See <a href="../about/#known-limitations">known limitations</a>.</p>
+</div>
+<h2 id="pattern-9-setting-bundles-and-overrides-inside-a-plan">Pattern 9: Setting bundles and overrides inside a plan</h2>
+<p>The deposition processes share many settings. Arc, laser and electron-beam DED all have a travel speed, a layer height, an interpass temperature and a shielding gas. dp_MSE defines each setting once, in a <strong>mixin</strong> (a setting bundle), and lets the procedure classes combine the bundles:</p>
+<pre class="mermaid"><code>classDiagram
+  direction LR
+  class DEDProcedure
+  class WAAMProcedure
+  class LaserDEDProcedure
+  class ElectronBeamDEDProcedure
+  class DepositionPathSettingsMixin
+  &lt;&lt;mixin&gt;&gt; DepositionPathSettingsMixin
+  class AtmosphereSettingsMixin
+  &lt;&lt;mixin&gt;&gt; AtmosphereSettingsMixin
+  class ThermalManagementSettingsMixin
+  &lt;&lt;mixin&gt;&gt; ThermalManagementSettingsMixin
+  class MultiMaterialDesignMixin
+  &lt;&lt;mixin&gt;&gt; MultiMaterialDesignMixin
+  class ArcSourceSettingsMixin
+  &lt;&lt;mixin&gt;&gt; ArcSourceSettingsMixin
+  class LaserSourceSettingsMixin
+  &lt;&lt;mixin&gt;&gt; LaserSourceSettingsMixin
+  class ElectronBeamSettingsMixin
+  &lt;&lt;mixin&gt;&gt; ElectronBeamSettingsMixin
+  class WireFeedSettingsMixin
+  &lt;&lt;mixin&gt;&gt; WireFeedSettingsMixin
+  class PowderFeedSettingsMixin
+  &lt;&lt;mixin&gt;&gt; PowderFeedSettingsMixin
+
+  DEDProcedure &lt;|-- WAAMProcedure
+  DEDProcedure &lt;|-- LaserDEDProcedure
+  DEDProcedure &lt;|-- ElectronBeamDEDProcedure
+  DepositionPathSettingsMixin &lt;|.. DEDProcedure
+  AtmosphereSettingsMixin &lt;|.. DEDProcedure
+  ThermalManagementSettingsMixin &lt;|.. DEDProcedure
+  MultiMaterialDesignMixin &lt;|.. DEDProcedure
+  ArcSourceSettingsMixin &lt;|.. WAAMProcedure
+  WireFeedSettingsMixin &lt;|.. WAAMProcedure
+  LaserSourceSettingsMixin &lt;|.. LaserDEDProcedure
+  PowderFeedSettingsMixin &lt;|.. LaserDEDProcedure
+  WireFeedSettingsMixin &lt;|.. LaserDEDProcedure
+  ElectronBeamSettingsMixin &lt;|.. ElectronBeamDEDProcedure
+  WireFeedSettingsMixin &lt;|.. ElectronBeamDEDProcedure</code></pre>
+<p>The same bundles carry the <strong>overrides inside a plan</strong>. These are settings that apply only to some layers or regions:</p>
+<ul>
+<li><strong><code>LayerBlock</code></strong>: a range of layers (<code>first_layer</code>, <code>last_layer</code>) with the settings that differ there. Every DED setting can be stated. A procedure lists its blocks in <code>layer_schedule</code>.</li>
+<li><strong><code>ExposureParameterSet</code></strong>: the beam settings for one region of a powder bed part (<code>region_kind</code>: contour, infill, down-skin, …). A <code>PBFProcedure</code> lists them in <code>exposure_parameter_sets</code>.</li>
+<li><strong><code>MaterialFeed</code></strong>: one feedstock stream: which material lot, through which feeder, at which rate, with which designed share. A procedure lists the feeds in <code>material_feeds</code>, and a layer block can change them, e.g. for graded builds.</li>
+</ul>
+<p>The rule is the same as for templates: <strong>the closest statement wins.</strong> For layer <em>n</em>, a setting comes from the block that contains <em>n</em> if the block states it, and from the procedure otherwise. A block's <code>material_feeds</code> say which feeds run in its layers. An entry that only names its material, as in the example below, takes the feeding device and the rate from the procedure's entry for the same material. An example from <a href="https://github.com/HendrikBorgelt/DCAT_AP_Plus_Material_Science_Engineering/blob/main/tests/data/valid/LaserDEDProcedure-001.yaml"><code>LaserDEDProcedure-001.yaml</code></a>, a wall graded from 316L to Inconel 625:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">laser_power</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1800</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">W</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Power</span><span class="p p-Indicator">}</span>
+<span class="nt">layer_schedule</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">first_layer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">21</span>
+<span class="w">    </span><span class="nt">last_layer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span>
+<span class="w">    </span><span class="nt">material_feeds</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">fed_material</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:material/powder-316l-lot-2026-17</span>
+<span class="w">        </span><span class="nt">designed_fraction</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">50</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">PERCENT</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">MassFraction</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">fed_material</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:material/powder-in625-lot-2026-03</span>
+<span class="w">        </span><span class="nt">designed_fraction</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">50</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">PERCENT</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">MassFraction</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">laser_power</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1900</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">W</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Power</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>Layers 21 to 40 use both powders at equal shares and 1900 W. All other layers use 1800 W.</p>
+<h2 id="pattern-10-metadata-and-data">Pattern 10: Metadata and data</h2>
+<p>dp_MSE describes data; it does not hold it:</p>
+<ul>
+<li>curves, images, volumes, signals and logs stay in files;</li>
+<li>result values (strengths, hardness values, stress values) also stay in files.</li>
+</ul>
+<p>The record says what the data means and how it came about:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Where it is answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What was measured?</td>
+<td><code>investigated_property</code> of the activity, from <a href="../modules/core/#investigatedpropertyenum">InvestigatedPropertyEnum</a></td>
+</tr>
+<tr>
+<td>Which signals does the machine log contain, and how are they indexed?</td>
+<td><code>MachineLog</code>: <code>log_source</code>, <code>logged_variable</code>, <code>log_index</code>, <code>log_file</code></td>
+</tr>
+<tr>
+<td>How were several signal sources aligned in time and space?</td>
+<td><code>time_synchronisation</code>, <code>spatial_registration_method</code> of <code>ProcessMonitoring</code></td>
+</tr>
+<tr>
+<td>Where are gaps or faults in the data?</td>
+<td><code>data_quality_annotations</code> (<code>ProcessEvent</code>: when, at which layer, what)</td>
+</tr>
+<tr>
+<td>What is a reported residual stress an average of?</td>
+<td><code>ResidualStressResult</code>: stress kind, component, information depth, prior loading</td>
+</tr>
+<tr>
+<td>How was a value derived?</td>
+<td><code>derivation</code> of the <code>Quantity</code></td>
+</tr>
+</tbody>
+</table>
+<p>A few figures may be copied into the record as quantities with <code>value_role: measured</code>, e.g. a mean current from the machine log or the measured density used to select samples. The full results stay in the dataset's files.</p>
+<h2 id="pattern-11-experimental-designs">Pattern 11: Experimental designs</h2>
+<p>A parameter study is a set of runs that belong together. dp_MSE records the design once, as a registry record, and lets every run point to it:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># the design (registry)</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:doe/ldded-316l-power-speed</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Laser</span><span class="nv"> </span><span class="s">power</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">travel</span><span class="nv"> </span><span class="s">speed</span><span class="nv"> </span><span class="s">screening,</span><span class="nv"> </span><span class="s">316L</span><span class="nv"> </span><span class="s">walls"</span>
+<span class="nt">design_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">full_factorial</span>
+<span class="nt">design_factors</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">factor_setting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">laser_power</span>
+<span class="w">    </span><span class="nt">factor_levels</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1400</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">W</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Power</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1800</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">W</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Power</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">factor_setting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">travel_speed</span>
+<span class="w">    </span><span class="nt">factor_levels</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM-PER-SEC</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Speed</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">12</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM-PER-SEC</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Speed</span><span class="p p-Indicator">}</span>
+<span class="nt">design_responses</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">dp_mse_vocab</span><span class="p p-Indicator">:</span><span class="nv">relative_density</span><span class="p p-Indicator">,</span><span class="nt"> title</span><span class="p">:</span><span class="w"> </span><span class="s">"relative</span><span class="nv"> </span><span class="s">density"</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># one run of the design</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:run/ldded-2026-031</span>
+<span class="nt">part_of_design</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:doe/ldded-316l-power-speed</span>
+<span class="nt">design_point</span><span class="p">:</span><span class="w"> </span><span class="s">"P2-V1"</span>
+<span class="nt">realized_plan</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">record_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LaserDEDProcedure</span>
+<span class="w">  </span><span class="nt">based_on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ex:sop/ldded-316l-wall-v1</span>
+<span class="w">  </span><span class="nt">laser_power</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">1800</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">W</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Power</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">travel_speed</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">unit</span><span class="p p-Indicator">:</span><span class="nv">MilliM-PER-SEC</span><span class="p p-Indicator">,</span><span class="nt"> has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="nv">quantitykind</span><span class="p p-Indicator">:</span><span class="nv">Speed</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p><code>factor_setting</code> names the slot that is varied, so the factor values of each run can be read from its run node. We recommend that the run node states every factor, even when its value equals the SOP's. The design point then stays readable without resolving the template chain.</p>
+<hr/>
+<h2 id="in-rdf">In RDF</h2>
+<p>The slots map to standard vocabularies wherever DCAT-AP+ does. dp_MSE's own slots get IRIs in <code>dp_mse:</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>RDF property</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code>, <code>description</code>, <code>type</code></td>
+<td><code>dcterms:title</code>, <code>dcterms:description</code>, <code>dcterms:type</code></td>
+</tr>
+<tr>
+<td><code>title</code> of a term (<code>DefinedTerm</code>)</td>
+<td><code>schema:name</code></td>
+</tr>
+<tr>
+<td><code>was_generated_by</code>, <code>generated_item</code></td>
+<td><code>prov:wasGeneratedBy</code>, <code>prov:generated</code></td>
+</tr>
+<tr>
+<td><code>realized_plan</code>, <code>evaluated_entity</code>, <code>used_material</code>, <code>used_workpiece</code></td>
+<td><code>prov:used</code></td>
+</tr>
+<tr>
+<td><code>evaluated_activity</code></td>
+<td><code>prov:wasInformedBy</code></td>
+</tr>
+<tr>
+<td><code>used_machine</code>, <code>used_tool</code></td>
+<td><code>prov:wasAssociatedWith</code></td>
+</tr>
+<tr>
+<td><code>based_on</code>, <code>derived_from</code></td>
+<td><code>prov:wasDerivedFrom</code></td>
+</tr>
+<tr>
+<td><code>previous_version</code></td>
+<td><code>prov:wasRevisionOf</code></td>
+</tr>
+<tr>
+<td><code>started_at_time</code></td>
+<td><code>prov:startedAtTime</code></td>
+</tr>
+<tr>
+<td><code>is_about_entity</code>, <code>is_about_activity</code></td>
+<td><code>dcterms:subject</code></td>
+</tr>
+<tr>
+<td><code>has_part</code>, <code>part_of</code></td>
+<td><code>dcterms:hasPart</code>, <code>dcterms:isPartOf</code></td>
+</tr>
+<tr>
+<td><code>has_quantitative_attribute</code>, <code>has_qualitative_attribute</code> (generic)</td>
+<td><code>dcterms:relation</code></td>
+</tr>
+<tr>
+<td><code>value</code>, <code>unit</code>, <code>has_quantity_type</code></td>
+<td><code>prov:value</code>, <code>qudt:unit</code>, <code>qudt:hasQuantityKind</code></td>
+</tr>
+<tr>
+<td>named settings, <code>precedes</code>, <code>uses_configuration</code>, <code>configures</code>, <code>made_of</code>, <code>record_type</code>, <code>investigated_property</code>, …</td>
+<td><code>dp_mse:&lt;slot name&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Several slots share one PROV property, e.g. <code>realized_plan</code> and <code>evaluated_entity</code> both become <code>prov:used</code>. Queries tell them apart by the class of the object, or by the dp_MSE slot where there is one.</p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.tabs.link", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../js/trainer-loader.js"></script>
+</body>
+</html>

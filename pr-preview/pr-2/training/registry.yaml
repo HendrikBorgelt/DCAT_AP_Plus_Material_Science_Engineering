@@ -1,0 +1,47 @@
+# Simulated registry of the training pages, part 2.
+#
+# In the exercises, the records of the example registries
+# (tests/data/valid/Registry-*.yaml) and the records below "already exist": they can be
+# picked by their IRI instead of being described again. This file adds what the
+# exercises need and the examples lack. It is a Registry record and is checked like one
+# by scripts/gen_trainer_schema.py. Illustrative values; IRIs are invented.
+
+procedures:
+  # The stress-relief SOP of Registry-uc1 as a structured procedure: ordered segments.
+  - id: ex:sop/stress-relief-600c-v2
+    record_type: HeatTreatmentProcedure
+    title: "SOP stress relief 600 °C (segments)"
+    template_version: "2"
+    template_status: active
+    type: {id: ex:vocab/stress-relief-annealing, title: "stress-relief annealing"}
+    furnace_atmosphere:
+      - value: "argon"
+    treatment_segments:
+      - segment_kind: heating
+        target_temperature:
+          - {value: 600, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+      - segment_kind: holding
+        target_temperature:
+          - {value: 600, unit: unit:DEG_C, has_quantity_type: quantitykind:Temperature}
+        holding_time:
+          - {value: 2, unit: unit:HR, has_quantity_type: quantitykind:Time}
+      - segment_kind: cooling
+        cooling_medium: furnace
+
+  # Template of the thermomechanical model that simulations of WAAM walls are based on.
+  - id: ex:sop/waam-wall-tm-fe-v1
+    record_type: SimulationProcedure
+    title: "Thermomechanical FE model of WAAM walls"
+    template_version: "1"
+    template_status: active
+    model_kind:
+      id: dp_mse_vocab:thermomechanical_fe_simulation
+      title: "thermomechanical FE simulation"
+    heat_source_model:
+      id: dp_mse_vocab:double_ellipsoid_heat_source
+      title: "double-ellipsoid heat source"
+    simulation_software: "PLACEHOLDER FE code 2025.1"
+    discretisation: "hexahedral elements, 0.5 mm in the deposit; element activation"
+    time_step:
+      - {value: 0.2, unit: unit:SEC, has_quantity_type: quantitykind:Time}
+    model_calibrations: [ex:calibration/waam-heat-source-er70s6-v1]
