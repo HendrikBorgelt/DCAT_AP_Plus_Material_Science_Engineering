@@ -13,14 +13,16 @@
  * followed: they are listed on the node (data.refs).
  */
 import { edgeFor } from '../graph';
+import { typeFamily } from '../pattern';
 
 export const X_STEP = 540;
 const GAP = 56;
+const TYPE_HEIGHT = 80; // the type drop-down at the top of some nodes
 
-function estimateHeight(schema, node) {
+function estimateHeight(schema, node, hasType) {
   const { className, shown = [], existing, lockedBy } = node.data;
   if (existing || lockedBy) return 60 + 22 * Math.min(shown.length, 8);
-  let h = 52 + 36; // header + "add field"
+  let h = 52 + 36 + (hasType?.(className) ? TYPE_HEIGHT : 0); // header + "add field" + type
   for (const name of shown) {
     const s = schema.slot(className, name);
     if (!s) continue;
@@ -187,7 +189,8 @@ export function recordsToGraph(entries, schema, pattern, catalog = null) {
     b.addChild(source, target);
   }
 
-  layoutTree(b.nodes, roots, b.children, schema);
+  const hasType = className => !!catalog?.choiceOf(className) || !!typeFamily(pattern, schema, className);
+  layoutTree(b.nodes, roots, b.children, schema, hasType);
   return { nodes: b.nodes, edges: b.edges };
 }
 
@@ -215,9 +218,9 @@ export function existingSubgraph(entry, schema, pattern, rootId, anchor) {
 }
 
 /** Left-to-right tree layout: every node is placed once, below its first parent. */
-export function layoutTree(nodes, roots, children, schema) {
+export function layoutTree(nodes, roots, children, schema, hasType) {
   const byId = new Map(nodes.map(n => [n.id, n]));
-  const height = id => estimateHeight(schema, byId.get(id));
+  const height = id => estimateHeight(schema, byId.get(id), hasType);
   const placed = new Set();
   const span = new Map();
 

@@ -20,6 +20,14 @@ export const isEmpty = v =>
   (Array.isArray(v) && v.every(isEmpty)) ||
   (typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(isEmpty));
 
+const NUMBERS = ['value', 'lower_bound', 'upper_bound'];
+
+/** True if a slot of a node says something; a quantity needs a number, a unit is not enough. */
+export function slotHasValue(slot, v) {
+  if (slot?.kind !== 'quantity') return !isEmpty(v);
+  return (Array.isArray(v) ? v : [v]).some(r => NUMBERS.some(k => !isEmpty(r?.[k])));
+}
+
 function convertScalar(slot, v) {
   if (typeof v !== 'string') return v;
   const t = v.trim();
@@ -48,6 +56,8 @@ function serializeValue(schema, slot, value) {
       items = list.map(v => cleanObject(v, schema, slot.range)).filter(o => Object.keys(o).length);
       break;
     case 'quantity':
+      items = list.filter(v => slotHasValue(slot, v)).map(v => cleanObject(v, schema, slot.range));
+      break;
     case 'quality':
       items = list.map(v => cleanObject(v, schema, slot.range)).filter(o => Object.keys(o).length);
       break;

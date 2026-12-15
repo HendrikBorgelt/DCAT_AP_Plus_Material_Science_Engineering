@@ -22,7 +22,7 @@ hide:
 
 - You never type an IRI. Each node starts as **auto**: the IRI is generated, as your software would do.
 - `type` is a list of terms that are already in use for this class. Pick one; only if nothing fits, choose **＋ New term** and give it an IRI and a label.
-- For the wire diameter, the quantity kind *diameter* is filled in; pick the unit from the list.
+- Choose the **form of the material** first: a wire has a diameter, a powder has particle sizes. The unit (mm) and the quantity kind (*diameter*) are filled in.
 
 </div>
 

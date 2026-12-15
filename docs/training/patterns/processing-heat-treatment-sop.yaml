@@ -8,7 +8,7 @@ classes:
             furnace_atmosphere, treatment_segments]
     show: [title, type, template_version, template_status, treatment_segments]
   HeatTreatmentSegment:
-    show: [segment_kind, target_temperature, holding_time]
+    show: [segment_kind]
 start:
   nodes:
     - class: HeatTreatmentProcedure

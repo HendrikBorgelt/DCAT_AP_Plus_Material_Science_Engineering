@@ -12,15 +12,16 @@
  * "New" means: described in this exercise. Records that were picked by their IRI are read-only
  * and only count as link targets.
  */
-import { isEmpty } from './io/toRecord';
+import { slotHasValue } from './io/toRecord';
 import { isLinkSlot } from './schema/model';
 import { isLocked } from './iri';
+import { nodeProblems } from './problems';
 
 function slotFilled(schema, node, slotName, edges, iris) {
   const slot = schema.slot(node.data.className, slotName);
   if (isLinkSlot(slot)) return edges.some(e => e.source === node.id && e.sourceHandle === slotName);
   if (slotName === schema.identifierOf(node.data.className)) return !!iris?.get(node.id);
-  return !isEmpty(node.data.values?.[slotName]);
+  return slotHasValue(slot, node.data.values?.[slotName]);
 }
 
 export function checkLabel(chk) {
@@ -59,15 +60,21 @@ export function evaluateChecks(checks, nodes, edges, schema, iris) {
   });
 }
 
-/** Required slots that are empty, per new node (links count as filled when an edge exists). */
-export function requiredViolations(nodes, edges, schema, iris) {
+/**
+ * What is wrong, per new node: required slots that are empty (links count as filled when an
+ * edge exists), and values that cannot be right (problems.js).
+ */
+export function violationsOf(nodes, edges, schema, iris, catalog) {
   const result = [];
   for (const n of nodes) {
     if (n.type !== 'classNode' || isLocked(n) || n.data.stub) continue;
     const missing = schema.slotsOf(n.data.className)
       .filter(s => s.required && !slotFilled(schema, n, s.name, edges, iris))
       .map(s => s.name);
-    if (missing.length) result.push({ nodeId: n.id, className: n.data.className, missing });
+    const problems = nodeProblems(n, schema, catalog);
+    if (missing.length || problems.length) {
+      result.push({ nodeId: n.id, className: n.data.className, missing, problems });
+    }
   }
   return result;
 }

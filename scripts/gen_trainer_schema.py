@@ -32,12 +32,15 @@ It also writes the simulated registry and vocabulary of the exercises:
 - ``terms``: per slot, the terms the example records use (``type``, ...), plus the terms of
   ``docs/training/vocabulary.yaml``;
 - ``units``, ``kinds`` and ``quantity_kinds``: the units and quantity kinds of the drop-down
-  lists, and the usual quantity kind of each quantity slot.
+  lists, and the usual quantity kind of each quantity slot;
+- ``choices``: the choices that decide which fields of a class are shown
+  (``docs/training/choices.yaml``).
 
 The script also checks the patterns in ``docs/training/patterns/*.yaml``: the classes and slots
 they name must exist, their example solutions must be valid records, and the IRIs the solutions
 refer to must be in the simulated registry. ``docs/training/registry.yaml`` must be a valid
-Registry record.
+Registry record. The example records must follow ``choices.yaml``, and use units that fit the
+typical unit the schema states for the slot.
 
 Usage:
     uv run python scripts/gen_trainer_schema.py           # write the schema file, check patterns
@@ -64,6 +67,7 @@ CATALOG_OUT = TRAINING / "schema/catalog.json"
 PATTERNS = TRAINING / "patterns"
 REGISTRY_EXTRA = TRAINING / "registry.yaml"
 VOCABULARY = TRAINING / "vocabulary.yaml"
+CHOICES = TRAINING / "choices.yaml"
 EXAMPLES = ROOT / "tests/data/valid"
 # example records outside the registries that are part of the simulated registry
 CATALOG_FILES = ["HeatTreatmentProcedure-001.yaml", "ModelCalibration-001.yaml"]
@@ -138,6 +142,8 @@ def build(sv: SchemaView) -> dict:
                 entry["designates_type"] = True
             if kind == "value" and ranges[0] in types:
                 entry["type"] = "number" if ranges[0] in NUMERIC_TYPES else ranges[0]
+            if kind == "quantity" and s.unit and s.unit.ucum_code:
+                entry["unit"] = s.unit.ucum_code  # the typical unit, a hint for forms
             desc = (s.description or "").strip()
             base = slot_descriptions.setdefault(s.name, desc)
             if desc and desc != base:
@@ -200,16 +206,20 @@ def child_class(classes: dict, item: dict, rng: str) -> str:
     return rt if rt in classes else rng
 
 
-def walk(classes: dict, record: dict, cname: str, visit) -> None:
-    """Call visit(class, slot, item) for every value of a record that is not an object."""
+def walk(classes: dict, record: dict, cname: str, visit, visit_object=None) -> None:
+    """Call visit(class, slot, item) for every value of a record that is not an object,
+    and visit_object(class, record) for the record and every object inside it."""
     slots = {s["name"]: s for s in classes.get(cname, {}).get("slots", [])}
+    if visit_object:
+        visit_object(cname, record or {})
     for key, value in (record or {}).items():
         slot = slots.get(key)
         if not slot:
             continue
         for item in value if isinstance(value, list) else [value]:
             if slot["kind"] == "object" and isinstance(item, dict):
-                walk(classes, item, child_class(classes, item, slot["range"]), visit)
+                cls = child_class(classes, item, slot["range"])
+                walk(classes, item, cls, visit, visit_object)
             else:
                 visit(cname, slot, item)
 
@@ -285,17 +295,16 @@ def build_catalog(data: dict) -> dict:
     for slot_name, items in (vocab.get("terms") or {}).items():
         for item in items:
             add_term(slot_name, item)
-    labels, symbols = {}, {}
+    unit_specs = {}
     for unit, spec in (vocab.get("units") or {}).items():
-        spec = spec or {}
-        labels[unit] = spec.get("label", "")
-        symbols[unit] = spec.get("symbol", "")
-        kinds = {f"quantitykind:{k}" for k in spec.get("kinds") or []}
-        unit_kinds.setdefault(unit, set()).update(kinds)
+        spec = unit_specs[unit] = dict(spec or {})
+        spec["kinds"] = [f"quantitykind:{k}" for k in spec.get("kinds") or []]
+        unit_kinds.setdefault(unit, set()).update(spec["kinds"])
     for slot_name, kind in (vocab.get("quantity_kinds") or {}).items():
         slot_kinds[slot_name] = Counter({f"quantitykind:{kind}": 1})
     all_kinds = {k for ks in unit_kinds.values() for k in ks}
     all_kinds |= {k for c in slot_kinds.values() for k in c}
+    non_negative = set(vocab.get("non_negative") or [])
 
     return {
         "records": records,
@@ -316,16 +325,89 @@ def build_catalog(data: dict) -> dict:
             if len(c) == 1
         },
         "units": [
-            {
-                "id": u,
-                "label": labels.get(u, ""),
-                "symbol": symbols.get(u, u.split(":")[-1]),
-                "kinds": sorted(ks),
-            }
+            unit_entry(u, unit_specs.get(u, {}), ks)
             for u, ks in sorted(unit_kinds.items())
         ],
-        "kinds": [{"id": k, "label": words(k)} for k in sorted(all_kinds)],
+        "kinds": [
+            {
+                "id": k,
+                "label": words(k),
+                **({"min": 0} if k.split(":")[-1] in non_negative else {}),
+            }
+            for k in sorted(all_kinds)
+        ],
+        "several_values": vocab.get("several_values") or [],
+        "choices": load_yaml(CHOICES) or {},
     }
+
+
+def unit_entry(unit: str, spec: dict, kinds: set) -> dict:
+    """A unit of the drop-down lists; its usual quantity kind comes first."""
+    usual = spec.get("kinds") or []
+    entry = {
+        "id": unit,
+        "label": spec.get("label", ""),
+        "symbol": spec.get("symbol", unit.split(":")[-1]),
+        "kinds": usual + sorted(kinds - set(usual)),
+    }
+    entry.update({k: spec[k] for k in ("ucum", "min") if k in spec})
+    return entry
+
+
+# ── Checks of the choices and units ────────────────────────────────────────────
+
+
+def check_choices(data: dict, catalog: dict) -> list[str]:
+    """choices.yaml must name classes, slots and choices of the schema."""
+    problems = []
+    where = CHOICES.relative_to(ROOT).as_posix()
+    for cname, spec in catalog["choices"].items():
+        if cname not in data["classes"]:
+            problems.append(f"{where}: unknown class {cname}")
+            continue
+        slots = {s["name"]: s for s in data["classes"][cname]["slots"]}
+        choose = slots.get(spec.get("choose"))
+        if not choose or choose["kind"] != "enum":
+            problems.append(f"{where}: {cname}: 'choose' must name an enumeration slot")
+            continue
+        choices = {v["text"] for v in data["enums"][choose["range"]]["values"]}
+        fields = spec.get("fields") or {}
+        for c in sorted(choices ^ set(fields)):
+            problems.append(f"{where}: {cname}: choice {c} is missing or unknown")
+        for name in sorted({n for ns in fields.values() for n in ns} - set(slots)):
+            problems.append(f"{where}: {cname} has no slot {name}")
+    return problems
+
+
+def check_values(where: str, data: dict, catalog: dict, entries: list) -> list[str]:
+    """Records must follow choices.yaml, and their units must fit the typical units."""
+    problems = []
+    classes, choices = data["classes"], catalog["choices"]
+    kinds_of = {u["id"]: set(u["kinds"]) for u in catalog["units"]}
+    by_ucum = {u["ucum"]: u["id"] for u in catalog["units"] if "ucum" in u}
+
+    def visit_object(cname, record):
+        for base in [cname, *classes.get(cname, {}).get("ancestors", [])]:
+            spec = choices.get(base)
+            chosen = record.get(spec["choose"]) if spec else None
+            if not chosen:
+                continue
+            dependent = {n for ns in spec["fields"].values() for n in ns}
+            for name in sorted(dependent - set(spec["fields"].get(chosen) or [])):
+                if name in record:
+                    problems.append(
+                        f"{where}: {cname}: {name} does not go with {chosen}"
+                    )
+
+    def visit(cname, slot, item):
+        typical = by_ucum.get(slot.get("unit"))
+        unit = item.get("unit") if isinstance(item, dict) else None
+        if typical and unit and not kinds_of[typical] & kinds_of.get(unit, set()):
+            problems.append(f"{where}: {cname}.{slot['name']}: unit {unit} does not fit")
+
+    for cname, record in entries:
+        walk(classes, record, cname, visit, visit_object)
+    return problems
 
 
 # ── Pattern checks ─────────────────────────────────────────────────────────────
@@ -369,6 +451,13 @@ def check_patterns(sv: SchemaView, data: dict, catalog: dict) -> list[str]:
         {"solution": [{"class": "Registry", "record": load_yaml(REGISTRY_EXTRA)}]},
     )
     classes = data["classes"]
+    problems += check_choices(data, catalog)
+    if not problems:
+        for path in [*sorted(EXAMPLES.glob("*.yaml")), REGISTRY_EXTRA]:
+            record, cname = load_yaml(path), file_class(path)
+            if isinstance(record, dict) and cname in classes:
+                where = path.relative_to(ROOT).as_posix()
+                problems += check_values(where, data, catalog, [(cname, record)])
     for path in sorted(PATTERNS.glob("*.yaml")):
         where = path.relative_to(ROOT).as_posix()
         pattern = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -411,7 +500,27 @@ def check_patterns(sv: SchemaView, data: dict, catalog: dict) -> list[str]:
                         )
         problems += check_solution(where, pattern)
         problems += check_references(where, pattern, data, catalog)
+        solution = pattern.get("solution") or []
+        entries = [(r.get("class"), r.get("record") or {}) for r in solution]
+        problems += check_values(where, data, catalog, entries)
+        problems += check_units(where, allowed, data, catalog)
     return problems
+
+
+def check_units(where: str, allowed: dict, data: dict, catalog: dict) -> list[str]:
+    """The typical unit of every quantity slot of an exercise must be in the vocabulary."""
+    known = {u.get("ucum") for u in catalog["units"]}
+    missing = set()
+    for cname, spec in allowed.items():
+        names = (spec or {}).get("slots")
+        for slot in data["classes"].get(cname, {}).get("slots", []):
+            if names is None or slot["name"] in names:
+                if slot.get("unit") and slot["unit"] not in known:
+                    missing.add((slot["name"], slot["unit"]))
+    return [
+        f"{where}: vocabulary.yaml has no unit with the UCUM code {unit} ({name})"
+        for name, unit in sorted(missing)
+    ]
 
 
 def check_solution(where: str, pattern: dict) -> list[str]:

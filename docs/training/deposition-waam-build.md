@@ -14,13 +14,14 @@ hide:
 **Your task.** Describe the build as a `DEDDeposition`:
 
 1. **pick** what already exists: the machine (`used_machine`), the wire lot and the plate (`used_material`);
-2. add the plan as run (`realized_plan`): it is `based_on` the SOP, which you **pick**, and states **only what differs**: the number of layers;
+2. add the plan as run (`realized_plan`), a `DEDProcedure` of the type `WAAMProcedure`: it is `based_on` the SOP, which you **pick**, and states **only what differs**: the number of layers;
 3. add the power-source set-up as run (`uses_configuration`), `based_on` the standard configuration;
 4. describe the new wall (`generated_item`): it did not exist before, so it is a new record.
 
 **How the workspace helps.**
 
 - Click a dashed link row such as `used_machine`: the box lists the records **in the registry** (and the ones from your earlier exercises). Picking one puts it on the canvas read-only: its values are known already.
+- `DEDProcedure` comes in three types. Choose one at the top of the node, and the fields follow: WAAM adds the arc, laser DED the laser, electron beam DED the beam.
 - Look at the **Record** tab: picked records appear as IRIs only, and the plan as run gets `record_type: WAAMProcedure`, because `realized_plan` is typed with the parent class `DEDProcedure`.
 
 </div>

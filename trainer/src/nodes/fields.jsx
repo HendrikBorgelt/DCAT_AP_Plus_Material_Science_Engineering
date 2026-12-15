@@ -5,10 +5,11 @@
  *
  * Nobody types IRIs: the id of a node is generated or picked from records that already exist
  * (IdField), terms come from a list or are defined once (TermPicker), units and quantity kinds
- * come from lists (UnitSelect, KindSelect). The lists come from the simulated registry and
- * vocabulary (catalog.js).
+ * come from lists that only offer what fits the slot (UnitSelect, KindSelect). The lists come
+ * from the simulated registry and vocabulary (catalog.js).
  */
 import { useEffect, useRef, useState } from 'react';
+import { DEFAULT_ROLE, ROLES } from '../problems';
 
 const PLACEHOLDER = {
   datetime: '2026-11-03T09:12:00+01:00',
@@ -46,6 +47,37 @@ function usePopover(open, setOpen, ref, focusRef) {
 }
 
 const matches = (q, ...texts) => !q || texts.some(t => (t ?? '').toLowerCase().includes(q));
+
+// ── Type of a node ─────────────────────────────────────────────────────────────
+
+/**
+ * The type of a node, at its top: the fields below follow it. Either a subclass (a procedure
+ * that becomes a WAAM procedure) or a choice of the class (the kind of a segment).
+ *   extras: fields that only this type has and that are not shown yet, added with a click
+ */
+export function TypeChooser({ label, value, options, placeholder, note, extras = [], onChange }) {
+  return (
+    <div className="tr-type">
+      <div className="tr-type__label">{label}</div>
+      <select
+        className={`tr-input tr-select tr-type__select nodrag${value ? '' : ' tr-type__select--empty'}`}
+        value={value ?? ''}
+        onChange={e => onChange(e.target.value)}
+      >
+        {placeholder && <option value="">{placeholder}</option>}
+        {options.map(o => <option key={o.value} value={o.value} title={o.title ?? ''}>{o.label ?? o.value}</option>)}
+      </select>
+      <div className="tr-type__note">{note}</div>
+      {extras.length > 0 && (
+        <div className="tr-type__extras">
+          {extras.map(x => (
+            <button key={x.name} className="tr-type__extra nodrag" title={x.title} onClick={x.onAdd}>+ {x.name}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 // ── IRI of a node ───────────────────────────────────────────────────────────────
 
@@ -213,99 +245,165 @@ function unitText(catalog, u) {
   return `${sym ? `${sym} · ` : ''}${u.label || u.id.replace(/^unit:/, '')}`;
 }
 
-function UnitSelect({ catalog, kind, value, onChange, invalid }) {
-  const { fit, other } = catalog.unitsForKind(kind);
-  const known = catalog.units.some(u => u.id === value);
+const hasNumber = row => row.value !== '' && row.value !== undefined && row.value !== null;
+
+/** The units that fit: those of the slot (rule.units), else those of the chosen quantity kind. */
+function UnitSelect({ catalog, rule, kind, value, onChange, invalid }) {
+  const byKind = catalog.unitsForKind(kind);
+  const fit = rule.units ?? byKind.fit;
+  const options = rule.units || fit.length ? fit : byKind.other;
+  const misfit = !!value && !options.some(u => u.id === value);
   return (
     <select
-      className={`tr-input tr-select tr-qty__unit nodrag${invalid ? ' tr-input--invalid' : ''}`}
+      className={`tr-input tr-select tr-qty__unit nodrag${invalid || misfit ? ' tr-input--invalid' : ''}`}
       value={value ?? ''}
       onChange={e => onChange(e.target.value)}
-      title={value ?? 'unit'}
+      title={value || 'unit'}
     >
       <option value="">unit…</option>
-      {value && !known && <option value={value}>{value}</option>}
-      {fit.length > 0 && (
-        <optgroup label={`for ${catalog.kindLabel(kind)}`}>
-          {fit.map(u => <option key={u.id} value={u.id}>{unitText(catalog, u)}</option>)}
-        </optgroup>
-      )}
-      <optgroup label={fit.length ? 'other units' : 'units'}>
-        {other.map(u => <option key={u.id} value={u.id}>{unitText(catalog, u)}</option>)}
-      </optgroup>
+      {misfit && <option value={value}>{catalog.unitSymbol(value) || value} (does not fit)</option>}
+      {options.map(u => <option key={u.id} value={u.id}>{unitText(catalog, u)}</option>)}
     </select>
   );
 }
 
-function KindSelect({ catalog, value, onChange }) {
-  const known = catalog.kinds.some(k => k.id === value);
-  const kinds = [...catalog.kinds].sort((a, b) => a.label.localeCompare(b.label));
+/** The quantity kind: set by the slot (shown as text), else picked from a list. */
+function KindSelect({ catalog, rule, value, onChange }) {
+  if (rule.kinds?.length === 1 && (!value || value === rule.kinds[0])) {
+    return (
+      <span className="tr-qty__kind" title={`quantity kind: ${rule.kinds[0]}\nset by the field`}>
+        {catalog.kindLabel(rule.kinds[0])}
+      </span>
+    );
+  }
+  const pool = rule.kinds ? catalog.kinds.filter(k => rule.kinds.includes(k.id)) : catalog.kinds;
+  const misfit = !!value && !pool.some(k => k.id === value);
+  const kinds = [...pool].sort((a, b) => a.label.localeCompare(b.label));
   return (
     <select
-      className="tr-input tr-input--soft tr-select nodrag"
+      className={`tr-input tr-input--soft tr-select nodrag${misfit && rule.kinds ? ' tr-input--invalid' : ''}`}
       value={value ?? ''}
       onChange={e => onChange(e.target.value)}
       title={value ? `quantity kind: ${value}` : 'quantity kind'}
     >
       <option value="">quantity kind…</option>
-      {value && !known && <option value={value}>{value}</option>}
+      {misfit && <option value={value}>{catalog.kindLabel(value)}{rule.kinds ? ' (does not fit)' : ''}</option>}
       {kinds.map(k => <option key={k.id} value={k.id}>{k.label}</option>)}
     </select>
   );
 }
 
-function QuantityInputs({ row, onChange, quantitative, catalog, invalid }) {
-  const set = (k, val) => onChange({ ...row, [k]: val });
-  if (!quantitative) {
-    return (
-      <div className="tr-qty">
-        <div className="tr-qty__line">
-          <input className={`tr-input nodrag${invalid ? ' tr-input--invalid' : ''}`} placeholder="value" value={row.value ?? ''} onChange={e => set('value', e.target.value)} />
-        </div>
-        <div className="tr-qty__line">
-          <input className="tr-input tr-input--soft nodrag" placeholder="label (optional)" value={row.title ?? ''} onChange={e => set('title', e.target.value)} />
-        </div>
-      </div>
-    );
-  }
-  const started = row.value !== '' && row.value !== undefined && row.value !== null;
+const ROLE_TITLE = 'The role of the value. A second value of the same quantity needs another role, '
+  + 'e.g. the measured value next to the specified one.';
+
+function RoleSelect({ value, taken, onChange }) {
+  return (
+    <select className="tr-input tr-input--soft tr-select nodrag" value={value || DEFAULT_ROLE} onChange={e => onChange(e.target.value)} title={ROLE_TITLE}>
+      {ROLES.map(r => <option key={r} value={r} disabled={taken.includes(r)}>{r}</option>)}
+    </select>
+  );
+}
+
+function QuantityInputs({ row, onChange, catalog, rule, invalid, rolesTaken }) {
+  const set = patch => onChange({ ...row, has_quantity_type: row.has_quantity_type || rule.kind, ...patch });
+  // another quantity kind: a unit that does not belong to it goes
+  const setKind = kind => {
+    const { fit } = catalog.unitsForKind(kind);
+    const keep = !row.unit || !fit.length || fit.some(u => u.id === row.unit);
+    set({ has_quantity_type: kind, ...(keep ? {} : { unit: '' }) });
+  };
   return (
     <div className="tr-qty">
       <div className="tr-qty__line">
-        <input className={`tr-input tr-qty__value nodrag${invalid ? ' tr-input--invalid' : ''}`} type="number" step="any" placeholder="value" value={row.value ?? ''} onChange={e => set('value', e.target.value)} />
-        <UnitSelect catalog={catalog} kind={row.has_quantity_type} value={row.unit} onChange={u => set('unit', u)} invalid={started && !row.unit} />
+        <input className={`tr-input tr-qty__value nodrag${invalid ? ' tr-input--invalid' : ''}`} type="number" step="any" placeholder="value" value={row.value ?? ''} onChange={e => set({ value: e.target.value })} />
+        <UnitSelect catalog={catalog} rule={rule} kind={row.has_quantity_type} value={row.unit} onChange={unit => set({ unit })} invalid={hasNumber(row) && !row.unit} />
       </div>
       <div className="tr-qty__line">
-        <KindSelect catalog={catalog} value={row.has_quantity_type} onChange={k => set('has_quantity_type', k)} />
-        <input className="tr-input tr-input--soft nodrag" placeholder="label (optional)" value={row.title ?? ''} onChange={e => set('title', e.target.value)} />
+        <KindSelect catalog={catalog} rule={rule} value={row.has_quantity_type} onChange={setKind} />
+        {rolesTaken && <RoleSelect value={row.value_role} taken={rolesTaken} onChange={r => set({ value_role: r })} />}
+        <input className="tr-input tr-input--soft nodrag" placeholder="label (optional)" value={row.title ?? ''} onChange={e => set({ title: e.target.value })} />
       </div>
     </div>
   );
 }
 
-function QuantityRows({ slot, value, onChange, invalid, catalog }) {
-  const rows = Array.isArray(value) ? value : [];
-  const quantitative = slot.kind === 'quantity';
-  // the usual quantity kind of the slot is filled in: one decision less
-  const empty = quantitative
-    ? { value: '', unit: '', has_quantity_type: catalog.defaultKind(slot.name) }
-    : { value: '' };
-  const shownRows = rows.length ? rows : [empty];
-  const set = (i, r) => onChange(shownRows.map((x, j) => (j === i ? r : x)));
+/** The rows of a list of values, each with "×" when there are several. */
+function ValueRows({ rows, onChange, render, children }) {
   return (
     <div className="tr-rows">
-      {shownRows.map((r, i) => (
+      {rows.map((r, i) => (
         <div className="tr-rows__row" key={i}>
-          <QuantityInputs row={r} quantitative={quantitative} catalog={catalog} invalid={invalid} onChange={nr => set(i, nr)} />
-          {shownRows.length > 1 && (
-            <button className="tr-icon-btn nodrag" title="Remove this value" onClick={() => onChange(shownRows.filter((_, j) => j !== i))}>×</button>
+          {render(r, nr => onChange(rows.map((x, j) => (j === i ? nr : x))), i)}
+          {rows.length > 1 && (
+            <button className="tr-icon-btn nodrag" title="Remove this value" onClick={() => onChange(rows.filter((_, j) => j !== i))}>×</button>
           )}
         </div>
       ))}
-      {slot.multivalued && (
-        <button className="tr-mini-add nodrag" onClick={() => onChange([...shownRows, empty])}>+ value</button>
-      )}
+      {children}
     </div>
+  );
+}
+
+/**
+ * The values of a quantity slot. Unit and quantity kind follow the typical unit that the schema
+ * states for the slot. A slot holds one value; a second one needs another role (specified,
+ * measured, ...), otherwise the two contradict each other.
+ */
+function QuantityRows({ slot, value, onChange, invalid, catalog }) {
+  const rule = catalog.quantityRule(slot);
+  const empty = { value: '', unit: rule.unit, has_quantity_type: rule.kind };
+  const rows = Array.isArray(value) && value.length ? value : [empty];
+  const roles = rows.map(r => r.value_role || DEFAULT_ROLE);
+  const freeRole = ['measured', ...ROLES].find(r => !roles.includes(r));
+  const addInRole = () => onChange([
+    ...rows.map((r, i) => ({ ...r, value_role: roles[i] })),
+    { ...empty, unit: rows[rows.length - 1].unit || empty.unit, value_role: freeRole },
+  ]);
+  return (
+    <ValueRows
+      rows={rows}
+      onChange={onChange}
+      render={(r, set, i) => (
+        <QuantityInputs
+          row={r}
+          catalog={catalog}
+          rule={rule}
+          invalid={invalid}
+          rolesTaken={!rule.several && rows.length > 1 ? roles.filter((_, j) => j !== i) : null}
+          onChange={set}
+        />
+      )}
+    >
+      {slot.multivalued && rule.several && (
+        <button className="tr-mini-add nodrag" onClick={() => onChange([...rows, empty])}>+ value</button>
+      )}
+      {slot.multivalued && !rule.several && freeRole && rows.every(hasNumber) && (
+        <button className="tr-mini-add nodrag" title={ROLE_TITLE} onClick={addInRole}>+ value in another role</button>
+      )}
+    </ValueRows>
+  );
+}
+
+/** Text values with an optional label (a furnace atmosphere). */
+function QualityRows({ slot, value, onChange, invalid }) {
+  const rows = Array.isArray(value) && value.length ? value : [{ value: '' }];
+  return (
+    <ValueRows
+      rows={rows}
+      onChange={onChange}
+      render={(row, set) => (
+        <div className="tr-qty">
+          <div className="tr-qty__line">
+            <input className={`tr-input nodrag${invalid ? ' tr-input--invalid' : ''}`} placeholder="value" value={row.value ?? ''} onChange={e => set({ ...row, value: e.target.value })} />
+          </div>
+          <div className="tr-qty__line">
+            <input className="tr-input tr-input--soft nodrag" placeholder="label (optional)" value={row.title ?? ''} onChange={e => set({ ...row, title: e.target.value })} />
+          </div>
+        </div>
+      )}
+    >
+      {slot.multivalued && <button className="tr-mini-add nodrag" onClick={() => onChange([...rows, { value: '' }])}>+ value</button>}
+    </ValueRows>
   );
 }
 
@@ -377,8 +475,9 @@ function Entries({ slot, value, onChange, empty, render, addLabel = '+' }) {
 export function FieldControl({ schema, catalog, className, slot, value, onChange, invalid }) {
   switch (slot.kind) {
     case 'quantity':
-    case 'quality':
       return <QuantityRows slot={slot} value={value} onChange={onChange} invalid={invalid} catalog={catalog} />;
+    case 'quality':
+      return <QualityRows slot={slot} value={value} onChange={onChange} invalid={invalid} />;
     case 'term': {
       const options = catalog.terms(slot.name, className);
       return (

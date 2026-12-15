@@ -14,7 +14,8 @@ classes:
     slots: [id, title, type, is_consumable]
     show: [title, type]
   Material:
-    slots: [id, title, type, material_designation, lot_number, wire_diameter]
+    slots: [id, title, type, material_designation, lot_number, feedstock_form,
+            wire_diameter, particle_size_d50, particle_morphology, reuse_count]
     show: [title, type, lot_number]
 start:
   nodes:
@@ -41,7 +42,7 @@ checks:
     label: "Add the wire lot (materials)"
   - node: Material
     filled: [type, lot_number, wire_diameter]
-    label: "Give the lot its type, lot number and wire diameter"
+    label: "Give the lot its type, lot number, form (wire) and wire diameter"
 solution:
   - class: Registry
     record:
@@ -66,5 +67,6 @@ solution:
           type: {id: ex:vocab/wire, title: "wire feedstock"}
           material_designation: "EN ISO 14341-A G 42 3 M21 3Si1"
           lot_number: "4712"
+          feedstock_form: wire
           wire_diameter:
             - {value: 1.2, unit: unit:MilliM, has_quantity_type: quantitykind:Diameter}

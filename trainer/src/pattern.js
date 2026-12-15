@@ -70,6 +70,17 @@ export function initialShown(pattern, schema, className) {
   return [...new Set([...required, ...show])].filter(n => n && allowed.has(n));
 }
 
+/**
+ * The types (subclasses) a node of `className` can be switched to: the classes of the exercise
+ * with the same topmost class, that class first. Null when there is nothing to choose.
+ */
+export function typeFamily(pattern, schema, className) {
+  const above = pattern.classNames.filter(n => schema.isA(className, n));
+  const root = above.find(n => above.every(m => schema.isA(m, n)));
+  const types = root ? pattern.classNames.filter(n => schema.isA(n, root)) : [];
+  return types.length > 1 ? { root, types: [root, ...types.filter(n => n !== root)] } : null;
+}
+
 const patternCache = new Map();
 
 export function loadPatternFile(url) {

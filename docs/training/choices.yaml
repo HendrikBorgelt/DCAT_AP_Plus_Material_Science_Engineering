@@ -1,0 +1,38 @@
+# Choices that decide which fields of a class make sense.
+#
+# The schema leaves every field of these classes open for every choice: a holding
+# segment may carry a cooling medium. The workspace uses this file to show only the
+# fields that go with the choice, e.g. for a holding segment the target temperature and
+# the holding time. It changes the form, not the schema: records that do not follow it
+# are still valid.
+#
+#   <ClassName>:
+#     choose: <slot>       the slot with the choice (its range is an enumeration)
+#     label: "..."         text above the drop-down list
+#     fields:              per choice, the slots that go with it; a slot named here
+#       <choice>: [...]    for some choices is hidden for all others
+#
+# scripts/gen_trainer_schema.py checks the names, and that the example records in
+# tests/data/valid/ follow these rules.
+
+HeatTreatmentSegment:
+  choose: segment_kind
+  label: "Type of segment"
+  fields:
+    heating: [target_temperature, temperature_change_rate]
+    holding: [target_temperature, holding_time]
+    cooling: [cooling_medium, temperature_change_rate, target_temperature]
+    quenching: [cooling_medium, temperature_change_rate, target_temperature]
+
+Material:
+  choose: feedstock_form
+  label: "Form of the material"
+  fields:
+    wire: [wire_diameter]
+    powder: [particle_size_d50, particle_size_range, particle_size_method,
+             particle_morphology, reuse_count, virgin_fraction]
+    strip: []
+    sheet: []
+    plate: []
+    bar: []
+    insert: []

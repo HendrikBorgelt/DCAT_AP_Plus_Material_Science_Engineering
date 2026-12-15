@@ -7,9 +7,21 @@ classes:
     slots: [id, title, type, started_at_time, ended_at_time, used_machine, used_tool,
             used_material, realized_plan, uses_configuration, generated_item]
     show: [title, type, used_machine, used_material, realized_plan]
+  # the procedure comes in types (subclasses): the node lets the user choose one
+  DEDProcedure:
+    slots: [id, title, based_on, number_of_layers, interpass_temperature, travel_speed]
+    show: [based_on, number_of_layers]
   WAAMProcedure:
     slots: [id, title, based_on, number_of_layers, interpass_temperature, travel_speed,
-            wire_feed_speed]
+            wire_feed_speed, arc_current, arc_voltage]
+    show: [based_on, number_of_layers]
+  LaserDEDProcedure:
+    slots: [id, title, based_on, number_of_layers, interpass_temperature, travel_speed,
+            laser_power, laser_spot_diameter, powder_feed_rate]
+    show: [based_on, number_of_layers]
+  ElectronBeamDEDProcedure:
+    slots: [id, title, based_on, number_of_layers, interpass_temperature, travel_speed,
+            wire_feed_speed, accelerating_voltage, beam_current, chamber_pressure]
     show: [based_on, number_of_layers]
   DeviceConfiguration:
     slots: [id, title, based_on, configures]
@@ -40,7 +52,7 @@ checks:
     existing: true
     label: "Pick the wire lot and the plate (used_material)"
   - edge: [DEDDeposition, realized_plan, WAAMProcedure]
-    label: "Add the procedure as run (realized_plan, written in place)"
+    label: "Add the procedure as run (realized_plan) and choose its type: WAAMProcedure"
   - edge: [WAAMProcedure, based_on, WAAMProcedure]
     existing: true
     label: "…based on the SOP in the registry (based_on)"

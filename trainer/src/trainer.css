@@ -377,6 +377,42 @@
 }
 .tr-node__delete:hover, .tr-icon-btn:hover { background: var(--tr-surface-2); color: var(--tr-error); }
 
+/* the type of a node: the fields below follow it */
+.tr-type {
+  margin: 8px 10px 2px;
+  padding: 7px 8px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tr-accent) 8%, var(--tr-bg));
+}
+.tr-type__label { font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+.tr-type__select { font-size: 13px; padding: 4px 6px; }
+.tr-type__select--empty { border-color: var(--tr-accent); }
+.tr-type__note { margin-top: 4px; font-size: 11px; color: var(--tr-fg2); }
+.tr-type__extras { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tr-type__extra {
+  border: 1px dashed var(--tr-border);
+  border-radius: 999px;
+  background: var(--tr-bg);
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 18px;
+}
+.tr-type__extra:hover { border-color: var(--tr-accent); color: var(--tr-accent); }
+
+/* a value that cannot be right */
+.tr-problem { display: flex; gap: 8px; align-items: baseline; margin-top: 3px; font-size: 11px; color: var(--tr-error); }
+.tr-problem__fix {
+  margin-left: auto;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: var(--tr-bg);
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 17px;
+}
+.tr-field--problem > .tr-field__head .tr-field__label { color: var(--tr-error); }
+
 .tr-node__fields { padding: 8px 10px 2px; }
 .tr-field { margin-bottom: 8px; }
 .tr-field__head { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
@@ -464,6 +500,16 @@
 .tr-qty__value { flex: 1; min-width: 0; }
 .tr-qty__unit { flex: 1.4; min-width: 0; }
 .tr-qty__line > .tr-input { min-width: 0; }
+.tr-qty__kind {
+  flex: none;
+  max-width: 50%;
+  padding: 3px 6px;
+  font-size: 11px;
+  color: var(--tr-fg2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* link rows: a handle on the right edge of each row */
 .tr-node__links { border-top: 1px solid var(--tr-line); padding: 3px 0; }
@@ -729,6 +775,7 @@
   background: none;
   text-align: left;
 }
+.tr-ghost__item--type { padding-left: 24px; }
 .tr-ghost__item:hover { background: color-mix(in srgb, var(--tr-accent) 12%, var(--tr-bg)); }
 .tr-ghost__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .tr-ghost__dot--new { background: var(--tr-accent); }

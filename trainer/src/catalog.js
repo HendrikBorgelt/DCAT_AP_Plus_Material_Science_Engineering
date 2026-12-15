@@ -72,6 +72,8 @@ export function createCatalog(raw, schema, own = []) {
   const kinds = raw?.kinds ?? [];
   const unitById = new Map(units.map(u => [u.id, u]));
   const kindById = new Map(kinds.map(k => [k.id, k]));
+  const unitByUcum = new Map(units.filter(u => u.ucum).map(u => [u.ucum, u]));
+  const several = new Set(raw?.several_values ?? []);
 
   return {
     records,
@@ -108,6 +110,51 @@ export function createCatalog(raw, schema, own = []) {
     unitLabel: id => unitById.get(id)?.label || (id ?? '').replace(/^unit:/, ''),
     unitSymbol: id => unitById.get(id)?.symbol ?? (id ?? '').replace(/^unit:/, ''),
     kindLabel: id => kindById.get(id)?.label || (id ?? '').replace(/^quantitykind:/, ''),
-    defaultKind: slotName => raw?.quantity_kinds?.[slotName] ?? '',
+
+    /**
+     * What the form offers for a quantity slot. The schema states a typical unit for most of
+     * them (slot.unit, a UCUM code): only its quantity kind and the units of that kind fit.
+     * Slots without typical unit are open (kinds and units are null).
+     */
+    quantityRule(slot) {
+      const typical = slot.unit ? unitByUcum.get(slot.unit) : null;
+      const usual = raw?.quantity_kinds?.[slot.name] ?? '';
+      let fit = null;
+      if (typical) fit = typical.kinds.includes(usual) ? [usual] : typical.kinds;
+      return {
+        kinds: fit,
+        kind: fit && !fit.includes(usual) ? fit[0] : usual,
+        units: fit && units.filter(u => u.kinds.some(k => fit.includes(k))),
+        unit: typical?.id ?? '',
+        several: several.has(slot.name),
+      };
+    },
+
+    /** The lowest possible value in a unit (absolute zero) or of a quantity kind, or null. */
+    unitMinimum: id => unitById.get(id)?.min ?? null,
+    kindMinimum: id => kindById.get(id)?.min ?? null,
+
+    /**
+     * The choice that decides which fields of a class make sense (docs/training/choices.yaml),
+     * or null: { slot, label, options, fieldsOf(value), fits(slotName, values), dependsOnChoice }.
+     */
+    choiceOf(className) {
+      const base = [className, ...(schema.cls(className)?.ancestors ?? [])].find(c => raw?.choices?.[c]);
+      const slot = base && schema.slot(className, raw.choices[base].choose);
+      if (!slot) return null;
+      const { label, fields } = raw.choices[base];
+      const dependent = new Set(Object.values(fields).flat());
+      return {
+        slot: slot.name,
+        label: label ?? slot.name,
+        options: schema.enumValues(slot.range),
+        fieldsOf: value => fields[value] ?? [],
+        dependsOnChoice: slotName => dependent.has(slotName),
+        fits(slotName, values) {
+          const value = values?.[slot.name];
+          return !dependent.has(slotName) || !value || (fields[value] ?? []).includes(slotName);
+        },
+      };
+    },
   };
 }

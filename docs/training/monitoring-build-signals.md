@@ -21,7 +21,7 @@ hide:
 **How the workspace helps.**
 
 - Both links to the build point to the same node: the second time, it is listed **on the canvas**.
-- The quantity kind of `sampling_rate` is filled in (frequency), so the unit list starts with the units that fit.
+- The quantity kind of `sampling_rate` (frequency) and its unit are filled in; the list only offers units that fit.
 - The signals themselves are the data, not the record. The record only says what was measured, how and on what.
 
 </div>

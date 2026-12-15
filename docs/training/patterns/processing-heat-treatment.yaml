@@ -12,7 +12,7 @@ classes:
     slots: [id, title, based_on, furnace_atmosphere, treatment_segments]
     show: [based_on]
   HeatTreatmentSegment:
-    show: [segment_kind, target_temperature, holding_time]
+    show: [segment_kind]
   Workpiece:
     slots: [id, title, type, derived_from, was_generated_by]
     show: [title, type, derived_from]

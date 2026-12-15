@@ -10,6 +10,10 @@
  *   - and the slots the user added with "+ add field" at the bottom of the node.
  * A field the user added can be taken away again with its "×".
  *
+ * Some nodes have a type, chosen at their top (TypeChooser): a subclass, or a choice of the
+ * class such as the kind of a segment. Only the fields that go with the type are offered; a
+ * value that does not go with it is marked, and left to the user to remove (problems.js).
+ *
  * Link slots are rows with a handle on the right. Clicking a row starts the guided connection
  * (ghost node with the classes and existing records that fit), dragging the handle connects to
  * a node directly.
@@ -22,9 +26,10 @@ import { useLayoutEffect, useMemo } from 'react';
 import { Handle, Position, useReactFlow, useUpdateNodeInternals } from '@xyflow/react';
 import { isLinkSlot } from '../schema/model';
 import { allowedSlots } from '../pattern';
-import { isEmpty } from '../io/toRecord';
+import { slotHasValue } from '../io/toRecord';
+import { nodeProblems } from '../problems';
 import { useTrainer } from '../TrainerContext';
-import { AddFieldMenu, FieldControl, IdField, KIND_ICON, KIND_LABEL, ReadOnlyFields } from './fields';
+import { AddFieldMenu, FieldControl, IdField, KIND_ICON, KIND_LABEL, ReadOnlyFields, TypeChooser } from './fields';
 
 function orderSlots(slots, shown) {
   const rank = new Map();
@@ -45,7 +50,8 @@ function LockedNode({ id, data, selected, ctx }) {
   const myEdges = ctx.edgesBySource.get(id) ?? [];
   const partSlots = [...new Set(myEdges.filter(e => e.data?.kind === 'object').map(e => e.sourceHandle))];
   const idSlot = schema.identifierOf(className);
-  const title = Array.isArray(values.title) ? values.title[0] : values.title;
+  const title = (Array.isArray(values.title) ? values.title[0] : values.title)
+    || values[catalog.choiceOf(className)?.slot];
   const [tag, tagTitle] = existing ? (ORIGIN_TAG[existing.origin] ?? ORIGIN_TAG.registry) : ['part', 'A part of an existing record, read-only.'];
   const partKey = partSlots.join('|');
   useLayoutEffect(() => { updateNodeInternals(id); }, [id, partKey, updateNodeInternals]);
@@ -122,14 +128,24 @@ function EditableNode({ id, data, selected, ctx }) {
   const linkedSlots = new Set(myEdges.map(e => e.sourceHandle));
   const idSlot = schema.identifierOf(className);
 
+  // the choice that decides which fields make sense, if the exercise offers it
+  const choice = useMemo(() => {
+    const c = catalog.choiceOf(className);
+    return c && allowedSlots(pattern, schema, className).some(s => s.name === c.slot) ? c : null;
+  }, [catalog, pattern, schema, className]);
+  const chosen = choice ? (values[choice.slot] ?? '') : '';
+
   const { fields, links, hidden } = useMemo(() => {
-    const all = schema.slotsOf(className).filter(s => !s.designates_type && s.name !== idSlot);
-    const allowed = allowedSlots(pattern, schema, className).filter(s => s.name !== idSlot);
+    const skip = new Set([idSlot, choice?.slot]);
+    const all = schema.slotsOf(className).filter(s => !s.designates_type && !skip.has(s.name));
+    // before a choice is made, the fields that depend on it are not offered
+    const fits = name => !choice || (chosen ? choice.fits(name, values) : !choice.dependsOnChoice(name));
+    const allowed = allowedSlots(pattern, schema, className).filter(s => !skip.has(s.name) && fits(s.name));
     const visibleNames = new Set([
-      ...shown,
+      ...shown.filter(fits),
       ...all.filter(s => s.required).map(s => s.name),
       ...linkedSlots,
-      ...Object.keys(values).filter(k => !isEmpty(values[k])),
+      ...all.filter(s => slotHasValue(s, values[s.name])).map(s => s.name),
     ]);
     const visible = orderSlots(all.filter(s => visibleNames.has(s.name)), shown);
     return {
@@ -137,7 +153,7 @@ function EditableNode({ id, data, selected, ctx }) {
       links: visible.filter(isLinkSlot),
       hidden: allowed.filter(s => !visibleNames.has(s.name)),
     };
-  }, [schema, pattern, className, shown, values, [...linkedSlots].join('|'), idSlot]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [schema, pattern, className, shown, values, choice, chosen, [...linkedSlots].join('|'), idSlot]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const linkKey = links.map(s => s.name).join('|');
   useLayoutEffect(() => { updateNodeInternals(id); }, [id, linkKey, fields.length, updateNodeInternals]);
@@ -153,8 +169,27 @@ function EditableNode({ id, data, selected, ctx }) {
     if (isLinkSlot(slot)) ctx.onRemoveSlotEdges(id, slot.name);
   };
 
+  const problems = nodeProblems({ type: 'classNode', data }, schema, catalog);
+  const problemsOf = name => problems.filter(p => p.slot === name);
+
+  const allowedNames = new Set(allowedSlots(pattern, schema, className).map(s => s.name));
+  const choose = value => updateNodeData(id, {
+    values: { ...values, [choice.slot]: value },
+    shown: [...new Set([...shown, ...choice.fieldsOf(value).filter(n => allowedNames.has(n))])],
+  });
+
+  // the subclasses this node can be, and the fields the current one adds to the topmost class
+  const family = ctx.typesFor(id, className);
+  const extras = family && className !== family.root
+    ? hidden.filter(s => !schema.slot(family.root, s.name)).map(s => ({
+      name: s.name,
+      title: `${s.description}\n\nOnly ${className} has this field. Click to add it.`,
+      onAdd: () => showSlot(s.name),
+    }))
+    : [];
+
   const missing = new Set([
-    ...fields.filter(s => s.required && isEmpty(values[s.name])).map(s => s.name),
+    ...fields.filter(s => s.required && !slotHasValue(s, values[s.name])).map(s => s.name),
     ...links.filter(s => s.required && !linkedSlots.has(s.name)).map(s => s.name),
   ]);
 
@@ -165,7 +200,8 @@ function EditableNode({ id, data, selected, ctx }) {
   const embedded = ctx.embeddedIds.has(id);
   const mode = data.idMode ?? 'given';
 
-  const title = Array.isArray(values.title) ? values.title[0] : values.title;
+  const title = (Array.isArray(values.title) ? values.title[0] : values.title) || chosen;
+  const wrong = missing.size + problems.length;
 
   return (
     <div className={[
@@ -185,7 +221,7 @@ function EditableNode({ id, data, selected, ctx }) {
         </div>
         {referencedOnly && <span className="tr-node__tag" title="Other records point to this one by its IRI (dashed links). It is a record of its own.">by IRI</span>}
         {embedded && <span className="tr-node__tag tr-node__tag--inline" title="This node is written inside the record that links to it (solid link): a part of that record.">inlined</span>}
-        {missing.size > 0 && <span className="tr-node__badge" title={`${missing.size} required slot(s) empty`}>{missing.size}</span>}
+        {wrong > 0 && <span className="tr-node__badge" title={`${missing.size} required slot(s) empty, ${problems.length} implausible value(s)`}>{wrong}</span>}
         <button className="tr-node__delete nodrag" title="Delete node" onClick={() => ctx.onDeleteNode(id)}>×</button>
       </div>
 
@@ -202,10 +238,38 @@ function EditableNode({ id, data, selected, ctx }) {
         </div>
       )}
 
+      {family && (
+        <TypeChooser
+          label={`Type of ${family.root}`}
+          value={className}
+          options={family.types.map(c => ({
+            value: c,
+            label: c === family.root ? `${c} (shared fields only)` : c,
+            title: schema.cls(c)?.description,
+          }))}
+          note={className === family.root
+            ? `Comes in ${family.types.filter(c => c !== family.root).length} types. The fields below follow your choice.`
+            : extras.length > 0 ? `${className} adds:` : 'The fields below follow your choice.'}
+          extras={extras}
+          onChange={c => ctx.onChangeType(id, c)}
+        />
+      )}
+
+      {choice && (
+        <TypeChooser
+          label={choice.label}
+          value={chosen}
+          options={choice.options.map(o => ({ value: o.text, title: o.description }))}
+          placeholder={`choose (${choice.options.length})…`}
+          note={chosen ? 'The fields below follow your choice.' : 'Choose first: the fields follow your choice.'}
+          onChange={choose}
+        />
+      )}
+
       {fields.length > 0 && (
         <div className="tr-node__fields">
           {fields.map(s => (
-            <div key={s.name} className={`tr-field tr-field--${s.kind}`}>
+            <div key={s.name} className={`tr-field tr-field--${s.kind}${problemsOf(s.name).length > 0 ? ' tr-field--problem' : ''}`}>
               <div className="tr-field__head">
                 <span className={`tr-kind tr-kind--${s.kind}`} title={KIND_LABEL[s.kind]}>{KIND_ICON[s.kind]}</span>
                 <label className="tr-field__label" title={`${s.description}\n\nRange: ${s.range}${s.multivalued ? ' (list)' : ''}`}>
@@ -224,6 +288,14 @@ function EditableNode({ id, data, selected, ctx }) {
                 onChange={v => setValue(s.name, v)}
                 invalid={missing.has(s.name)}
               />
+              {problemsOf(s.name).map((p, i) => (
+                <div key={i} className="tr-problem">
+                  <span>{p.text}</span>
+                  {p.misfit && !s.required && (
+                    <button className="tr-problem__fix nodrag" onClick={() => hideSlot(s)}>Remove</button>
+                  )}
+                </div>
+              ))}
             </div>
           ))}
         </div>

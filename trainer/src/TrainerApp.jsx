@@ -21,10 +21,10 @@ import { GhostNode } from './nodes/GhostNode';
 import { SidePanel } from './components/SidePanel';
 import { ValidationBar } from './components/ValidationBar';
 import { TrainerContext } from './TrainerContext';
-import { initialShown } from './pattern';
+import { initialShown, typeFamily } from './pattern';
 import { isLinkSlot } from './schema/model';
 import { edgeFor, newNodeId, nodeLabel } from './graph';
-import { evaluateChecks, requiredViolations } from './checks';
+import { evaluateChecks, violationsOf } from './checks';
 import { graphToRecords, recordsToJson, recordsToYaml } from './io/toRecord';
 import { existingSubgraph, recordsToGraph } from './io/fromRecord';
 import { computeIris, newAutoKey } from './iri';
@@ -370,6 +370,36 @@ export function TrainerApp({ schema, pattern, catalogRaw, taskHtml, host }) {
       : n)));
   }, [getNodes, pattern, schema]);
 
+  // ── Type of a node: switch it to another subclass in place ────────────────
+  const slotAccepts = useCallback((sourceClass, slotName, className) => {
+    const slot = schema.slot(sourceClass, slotName);
+    return !!slot && (slot.ranges ?? [slot.range]).some(r => schema.isA(className, r));
+  }, [schema]);
+
+  const typesFor = useCallback((nodeId, className) => {
+    const family = typeFamily(pattern, schema, className);
+    if (!family) return null;
+    // a type must fit the links that point to the node
+    const classOf = new Map(getNodes().map(n => [n.id, n.data?.className]));
+    const incoming = getEdges().filter(e => e.target === nodeId && !e.data?.isGhost);
+    const types = family.types.filter(c => c === className
+      || incoming.every(e => slotAccepts(classOf.get(e.source), e.sourceHandle, c)));
+    return types.length > 1 ? { ...family, types } : null;
+  }, [getNodes, getEdges, pattern, schema, slotAccepts]);
+
+  const onChangeType = useCallback((nodeId, className) => {
+    const classOf = new Map(getNodes().map(n => [n.id, n.data?.className]));
+    // values of slots that the new type does not have stay on the node but are not written:
+    // they are back when the user switches back
+    setNodes(ns => ns.map(n => {
+      if (n.id !== nodeId) return n;
+      const shown = (n.data.shown ?? []).filter(s => schema.slot(className, s));
+      return { ...n, data: { ...n.data, className, shown: [...new Set([...initialShown(pattern, schema, className), ...shown])] } };
+    }));
+    setEdges(es => es.filter(e => e.source !== nodeId || e.data?.isGhost
+      || slotAccepts(className, e.sourceHandle, classOf.get(e.target))));
+  }, [getNodes, pattern, schema, slotAccepts]);
+
   // Deleting an existing record also removes the read-only parts it shows
   const removeNodes = useCallback(ids => {
     const all = getNodes();
@@ -399,7 +429,7 @@ export function TrainerApp({ schema, pattern, catalogRaw, taskHtml, host }) {
   }, [edges]);
 
   const checks = useMemo(() => evaluateChecks(pattern.checks, nodes, edges, schema, iris), [pattern.checks, nodes, edges, schema, iris]);
-  const violations = useMemo(() => requiredViolations(nodes, edges, schema, iris), [nodes, edges, schema, iris]);
+  const violations = useMemo(() => violationsOf(nodes, edges, schema, iris, catalog), [nodes, edges, schema, iris, catalog]);
 
   const records = useMemo(
     () => ((panelOpen && tab === 'record') ? graphToRecords(nodes, edges, schema, iris) : null),
@@ -415,10 +445,10 @@ export function TrainerApp({ schema, pattern, catalogRaw, taskHtml, host }) {
     compatibleRecords: compatible.records,
     edgesBySource, referencedIds, embeddedIds,
     onSlotClick, onDismissGhost: dismissGhost, onCreateAndConnect, onConnectExisting, onConnectRecord,
-    onRemoveSlotEdges, onPickExisting, onMakeAuto, onDeleteNode,
+    onRemoveSlotEdges, onPickExisting, onMakeAuto, onDeleteNode, typesFor, onChangeType,
   }), [schema, pattern, catalog, iris, activeHandle, compatible, edgesBySource, referencedIds, embeddedIds,
     onSlotClick, dismissGhost, onCreateAndConnect, onConnectExisting, onConnectRecord, onRemoveSlotEdges,
-    onPickExisting, onMakeAuto, onDeleteNode]);
+    onPickExisting, onMakeAuto, onDeleteNode, typesFor, onChangeType]);
 
   // ── Actions ───────────────────────────────────────────────────────────────
   const addClassNode = useCallback(className => {

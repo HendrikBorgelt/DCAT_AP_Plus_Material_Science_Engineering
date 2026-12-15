@@ -95,7 +95,7 @@ export function GhostNode({ data }) {
           <div className="tr-ghost__section-title">{reference ? 'Describe a new record' : 'Create & connect'}</div>
           {classes.length === 0 && <div className="tr-ghost__empty">No class of this exercise fits here.</div>}
           {classes.map(c => (
-            <button key={c} className="tr-ghost__item" title={ctx.schema.cls(c)?.description ?? c} onClick={() => ctx.onCreateAndConnect(c)}>
+            <button key={c} className={`tr-ghost__item${classes.some(o => o !== c && ctx.schema.isA(c, o)) ? ' tr-ghost__item--type' : ''}`} title={ctx.schema.cls(c)?.description ?? c} onClick={() => ctx.onCreateAndConnect(c)}>
               <span className="tr-ghost__dot tr-ghost__dot--new" />
               <span className="tr-ghost__label">{c}</span>
             </button>

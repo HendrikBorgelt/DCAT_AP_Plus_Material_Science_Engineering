@@ -23,7 +23,8 @@ hide:
 **How the workspace helps.**
 
 - Segments have no IRI: they are parts of the SOP, written in place (solid links), in the order of the treatment.
-- The quantity kinds of `target_temperature` and `holding_time` are filled in; pick the units °C and h from the lists.
+- Choose the **type of segment** first: only the fields that go with it appear. A holding segment has no cooling medium, a heating segment no holding time.
+- The unit and the quantity kind are filled in, and only units that fit are offered: °C or K for a temperature, K/min, K/s or K/h for a rate.
 
 </div>
 
